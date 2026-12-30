@@ -97,6 +97,17 @@
     }
     else if(t.hasAttribute('data-reset')){estado={paso:1,serv:null,dia:null,hora:null,via:'web',panelDia:estado.panelDia};pintar();}
   });
+  // «Ver el panel»: baja hasta el panel y lo resalta, para que se note también cuando ya está a la vista.
+  app.addEventListener('click',function(e){
+    var a=e.target.closest('a[href="#panel"]'); if(!a) return;
+    e.preventDefault();
+    var caja=document.querySelector('#panel .panel'); if(!caja) return;
+    var nueva=document.querySelector('#panel-citas li.nueva');
+    var suave=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+    document.getElementById('panel').scrollIntoView({behavior:suave,block:'start'});
+    caja.classList.remove('mira'); void caja.offsetWidth; caja.classList.add('mira');
+    if(nueva){nueva.style.animation='none'; void nueva.offsetWidth; nueva.style.animation='';}
+  });
   var pd=document.getElementById('panel-dias');
   if(pd) pd.addEventListener('click',function(e){var t=e.target.closest('button');if(t){estado.panelDia=+t.dataset.pdia;pintarPanel();}});
 
