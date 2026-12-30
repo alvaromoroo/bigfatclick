@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/estilos.css?v=3">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://bigfatclick.com/#fatclick", "name": "Fat Click", "url": "https://bigfatclick.com/", "logo": "https://bigfatclick.com/assets/img/perfil-instagram.png", "image": "https://bigfatclick.com/assets/img/og-fat-click.jpg", "email": "info@bigfatclick.com", "description": "Agencia de marketing digital para negocios locales de Logroño, Pamplona, Zaragoza y alrededores. Secretaria virtual 24 horas, reservas, web, ficha de Google, redes y SEO local.", "areaServed": [{"@type": "City", "name": "Logroño"}, {"@type": "City", "name": "Pamplona"}, {"@type": "City", "name": "Zaragoza"}], "knowsLanguage": "es", "sameAs": ["https://www.instagram.com/bigfatclick.com/", "https://t.me/bigfatclick_bot"], "makesOffer": [{"@type": "Offer", "name": "Pack Básico", "price": "149", "priceCurrency": "EUR", "description": "149 €/mes + 490 € de alta, sin IVA"}, {"@type": "Offer", "name": "Pack Pro", "price": "299", "priceCurrency": "EUR", "description": "299 €/mes + 790 € de alta, sin IVA"}, {"@type": "Offer", "name": "Pack Premium", "price": "499", "priceCurrency": "EUR", "description": "499 €/mes + 1.190 € de alta, sin IVA"}]}</script>
+<link rel="stylesheet" href="assets/estilos.css?v=6">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://bigfatclick.com/#fatclick", "name": "Fat Click", "url": "https://bigfatclick.com/", "logo": "https://bigfatclick.com/assets/img/perfil-instagram.png", "image": "https://bigfatclick.com/assets/img/og-fat-click.jpg", "email": "info@bigfatclick.com", "description": "Agencia de marketing digital para negocios. Secretaria virtual 24 horas, reservas, web, ficha de Google, redes y SEO local.", "areaServed": [{"@type": "City", "name": "Logroño"}, {"@type": "City", "name": "Pamplona"}, {"@type": "City", "name": "Zaragoza"}], "knowsLanguage": "es", "sameAs": ["https://www.instagram.com/bigfatclick.com/", "https://t.me/bigfatclick_bot"], "makesOffer": [{"@type": "Offer", "name": "Pack Básico", "price": "149", "priceCurrency": "EUR", "description": "149 €/mes + 490 € de alta, sin IVA"}, {"@type": "Offer", "name": "Pack Pro", "price": "299", "priceCurrency": "EUR", "description": "299 €/mes + 790 € de alta, sin IVA"}, {"@type": "Offer", "name": "Pack Premium", "price": "499", "priceCurrency": "EUR", "description": "499 €/mes + 1.190 € de alta, sin IVA"}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -32,9 +32,12 @@
 <div class="demo">
 <div>
 <h2 style="font-size:1.6rem">Lo que ve tu cliente</h2>
-<div class="movil-marco" id="reserva">
-<div class="pantalla">
-<div class="barra"><b>Peluquería Ejemplo</b><span class="chip">Demo</span></div>
+<div class="fono" id="reserva">
+<span class="fono-isla" aria-hidden="true"></span>
+<div class="fono-pant">
+<div class="fono-estado" aria-hidden="true"><b id="fono-hora">9:41</b><span><svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12" width="26" height="12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="15" height="8" rx="2"/><rect x="23" y="4" width="2" height="4" rx="1"/></svg></span></div>
+<div class="fono-url" aria-hidden="true"><svg viewBox="0 0 12 14" width="10" height="12"><rect x="1" y="6" width="10" height="7" rx="2"/><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>peluqueriaejemplo.es/reservar</div>
+<div class="fono-neg"><span class="fono-av" aria-hidden="true">PE</span><div><b>Peluquería Ejemplo</b><small>Reserva tu cita, de lunes a sábado</small></div><span class="chip">Demo</span></div>
 <div class="progreso" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="cuerpo" id="reserva-cuerpo"></div>
 </div></div>
@@ -42,18 +45,38 @@
 </div>
 <div id="panel">
 <h2 style="font-size:1.6rem">Lo que ve el dueño</h2>
-<div class="panel">
-<div class="barra"><b>Panel · Peluquería Ejemplo</b><span class="chip">Datos de ejemplo</span></div>
-<div class="kpis">
-<div class="kpi"><b id="k-citas">0</b><span>citas en la agenda</span></div>
-<div class="kpi"><b id="k-nuevas">0</b><span>entradas en esta prueba</span></div>
-<div class="kpi"><b id="k-libres">0</b><span>huecos libres</span></div>
+<div class="app">
+<div class="app-top"><span class="app-pts" aria-hidden="true"><i></i><i></i><i></i></span><b>Panel de Peluquería Ejemplo</b><span class="chip">Datos de ejemplo</span></div>
+<div class="app-cuerpo">
+<div class="app-nav" role="group" aria-label="Apartados del panel">
+<button type="button" data-vista="agenda" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Agenda</span><em id="b-agenda" hidden></em></button>
+<button type="button" data-vista="llamadas" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Llamadas</span><em id="b-llamadas" hidden></em></button>
+<button type="button" data-vista="actividad" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></svg><span>Avisos</span><em id="b-actividad" hidden></em></button>
 </div>
-<h3>Agenda · <span id="panel-dia"></span></h3>
-<div style="padding:8px 18px 0"><div class="dias" id="panel-dias"></div></div>
-<ul class="citas" id="panel-citas"></ul>
-<h3>Lo que ha pasado mientras no estabas</h3>
+<div class="app-main">
+<div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+<div data-panel="agenda">
+<div class="kpis4">
+<div class="kpi"><b id="k-citas">0</b><span>citas esta semana</span></div>
+<div class="kpi"><b id="k-caja">0 €</b><span>previsto en caja</span></div>
+<div class="kpi"><b id="k-libres">0</b><span>huecos libres</span></div>
+<div class="kpi"><b id="k-llam">0</b><span>llamadas atendidas</span></div>
+</div>
+<p class="app-rot">Ocupación de la semana. Toca un día para ver su agenda.</p>
+<div class="semana" id="panel-dias"></div>
+<h3 class="app-dia">Agenda del <span id="panel-dia"></span></h3>
+<ul class="tl" id="panel-citas"></ul>
+</div>
+<div data-panel="llamadas" hidden>
+<p class="app-rot">Llamadas que ha cogido la secretaria virtual, con lo que pidió cada persona.</p>
+<ul class="llam" id="panel-llamadas"></ul>
+</div>
+<div data-panel="actividad" hidden>
+<p class="app-rot">Lo que ha pasado mientras no estabas.</p>
 <div class="avisos" id="panel-avisos"></div>
+</div>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -121,12 +144,12 @@
 </main>
 <footer>
 <div class="wrap cols">
-<div><img class="logo" src="assets/img/fatclick-blanco-y-amarillo.webp" width="800" height="280" alt="Fat Click" loading="lazy"><p>Marketing y gestión para negocios locales de Logroño, Pamplona, Zaragoza y alrededores.</p></div>
+<div><img class="logo" src="assets/img/fatclick-blanco-y-amarillo.webp" width="800" height="280" alt="Fat Click" loading="lazy"><p>Marketing, automatización y tiendas online para tu negocio.</p></div>
 <div><b>Páginas</b><ul><li><a href="servicios.html">Servicios</a></li><li><a href="como-trabajamos.html">Cómo trabajamos</a></li><li><a href="precios.html">Packs y precios</a></li><li><a href="demo.html">Demo en vivo</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
 <div><b>Contacto</b><ul><li><a href="mailto:info@bigfatclick.com">info@bigfatclick.com</a></li><li><a href="https://www.instagram.com/bigfatclick.com/">Instagram @bigfatclick.com</a></li><li><a href="https://www.facebook.com/profile.php?id=61598244031950">Facebook</a></li><li><a href="https://t.me/bigfatclick_bot">Telegram @bigfatclick_bot</a></li></ul></div>
 </div>
 <div class="wrap legal-pie">© 2026 Fat Click · <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></div>
 </footer>
-<script src="assets/sitio.js?v=3" defer></script>
+<script src="assets/sitio.js?v=6" defer></script>
 </body>
 </html>
