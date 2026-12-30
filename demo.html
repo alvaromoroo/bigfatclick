@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo en vivo · Reserva online y panel del dueño · Fat Click</title>
+<meta name="description" content="Prueba una reserva online como lo haría un cliente y mira cómo aparece en el panel del dueño. Demo de Fat Click con un negocio inventado.">
+<link rel="canonical" href="https://bigfatclick.com/demo.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Fat Click">
+<meta property="og:title" content="Demo en vivo · Reserva online y panel del dueño · Fat Click">
+<meta property="og:description" content="Prueba una reserva online como lo haría un cliente y mira cómo aparece en el panel del dueño. Demo de Fat Click con un negocio inventado.">
+<meta property="og:url" content="https://bigfatclick.com/demo.html">
+<meta property="og:image" content="https://bigfatclick.com/assets/img/og-fat-click.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2B3BFF">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://bigfatclick.com/#fatclick", "name": "Fat Click", "url": "https://bigfatclick.com/", "logo": "https://bigfatclick.com/assets/img/perfil-instagram.png", "image": "https://bigfatclick.com/assets/img/og-fat-click.jpg", "email": "info@bigfatclick.com", "description": "Agencia de marketing digital para negocios locales de Logroño, Pamplona, Zaragoza y alrededores. Secretaria virtual 24 horas, reservas, web, ficha de Google, redes y SEO local.", "areaServed": [{"@type": "City", "name": "Logroño"}, {"@type": "City", "name": "Pamplona"}, {"@type": "City", "name": "Zaragoza"}], "knowsLanguage": "es", "sameAs": ["https://www.instagram.com/bigfatclick.com/", "https://t.me/bigfatclick_bot"], "makesOffer": [{"@type": "Offer", "name": "Pack Básico", "price": "149", "priceCurrency": "EUR", "description": "149 €/mes + 490 € de alta, sin IVA"}, {"@type": "Offer", "name": "Pack Pro", "price": "299", "priceCurrency": "EUR", "description": "299 €/mes + 790 € de alta, sin IVA"}, {"@type": "Offer", "name": "Pack Premium", "price": "499", "priceCurrency": "EUR", "description": "499 €/mes + 1.190 € de alta, sin IVA"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap"><a class="logo" href="index.html" aria-label="Fat Click, inicio"><img src="assets/img/fatclick-azul-y-rosa.webp" width="800" height="280" alt="Fat Click"></a><nav class="menu" aria-label="Principal"><a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="como-trabajamos.html">Cómo trabajamos</a><a href="precios.html">Packs</a><a href="demo.html" aria-current="page">Demo en vivo</a><a class="btn sm" href="contacto.html">Contacto</a></nav><button class="hamb" aria-expanded="false" aria-controls="movil" aria-label="Abrir menú"><span></span><span></span><span></span></button></div><nav class="movil" id="movil" aria-label="Menú móvil"><a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="como-trabajamos.html">Cómo trabajamos</a><a href="precios.html">Packs</a><a href="demo.html">Demo en vivo</a><a href="contacto.html" class="btn">Contacto</a></nav></header>
+<main id="contenido">
+<section class="cab"><div class="wrap"><h1><span class="nw">Pide una cita de prueba,</span><br><span class="nw">y mírala en el panel.</span></h1><p>Así funciona la reserva de un negocio con Fat Click. Usamos «Peluquería Ejemplo», un negocio inventado. No se guarda ni se envía nada.</p></div></section>
+<section><div class="wrap">
+<div class="demo">
+<div>
+<h2 style="font-size:1.6rem">Lo que ve tu cliente</h2>
+<div class="movil-marco" id="reserva">
+<div class="pantalla">
+<div class="barra"><b>Peluquería Ejemplo</b><span class="chip">Demo</span></div>
+<div class="progreso" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="cuerpo" id="reserva-cuerpo"></div>
+</div></div>
+<p class="aviso-demo centro">Reserva de demostración. Puedes hacerla tantas veces como quieras.</p>
+</div>
+<div id="panel">
+<h2 style="font-size:1.6rem">Lo que ve el dueño</h2>
+<div class="panel">
+<div class="barra"><b>Panel · Peluquería Ejemplo</b><span class="chip">Datos de ejemplo</span></div>
+<div class="kpis">
+<div class="kpi"><b id="k-citas">0</b><span>citas en la agenda</span></div>
+<div class="kpi"><b id="k-nuevas">0</b><span>entradas en esta prueba</span></div>
+<div class="kpi"><b id="k-libres">0</b><span>huecos libres</span></div>
+</div>
+<h3>Agenda · <span id="panel-dia"></span></h3>
+<div style="padding:8px 18px 0"><div class="dias" id="panel-dias"></div></div>
+<ul class="citas" id="panel-citas"></ul>
+<h3>Lo que ha pasado mientras no estabas</h3>
+<div class="avisos" id="panel-avisos"></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="fondo"><div class="wrap dos">
+<div class="txt">
+<h2>Y si llaman por teléfono,<br>también de noche</h2>
+<p>Elige un tipo de negocio y lee cómo atiende la secretaria virtual una llamada a las diez de la noche. Con voz, contesta en 1,1 segundos de media.</p>
+<div class="tabs" role="group" aria-label="Tipo de negocio"><button type="button" data-negocio="peluqueria" aria-pressed="true">Peluquería</button><button type="button" data-negocio="taller" aria-pressed="false">Taller</button><button type="button" data-negocio="restaurante" aria-pressed="false">Restaurante</button></div>
+<button class="btn" id="btn-llamada">Ver la conversación</button>
+<p class="aviso-demo">Conversaciones de ejemplo, escritas de antemano, con negocios inventados.</p>
+<!-- INICIO HUECO DEMO HABLADA: AGENCIA montará aquí el botón o enlace de la demo hablada -->
+<div id="hueco-demo-hablada" data-hueco="demo-hablada"></div>
+<!-- FIN HUECO DEMO HABLADA -->
+</div>
+<div class="card"><div class="chat" id="llamada" aria-live="polite"><p class="nota">Pulsa «Ver la conversación» para leerla.</p></div></div>
+</div></section>
+
+<section id="resumen-dia"><div class="wrap dos">
+<div class="txt">
+<h2>El resumen del día,<br>en un solo sitio.</h2>
+<p>Así verías lo que ha pasado durante el día y lo que tendrías que revisar tú. Son datos de ejemplo.</p>
+</div>
+<div class="panel">
+<div class="barra"><b id="resumen-nombre">Peluquería Ejemplo</b><span class="chip">Datos de ejemplo</span></div>
+<div style="padding:20px">
+<div class="tabs" role="group" aria-label="Tipo de negocio para el resumen"><button type="button" data-resumen="peluqueria" aria-pressed="true">Peluquería</button><button type="button" data-resumen="taller" aria-pressed="false">Taller</button><button type="button" data-resumen="restaurante" aria-pressed="false">Restaurante</button></div>
+<div id="resumen-contenido" aria-live="polite">
+<p>Hoy ha habido <b>8 llamadas</b>: 5 en horario de apertura y 3 con el negocio cerrado.</p>
+<ul class="lista"><li>4 citas apuntadas.</li><li>3 consultas sobre horarios y precios.</li><li>1 persona ha pedido que la llames.</li></ul>
+<div class="aviso"><b>Para revisar:</b> Marta quiere saber si puedes hacerle un cambio de color el sábado.</div>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="fondo" id="calculadora"><div class="wrap dos">
+<div class="txt">
+<h2>Haz la cuenta,<br>con tus datos.</h2>
+<p>Pon cuántas llamadas sueles perder y lo que te deja cada cliente. El resultado te da una idea de lo que hay en juego. No todas esas llamadas acaban en una venta.</p>
+</div>
+<div class="card">
+<label class="campo"><span>Llamadas que no coges en una semana</span><input id="calc-llamadas" type="number" min="0" max="10000" step="1" value="10" inputmode="numeric"></label>
+<label class="campo"><span>De cada 100 personas que no reciben respuesta, ¿cuántas habrían contratado?</span><input id="calc-porcentaje" type="number" min="0" max="100" step="1" value="30" inputmode="decimal"></label>
+<label class="campo"><span>Lo que te deja de media cada cliente (€)</span><input id="calc-valor" type="number" min="0" max="100000" step="1" value="20" inputmode="decimal"></label>
+<div class="calc-res" aria-live="polite"><b id="calc-total">240 €</b><span id="calc-texto">al mes, aproximadamente</span></div>
+<p class="aviso-demo" id="calc-detalle">10 llamadas × 4 semanas × 30 % × 20 €. Los datos iniciales son de ejemplo.</p>
+<p class="aviso-demo">Cálculo orientativo. No garantiza ingresos ni guarda lo que escribes.</p>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Lo que acabas de probar,<br>en tu negocio</h2>
+<div class="grid g3">
+<div class="card"><div class="ico">1</div><h3>Con tu nombre</h3><p>La web de reservas lleva tu logo, tus fotos, tus servicios y tus horarios.</p></div>
+<div class="card"><div class="ico">2</div><h3>Con tu agenda</h3><p>Las citas de la web, del teléfono y de WhatsApp caen en la misma agenda.</p></div>
+<div class="card"><div class="ico">3</div><h3>Con tu panel</h3><p>Lo ves todo desde el móvil, y cada mes recibes una hoja con lo que ha pasado.</p></div>
+</div>
+</div></section>
+<section><div class="wrap"><div class="banda">
+<div><h2>Ponte en su lugar.<br>¿Cómo te ve un cliente?</h2><p>Te enseñamos lo que ya haces bien, por dónde se te escapa gente y cómo lo arreglaríamos. Gratis y sin compromiso.</p><div class="acciones"><a class="btn" href="contacto.html">Pedir mi revisión</a><a class="btn bl" href="demo.html">Ver la demo</a></div></div>
+<img src="assets/img/amarilla-senala.webp" width="900" height="815" alt="Mascota de Fat Click señalando" loading="lazy">
+</div></div></section>
+</main>
+<footer>
+<div class="wrap cols">
+<div><img class="logo" src="assets/img/fatclick-blanco-y-amarillo.webp" width="800" height="280" alt="Fat Click" loading="lazy"><p>Marketing y gestión para negocios locales de Logroño, Pamplona, Zaragoza y alrededores.</p></div>
+<div><b>Páginas</b><ul><li><a href="servicios.html">Servicios</a></li><li><a href="como-trabajamos.html">Cómo trabajamos</a></li><li><a href="precios.html">Packs y precios</a></li><li><a href="demo.html">Demo en vivo</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+<div><b>Contacto</b><ul><li><a href="mailto:info@bigfatclick.com">info@bigfatclick.com</a></li><li><a href="https://www.instagram.com/bigfatclick.com/">Instagram @bigfatclick.com</a></li><li><a href="https://t.me/bigfatclick_bot">Telegram @bigfatclick_bot</a></li></ul></div>
+</div>
+<div class="wrap legal-pie">© 2026 Fat Click · <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></div>
+</footer>
+<script src="assets/sitio.js" defer></script>
+</body>
+</html>
