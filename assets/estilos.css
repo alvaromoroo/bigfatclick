@@ -205,3 +205,5 @@ details p{margin:10px 0 0;color:var(--gris)}
 .calc-res{background:var(--azul);color:#fff;border-radius:18px;padding:20px;margin:16px 0 10px;text-align:center}
 .calc-res b{display:block;font-family:Gabarito;font-weight:900;font-size:3rem;line-height:1.1;color:#FFE34D;overflow-wrap:anywhere}
 
+
+.marcas{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:0 0 14px}.marcas img{height:26px;width:auto;max-width:110px}
