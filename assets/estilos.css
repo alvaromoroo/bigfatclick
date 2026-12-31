@@ -180,8 +180,21 @@ details p{margin:10px 0 0;color:var(--gris)}
 
 /* Saltos de línea solo en comas y puntos: cada frase se mantiene junta */
 .nw{white-space:nowrap}
-@media(max-width:560px){.cab h1{font-size:1.38rem}h2{font-size:1.5rem}.hero h1{font-size:2.15rem}}
-@media(max-width:375px){.cab h1{font-size:1.18rem}h2{font-size:1.35rem}}
+h1,h2,h3{text-wrap:balance}.h-parte{overflow-wrap:break-word}.h-parte .nw{white-space:normal}
+@media(max-width:560px){
+ .acciones{flex-direction:column;align-items:stretch}
+ .acciones .btn{min-height:50px}
+ .cab.baja h1{font-size:1.9rem}
+ .paso{grid-template-columns:46px minmax(0,1fr);gap:14px;padding:18px}
+ .paso b.n{width:46px;height:46px;font-size:21px}
+ .paso h3{font-size:1.2rem}
+ .porque{font-size:14px}
+ .hero p.sub{font-size:1.08rem}
+ .banda img{width:150px}
+ section.hero{padding:0}.hero .wrap{padding:32px 0 30px}
+}
+@media(max-width:560px){.cab h1{font-size:1.9rem}h2{font-size:1.75rem}.hero h1{font-size:2.15rem}}
+@media(max-width:375px){.cab h1{font-size:1.7rem}h2{font-size:1.6rem}.hero h1{font-size:2rem}}
 @media(max-width:375px){.paso{grid-template-columns:1fr;gap:12px}}
 
 /* Evitar que los títulos ensanchen las columnas */

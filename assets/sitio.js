@@ -197,8 +197,22 @@
 // Títulos: los saltos de línea, solo después de comas o puntos.
 (function(){
   var heads=[].slice.call(document.querySelectorAll('h1,h2,h3')).filter(function(h){return !h.classList.contains('vh');});
+  // En pantallas estrechas una frase larga no cabe en una línea: se deja partir,
+  // pero nunca detrás de un artículo, una preposición o una palabra corta.
+  var CORTAS=/^(el|la|los|las|un|una|unos|unas|de|del|a|al|en|y|e|o|u|que|qué|con|por|para|sin|tu|tus|su|sus|mi|mis|se|te|lo|le|es|no|ni|si|ya|más|como|cómo|desde|hasta|sobre|entre|hay|muy|cada)$/i;
+  function ablandar(t){
+    var w=t.split('\u00a0'), o=w[0]||'';
+    for(var i=1;i<w.length;i++){
+      var prev=w[i-1].replace(/^[\s¿¡«"(]+|[\s»")]+$/g,'').split(/\s/).pop();
+      if(w[i]===''){o+=(CORTAS.test(prev)||prev.length<=2)?'\u00a0':' ';continue;} // final de un trozo: el siguiente puede bajar de línea
+      var ultimaCorta=(i===w.length-1 && w[i].replace(/[.,!?:;…»")]+$/,'').length<=3);
+      o+=((CORTAS.test(prev)||prev.length<=2||ultimaCorta)?'\u00a0':' ')+w[i];
+    }
+    return o;
+  }
+  var MIN=.84; // lo máximo que se encoge un título antes de dejarlo partir
   var items=heads.map(function(h){
-    var segments=[[]], last='';
+    var segments=[[]], last='', nodes=[];
     var walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT), n;
     while((n=walker.nextNode())){
       if(n.nodeType===1){
@@ -231,16 +245,19 @@
         // el rango se cierra en el último carácter de este nodo
       }
       n.textContent=out;
+      nodes.push({nd:n,duro:out,blando:ablandar(out)});
     }
     segments=segments.filter(function(s){return s.length;}).map(function(s){
       return s.filter(function(x){return x.start!==undefined;});
     }).filter(function(s){return s.length;});
-    return {h:h,segments:segments};
+    return {h:h,segments:segments,nodes:nodes};
   });
 
   function fit(it){
     var h=it.h;
     h.style.fontSize='';
+    h.classList.remove('h-parte');
+    it.nodes.forEach(function(x){if(x.nd.textContent!==x.duro)x.nd.textContent=x.duro;});
     if(!h.getClientRects().length)return;
     var cs=getComputedStyle(h);
     var available=h.getBoundingClientRect().width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
@@ -259,8 +276,12 @@
       max=Math.max(max,r.getBoundingClientRect().width);
     });
     if(max>available+.5){
-      var fs=parseFloat(cs.fontSize);
-      h.style.fontSize=Math.max(12,Math.floor(fs*(available-1)/max*10)/10)+'px';
+      var fs=parseFloat(cs.fontSize), r=(available-1)/max;
+      if(r>=(h.tagName==='H3'?.94:MIN)){h.style.fontSize=Math.max(12,Math.floor(fs*r*10)/10)+'px';}
+      else{
+        h.classList.add('h-parte');
+        it.nodes.forEach(function(x){x.nd.textContent=x.blando;});
+      }
     }
   }
   function all(){items.forEach(fit);}
