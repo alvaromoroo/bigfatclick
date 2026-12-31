@@ -1,6 +1,6 @@
 // Test de la portada: 6 toques, nota sobre 10 y regalo a cambio del correo.
 (function(){
-  var caja=document.getElementById('test'); if(!caja) return;
+  var caja=document.getElementById('test-caja'); if(!caja) return;
   var ENVIO='https://9377781d.sibforms.com/serve/MUIFALwVhAr4zq2SpiDml331RdiYzdaJenUJbW0k9XtUlqqJNbIg2sSjtYwxBtk4tYsyJb74f3VIBMqcdLO_RrYqJsGnQZ8k2zTjzU40p8mNKMI5pGymbz2ddivcAO3XXw2iDzyGNxFCNSNCKJDdWQcLMI60aw_XfjLZkC4uwEHJoiu86gHh1OnS7Ina96N0r5_bYh4Vkeh4Mv70Tw=='; // formulario «Test de la web» de Brevo
   var P=[
     {k:'negocio',q:'¿Qué negocio tienes?',o:[['Peluquería o estética'],['Clínica o fisio'],['Taller'],['Bar o restaurante'],['Tienda'],['Otro']]},
@@ -61,7 +61,7 @@
       var ficha=[nom.value.trim(),r.negocio.t,per.value.trim()||'sin perfil','nota '+String(nota).replace('.',','),fl?'flojo: '+fl:''].filter(Boolean).join(' · ').slice(0,200);
       var d=new URLSearchParams(); d.set('NOMBRE',ficha); d.set('EMAIL',em.value.trim()); d.set('email_address_check',''); d.set('locale','es');
       fetch(ENVIO,{method:'POST',mode:'no-cors',body:d})
-        .then(function(){f.innerHTML=''; f.appendChild(h('h4',null,'Recibido. Nos ponemos con tu regalo.')); f.appendChild(h('p',null,'Te escribimos a tu correo con el enlace cuando esté listo.'));})
+        .then(function(){if(window.fbq) window.fbq('track','Lead',{content_name:'test'}); f.innerHTML=''; f.appendChild(h('h4',null,'Recibido. Nos ponemos con tu regalo.')); f.appendChild(h('p',null,'Te escribimos a tu correo con el enlace cuando esté listo.'));})
         .catch(function(){bt.disabled=false; av.textContent='No se ha podido enviar. Prueba otra vez en un momento.';});
     };
     caja.appendChild(f);
