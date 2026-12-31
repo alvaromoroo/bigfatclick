@@ -487,3 +487,5 @@ details p{margin:10px 0 0;color:var(--gris)}
 .card .icos{justify-content:center}
 .card .pagos:not(.fr){justify-content:center}
 .card .ico.marca img,.pagos img,.con-grupos img{filter:drop-shadow(0 4px 6px rgba(17,20,58,.28))}
+
+.porque{font-size:13.5px;line-height:1.4;color:var(--gris);margin:0 0 10px}.porque a{color:inherit;text-decoration:underline;white-space:nowrap}.packs.v2 .pack.pro .porque{color:#dfe1ff}#alta{scroll-margin-top:90px}
