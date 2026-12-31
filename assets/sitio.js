@@ -189,7 +189,7 @@
     sinVer.llamadas+=1; sinVer.actividad+=1; sinVer.agenda+=1;
     estado.panelDia=viernes; pintarPanel();
     toast('Marcos · Corte de caballero · '+fDia(viernes)+' a las '+hora+' · por teléfono');
-    d.innerHTML='<b>Secretaria virtual:</b> Apuntado, Marcos: '+fDia(viernes)+' a las '+hora+'. Te llega la confirmación y, el día antes, un recordatorio. ¡Hasta entonces!';
+    d.innerHTML='<b>Atención 24 h:</b> Apuntado, Marcos: '+fDia(viernes)+' a las '+hora+'. Te llega la confirmación y, el día antes, un recordatorio. ¡Hasta entonces!';
   });
 
   pintar(); pintarPanel();
@@ -366,7 +366,7 @@
    function paso(){
     if(i>=g.length)return;
     var d=document.createElement('div');d.className='burbuja '+g[i][0];
-    d.innerHTML=(g[i][0]==='s'?'<b>Secretaria virtual:</b> ':'')+esc(g[i][1]);
+    d.innerHTML=(g[i][0]==='s'?'<b>Atención 24 h:</b> ':'')+esc(g[i][1]);
     chat.appendChild(d);i++;
     if(i===g.length && k==='peluqueria')document.dispatchEvent(new CustomEvent('fc-llamada-fin',{detail:{el:d}}));
     if(i<g.length)timer=setTimeout(paso,900);

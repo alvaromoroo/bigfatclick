@@ -41,7 +41,7 @@
     var f=h('form','t-form'); f.noValidate=true;
     f.appendChild(h('h4',null,'Tu regalo: gratis y hecho solo para tu negocio'));
     f.appendChild(h('p',null,'Te enseñamos cómo se vería tu negocio si un equipo te lo llevara todo. Lo preparamos para ti y te lo mandamos en un solo enlace:'));
-    var inc=h('ul','t-inc'); ['Tu marca renovada, con un ejemplo real.','Tu Instagram, tal como quedaría.','Cómo contestarías a tus clientes sin estar pendiente del móvil.','Ocho publicaciones ya hechas: dos por semana durante un mes.'].forEach(function(s){inc.appendChild(h('li',null,s));}); f.appendChild(inc);
+    var inc=h('ul','t-inc'); ['Cómo quedaría tu marca, con un ejemplo real.','Tu Instagram, tal como quedaría.','Cómo contestarías a tus clientes sin estar pendiente del móvil.','Ocho publicaciones ya hechas: dos por semana durante un mes.'].forEach(function(s){inc.appendChild(h('li',null,s));}); f.appendChild(inc);
     f.appendChild(h('p','t-min','Es un trabajo de verdad, hecho a mano para tu negocio. Y te lo regalamos: no cuesta nada ni te compromete a nada.'));
     var nom=h('input'); nom.type='text'; nom.required=true; nom.placeholder='Nombre de tu negocio'; nom.autocomplete='organization'; nom.setAttribute('aria-label','Nombre de tu negocio');
     var per=h('input'); per.type='text'; per.placeholder='Tu Instagram o tu web'; per.setAttribute('aria-label','Tu Instagram o tu web');
@@ -60,9 +60,10 @@
       var fl=flojos.map(function(p){return p.k;}).join(', ');
       var ficha=[nom.value.trim(),r.negocio.t,per.value.trim()||'sin perfil','nota '+String(nota).replace('.',','),fl?'flojo: '+fl:''].filter(Boolean).join(' · ').slice(0,200);
       var d=new URLSearchParams(); d.set('NOMBRE',ficha); d.set('EMAIL',em.value.trim()); d.set('email_address_check',''); d.set('locale','es');
-      fetch(ENVIO,{method:'POST',mode:'no-cors',body:d})
-        .then(function(){if(window.fbq) window.fbq('track','Lead',{content_name:'test'}); f.innerHTML=''; f.appendChild(h('h4',null,'Recibido. Nos ponemos con tu regalo.')); f.appendChild(h('p',null,'Te escribimos a tu correo con el enlace cuando esté listo.'));})
-        .catch(function(){bt.disabled=false; av.textContent='No se ha podido enviar. Prueba otra vez en un momento.';});
+      fetch(ENVIO+'?isAjax=1',{method:'POST',body:d})
+        .then(function(x){if(!x.ok) throw new Error('envio'); return x.json();})
+        .then(function(j){if(!j||j.success!==true) throw new Error('envio'); if(window.fbq) window.fbq('track','Lead',{content_name:'test'}); f.innerHTML=''; f.appendChild(h('h4',null,'Recibido. Nos ponemos con tu regalo.')); f.appendChild(h('p',null,'Te escribimos a tu correo con el enlace cuando esté listo.'));})
+        .catch(function(){bt.disabled=false; av.textContent='No se ha podido enviar. Prueba otra vez o escríbenos a info@bigfatclick.com.';});
     };
     caja.appendChild(f);
     var otra=h('button','t-atras','Repetir el test'); otra.type='button'; otra.onclick=function(){r={}; i=0; pinta();}; caja.appendChild(otra);

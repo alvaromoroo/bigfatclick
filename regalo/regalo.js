@@ -791,7 +791,7 @@ if (PR){
   var PACKS = PR.packs === false ? [] : (PR.packs || [
     {nombre: 'Básico', cuota: '149 €/mes', alta: '490 €', altaAntes: '700 €', porque: 'Una web a medida suele costar unos 1.000 €. Aquí va dentro del alta, con tu ficha de Google al día. Se paga una vez y todo es tuyo.', incluye: ['Web de hasta 3 páginas, pensada para el móvil', 'Ficha de Google al día', '4 publicaciones al mes en 1 red', 'Informe mensual']},
     {nombre: 'Pro', cuota: '299 €/mes', alta: '790 €', altaAntes: '1.100 €', porque: 'Una web a medida suele costar unos 1.000 €. Aquí va dentro del alta, con las reservas. Se paga una vez y todo es tuyo.', incluye: ['Web de hasta 6 páginas, con reservas', 'Ficha de Google y posicionamiento en tu zona', '12 publicaciones al mes en 2 redes, 4 de ellas vídeos', 'Reservas 24 h', 'Panel de citas, clientes y solicitudes', 'Estrategia e informe mensual']},
-    {nombre: 'Premium', cuota: '499 €/mes', alta: '1.190 €', altaAntes: '1.700 €', porque: 'Una web a medida suele costar unos 1.000 €. Aquí va dentro del alta, con las reservas y tu secretaria virtual ya probada. Se paga una vez y todo es tuyo.', incluye: ['Web de hasta 10 páginas, con reservas', 'Posicionamiento completo: una página por servicio', '20 publicaciones al mes en 2 o 3 redes, 8 de ellas vídeos', 'Todo lo del Pro', 'Secretaria virtual 24 h incluida', 'Aviso para que vuelvan tus clientes', 'Estrategia, informe y reunión mensual']}
+    {nombre: 'Premium', cuota: '499 €/mes', alta: '1.190 €', altaAntes: '1.700 €', porque: 'Una web a medida suele costar unos 1.000 €. Aquí va dentro del alta, con las reservas y tu Atención 24 h ya probada. Se paga una vez y todo es tuyo.', incluye: ['Web de hasta 10 páginas, con reservas', 'Posicionamiento completo: una página por servicio', '20 publicaciones al mes en 2 o 3 redes, 8 de ellas vídeos', 'Todo lo del Pro', 'Atención 24 h incluida', 'Aviso para que vuelvan tus clientes', 'Estrategia, informe y reunión mensual']}
   ]);
   var deSerie = PACKS.filter(function(p){ return p.nombre === PR.pack; })[0] || {};
   var propio = {nombre: PR.pack, cuota: PR.cuota, alta: PR.alta, altaAntes: PR.altaAntes, incluye: PR.incluye, porque: PR.porque || deSerie.porque};
@@ -803,7 +803,7 @@ if (PR){
       ['Tu web a medida', 'Pensada para el móvil, con tus fotos, tus servicios y tus precios. De 3 a 10 páginas, según el pack.', 'de 500 a 2.000 €'],
       ['Tu ficha de Google al día', 'Horarios, servicios, fotos y categorías, para que te encuentren en tu zona.', 'de 99 a 600 €'],
       ['Reservas por la web', 'Conectadas a tu agenda. En el Pro y el Premium.', 'desde 2.000 € la web con reservas'],
-      ['Tu secretaria virtual', 'Preparada con tus horarios y tus servicios, y probada con llamadas antes de ponerla en marcha. En el Premium, o añadida al Pro por 149 € de alta y 99 €/mes más.', 'hasta 1.250 € de instalación'],
+      ['Tu Atención 24 h', 'Preparada con tus horarios y tus servicios, y probada con llamadas antes de ponerla en marcha. En el Premium, o añadida al Pro por 149 € de alta y 99 €/mes más.', 'hasta 1.250 € de instalación'],
       ['El análisis de tu negocio', 'Cómo te ve un cliente nuevo en Google, en tu web y en tus redes, con capturas.', 'incluido'],
       ['Tus redes arregladas', 'El perfil en orden y las primeras publicaciones listas.', 'incluido'],
       ['Todo funcionando', 'Lo dejamos montado y probado. Tú no instalas ni aprendes nada.', 'incluido']
