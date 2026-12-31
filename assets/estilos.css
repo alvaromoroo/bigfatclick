@@ -481,3 +481,5 @@ details p{margin:10px 0 0;color:var(--gris)}
 .card .ico:has(svg) svg{width:44px;height:44px;stroke:var(--azul,#2B3BFF);stroke-width:1.9}
 .card.azul .ico:has(svg) svg{stroke:#FFE34D}
 .card .ico.marca{height:48px;margin-bottom:12px;align-items:center}
+/* Logos de marca: sin caja, con sombra suave en el propio logo */
+.card .ico.marca img,.pagos img,.con-grupos img{filter:drop-shadow(0 3px 5px rgba(17,20,58,.18))}
