@@ -444,3 +444,8 @@ details p{margin:10px 0 0;color:var(--gris)}
 .pagos{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .pagos span{height:40px;min-width:62px;padding:0 12px;display:grid;place-items:center;background:#fff;border:1px solid #e6e8f5;border-radius:10px;box-shadow:0 4px 12px rgba(17,20,58,.07)}
 .pagos img{display:block}
+.medida-ej li b{font-weight:800}
+.pagos.fr{margin-top:auto;padding-top:18px}
+.pagos.fr span{min-width:0;height:42px;padding:0 13px}
+.pagos.fr{gap:6px}.pagos.fr span{padding:0 9px}
+@media(min-width:900px){.pagos.fr{flex-wrap:nowrap}.pagos.fr span{flex:0 1 auto}.pagos.fr img{max-width:100%}}
