@@ -15,10 +15,10 @@
   d.addEventListener('click',function(e){
     var t=e.target; if(!t.closest) return;
     if(t.closest('.fc-abrir')){evento('trackCustom','AbrirChat'); return;}
-    var c=t.closest('a[href^="mailto:"],a[href*="t.me/"],a[href*="instagram.com/"],#fc-tg');
+    var c=t.closest('a[href^="mailto:"],a[href*="t.me/"],a[href*="wa.me/"],a[href*="instagram.com/"],#fc-tg');
     if(c){
       var h=c.getAttribute('href')||'';
-      evento('track','Contact',{via:h.indexOf('mailto:')===0?'correo':h.indexOf('instagram')>-1?'instagram':'telegram'});
+      evento('track','Contact',{via:h.indexOf('mailto:')===0?'correo':h.indexOf('instagram')>-1?'instagram':h.indexOf('wa.me')>-1?'whatsapp':'telegram'});
     }
   },true);
   function aviso(){
