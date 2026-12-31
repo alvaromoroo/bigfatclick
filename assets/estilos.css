@@ -449,3 +449,19 @@ details p{margin:10px 0 0;color:var(--gris)}
 .pagos.fr span{min-width:0;height:42px;padding:0 13px}
 .pagos.fr{gap:6px}.pagos.fr span{padding:0 9px}
 @media(min-width:900px){.pagos.fr{flex-wrap:nowrap}.pagos.fr span{flex:0 1 auto}.pagos.fr img{max-width:100%}}
+/* Portada: logos sin fondo */
+.pagos.fr{gap:10px 20px;align-items:center;flex-wrap:wrap}
+.pagos.fr span{background:none;border:0;box-shadow:none;padding:0;height:auto;min-width:0}
+.pagos.fr img{height:26px!important;max-width:none}
+.pagos.fr{gap:10px 16px}
+.pagos.fr img{height:24px!important}
+.pagos.fr img[alt="Meta"]{height:17px!important}
+.pagos.fr img[alt="Visa"]{height:15px!important}
+.pagos.fr img[alt="Stripe"]{height:21px!important}
+.pagos.fr img[alt="PayPal"]{height:20px!important}
+.pagos.fr img[alt="Google"][src$="google.svg"]{height:22px!important}
+.pagos.fr img[alt="Mastercard"]{height:27px!important}
+.frente.azul .lista small,.frente.azul small,.frente.azul .prep{color:rgba(255,255,255,.8)!important}
+.frente.azul small.prueba{color:rgba(255,255,255,.82)!important}
+.pagos.fr{gap:10px 12px}
+.pagos.fr img[alt="Shopify"]{height:21px!important}.pagos.fr img[alt="PayPal"]{height:18px!important}.pagos.fr img[alt="Stripe"]{height:19px!important}.pagos.fr img[alt="Mastercard"]{height:25px!important}.pagos.fr img[alt="Visa"]{height:14px!important}
