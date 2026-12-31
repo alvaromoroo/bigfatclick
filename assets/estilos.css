@@ -465,3 +465,14 @@ details p{margin:10px 0 0;color:var(--gris)}
 .frente.azul small.prueba{color:rgba(255,255,255,.82)!important}
 .pagos.fr{gap:10px 12px}
 .pagos.fr img[alt="Shopify"]{height:21px!important}.pagos.fr img[alt="PayPal"]{height:18px!important}.pagos.fr img[alt="Stripe"]{height:19px!important}.pagos.fr img[alt="Mastercard"]{height:25px!important}.pagos.fr img[alt="Visa"]{height:14px!important}
+/* Logos de marca siempre sin fondo */
+.card .ico.marca,.card .ico.marca.ancha{background:none!important;border:0!important;box-shadow:none!important;padding:0;width:auto;border-radius:0;justify-items:start}
+.card .ico.marca img{height:40px!important}
+.card .ico.marca.ancha img{height:30px!important}
+.card .ico.marca.ancha img[alt="Meta"]{height:24px!important}
+.card .icos{gap:18px;align-items:center}
+.pagos span{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-width:0!important;height:auto!important}
+.pagos{gap:12px 20px;align-items:center}
+.con-grupos li{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-width:0!important;height:auto!important}
+.con-grupos ul{gap:14px 26px;align-items:center}
+.card .ico.marca img[alt="WhatsApp"]{height:48px!important;margin-left:-4px}
