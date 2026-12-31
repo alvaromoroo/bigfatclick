@@ -432,3 +432,8 @@ details p{margin:10px 0 0;color:var(--gris)}
 .fc-aviso button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .fc-cambiar{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 @media(max-width:600px){.fc-aviso{left:10px;right:10px;bottom:10px;max-width:none}}
+
+/* Iconos dibujados de las tarjetas */
+.card .ico{width:60px;height:60px;border-radius:18px}
+.card .ico svg{width:32px;height:32px;fill:none;stroke:var(--tinta);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.card .ico.marca img{height:34px!important}
