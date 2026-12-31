@@ -1,7 +1,20 @@
 /* Plantilla «Regalo» de Fat Click. Construye la página entera con los datos del objeto NEGOCIO
    que cada regalo define en su index.html. Aquí no hay datos de ningún negocio.
    El marco (cabecera, títulos, botones, pie) es de Fat Click y usa assets/estilos.css.
-   La marca del negocio solo aparece dentro de las maquetas. */
+   La marca del negocio solo aparece dentro de las maquetas.
+
+   Claves opcionales de NEGOCIO (si falta el dato, el bloque no sale). Ejemplo completo: regalo/prueba-gimnasio/
+   - tipo: 'peluqueria' (por defecto), 'gimnasio', 'clinica', 'taller' o 'bar'. Cambia los textos de reserva,
+     el escaparate de la fachada, el símbolo y las seis aplicaciones. Cada texto se puede pisar en NEGOCIO.textos
+     con la misma clave que tiene en TIPOS (reservar, reservarCorto, paraReservar, elige, vinilo, calle…).
+   - marcaPropia: true quita el bloque «Tu marca» (fachada, logotipo y aplicaciones) cuando el negocio ya tiene la suya.
+   - esEjemplo: true pone «Es un ejemplo con un negocio inventado.»; sin él sale el aviso de propuesta
+     y el rótulo «Maqueta» sobre Instagram, Google y la web.
+   - fotos: fotos reales del negocio, de su propia web (local, sala, web y las que usen las piezas de tipo «foto» y el reel).
+   - simbolo: nombre de un dibujo de D (o simboloSVG con uno propio). aplicaciones: lista de seis (ver APS).
+   - reserva.horas: ['10:00', …] o [['18:30', 'Fuerza'], …] cuando cada hora lleva su clase.
+   - mensajes[i].icono, historia.pie, web.tituloServicios.
+   - visto, cuentas y propuesta: los tres bloques nuevos. La propuesta sustituye al cierre. */
 (function(){
 'use strict';
 var N = NEGOCIO, T_ = N.textos || {};
@@ -12,6 +25,40 @@ var $$ = function(s, r){ return Array.prototype.slice.call((r || document).query
 var tel = N.telefono || '';
 var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 var UID = 0;
+var EJ = N.esEjemplo === true;            // negocio inventado: sale el aviso de ejemplo y no los rótulos de «Maqueta»
+var MP = N.marcaPropia === true;          // el negocio ya tiene su marca: no se le propone otra (sin fachada, logotipo ni aplicaciones)
+
+/* ---------- Tipo de negocio ---------- */
+// Lo que cambia de un oficio a otro. Cada regalo puede pisar cualquiera de estos textos en NEGOCIO.textos
+// (misma clave) y elegir sus seis aplicaciones en NEGOCIO.aplicaciones.
+var TIPOS = {
+  peluqueria: {clientes: 'clientes', reservar: 'Pedir cita', reservarCorto: 'Pedir cita', paraReservar: 'pedir cita', elige: 'día y hora',
+    pasoHora: 'Elige la hora', pasoHoraSub: 'Horas libres', enWeb: 'Citas en', vinilo: 'Con cita', calle: 'Del rótulo a la bolsa',
+    historiaPie: 'Una historia con los huecos de la semana.', gfServicios: 'Servicios', webServicios: 'Qué hacemos',
+    simbolo: 'peine', aplicaciones: ['tarjeta', 'cita', 'vinilo', 'bolsa', 'cartel', 'vale']},
+  gimnasio: {clientes: 'socios', reservar: 'Reservar clase de prueba', reservarCorto: 'Reservar', paraReservar: 'reservar una clase de prueba', elige: 'día y clase',
+    pasoHora: 'Elige la clase y la hora', pasoHoraSub: 'Clases con plaza', enWeb: 'Reservas en', vinilo: 'Ven a probar una clase', calle: 'Del rótulo a la camiseta',
+    historiaPie: 'Una historia con las clases de la semana.', gfServicios: 'Servicios', webServicios: 'Qué hacemos',
+    simbolo: 'pesa', aplicaciones: ['tarjeta', 'bono', 'vinilo', 'camiseta', 'cartel', 'pase']},
+  clinica: {clientes: 'pacientes', reservar: 'Pedir cita', reservarCorto: 'Pedir cita', paraReservar: 'pedir cita', elige: 'día y hora',
+    pasoHora: 'Elige la hora', pasoHoraSub: 'Horas libres', enWeb: 'Citas en', vinilo: 'Con cita previa', calle: 'Del rótulo a la tarjeta de cita',
+    historiaPie: 'Una historia con los huecos de la semana.', gfServicios: 'Servicios', webServicios: 'Qué hacemos',
+    simbolo: 'cruz', aplicaciones: ['tarjeta', 'cita', 'vinilo', 'camiseta', 'cartel', 'bono']},
+  taller: {clientes: 'clientes', reservar: 'Pedir cita', reservarCorto: 'Pedir cita', paraReservar: 'pedir cita', elige: 'día y hora',
+    pasoHora: 'Elige la hora', pasoHoraSub: 'Horas libres', enWeb: 'Citas en', vinilo: 'Con cita previa', calle: 'Del rótulo a la ropa de trabajo',
+    historiaPie: 'Una historia con los huecos de la semana.', gfServicios: 'Servicios', webServicios: 'Qué hacemos',
+    simbolo: 'llave', aplicaciones: ['tarjeta', 'cita', 'vinilo', 'camiseta', 'cartel', 'hoja']},
+  bar: {clientes: 'clientes', reservar: 'Reservar mesa', reservarCorto: 'Reservar', paraReservar: 'reservar mesa', elige: 'día y hora',
+    pasoHora: 'Elige la hora', pasoHoraSub: 'Horas con mesa', enWeb: 'Reservas en', vinilo: 'Reserva tu mesa', calle: 'Del rótulo al posavasos',
+    historiaPie: 'Una historia con lo que hay esta semana.', gfServicios: 'Carta', webServicios: 'Qué hay',
+    simbolo: 'cubiertos', aplicaciones: ['tarjeta', 'posavasos', 'vinilo', 'camiseta', 'cartel', 'hoja']}
+};
+var TIPO = TIPOS[N.tipo] ? N.tipo : 'peluqueria', TP = TIPOS[TIPO];
+function tx(k){ return T_[k] != null ? T_[k] : TP[k]; }
+// Números escritos, para los títulos que cuentan cosas
+var NUMS = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'];
+function num(n){ return NUMS[n] || String(n); }
+function Num(n){ var t = num(n); return t.charAt(0).toUpperCase() + t.slice(1); }
 
 // Escapa el texto y evita que el teléfono se parta en dos líneas
 function esc(t){
@@ -43,6 +90,29 @@ var FUENTES = [{f: 'Figtree', u: W + 'assets/fonts/figtree.woff2', w: '300 900',
   if (css){ var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); }
 })();
 
+/* ---------- Dibujos ---------- */
+// Dibujos de 100 × 100 que usan currentColor, todos con el mismo trazo. Sirven para las historias destacadas
+// (destacadas[i].dibujo) y, si el negocio no trae símbolo propio (simboloSVG), como símbolo de la marca (simbolo: 'pesa').
+var TR = ' fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
+var D = {
+  peine: '<rect x="14" y="30" width="72" height="14" rx="4" fill="currentColor"/><g fill="currentColor"><rect x="18" y="44" width="4" height="28"/><rect x="27" y="44" width="4" height="28"/><rect x="36" y="44" width="4" height="28"/><rect x="45" y="44" width="4" height="28"/><rect x="54" y="44" width="4" height="28"/><rect x="63" y="44" width="4" height="28"/><rect x="72" y="44" width="4" height="28"/><rect x="81" y="44" width="4" height="28"/></g>',
+  gota: '<path d="M50 10C50 10 22 44 22 62a28 28 0 0 0 56 0C78 44 50 10 50 10Z" fill="currentColor"/>',
+  agenda: '<rect x="16" y="22" width="68" height="62" rx="8" fill="none" stroke="currentColor" stroke-width="7"/><path d="M16 42h68M34 12v18M66 12v18" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="62" r="7" fill="currentColor"/>',
+  reloj: '<circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="7"/><path d="M50 30v21l14 9" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>',
+  pin: '<path d="M50 90S22 62 22 40a28 28 0 0 1 56 0c0 22-28 50-28 50z" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="40" r="9" fill="currentColor"/>',
+  pesa: '<path d="M31 50h38"' + TR + '/><rect x="19" y="27" width="13" height="46" rx="5" fill="currentColor"/><rect x="68" y="27" width="13" height="46" rx="5" fill="currentColor"/><rect x="7" y="37" width="9" height="26" rx="4" fill="currentColor"/><rect x="84" y="37" width="9" height="26" rx="4" fill="currentColor"/>',
+  pulso: '<path d="M8 54h19l9-24 14 44 10-30 6 10h26"' + TR + '/>',
+  corazon: '<path d="M50 85S15 63 15 38a18.5 18.5 0 0 1 35-8 18.5 18.5 0 0 1 35 8c0 25-35 47-35 47z"' + TR + '/>',
+  llave: '<g transform="translate(4 4) scale(3.84)" fill="none" stroke="currentColor" stroke-width="1.82" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g>',
+  cubiertos: '<path d="M26 12v22a13 13 0 0 0 26 0V12M39 12v76M74 88V12c-10 8-14 22-14 40h14"' + TR + '/>',
+  cruz: '<path d="M38 13h24v25h25v24H62v25H38V62H13V38h25z"' + TR + '/>',
+  calendario: '<rect x="16" y="22" width="68" height="62" rx="8"' + TR + '/><path d="M16 42h68M34 12v18M66 12v18"' + TR + '/><g fill="currentColor"><circle cx="34" cy="57" r="4.5"/><circle cx="50" cy="57" r="4.5"/><circle cx="66" cy="57" r="4.5"/><circle cx="34" cy="71" r="4.5"/><circle cx="50" cy="71" r="4.5"/></g>',
+  grupo: '<circle cx="50" cy="33" r="12"' + TR + '/><path d="M27 84c0-15 10-24 23-24s23 9 23 24"' + TR + '/><circle cx="19" cy="45" r="8"' + TR + '/><path d="M6 78c0-9 5-15 12-17"' + TR + '/><circle cx="81" cy="45" r="8"' + TR + '/><path d="M94 78c0-9-5-15-12-17"' + TR + '/>'
+};
+// Símbolo de la marca: el SVG propio del negocio; si no lo trae, un dibujo de la lista (simbolo) o el de su tipo
+var SIMBOLO = N.simboloSVG || D[N.simbolo] || D[TP.simbolo];
+D.simbolo = SIMBOLO;
+
 /* ---------- Piezas pequeñas de dibujo ---------- */
 // Texto en SVG. o: x, y, s (tamaño), f (color), l (línea o líneas), a (anclaje), i (cursiva), w (peso),
 // t (true = letra de texto), ff (familia a mano), lh (interlínea), mw (ancho máximo), ls (espaciado), op (opacidad)
@@ -54,8 +124,8 @@ function T(o){
     l.map(function(t, k){ return '<tspan x="' + o.x + '"' + (k ? ' dy="' + lh + 'em"' : '') + '>' + esc(t) + '</tspan>'; }).join('') + '</text>';
 }
 // Símbolo de la marca colocado dentro de otro SVG
-function sim(x, y, t, color){ return '<g transform="translate(' + x + ' ' + y + ') scale(' + (t / 100) + ')" color="' + color + '">' + N.simboloSVG + '</g>'; }
-function simSVG(){ return '<svg viewBox="0 0 100 100" aria-hidden="true">' + N.simboloSVG + '</svg>'; }
+function sim(x, y, t, color){ return '<g transform="translate(' + x + ' ' + y + ') scale(' + (t / 100) + ')" color="' + color + '">' + SIMBOLO + '</g>'; }
+function simSVG(){ return '<svg viewBox="0 0 100 100" aria-hidden="true">' + SIMBOLO + '</svg>'; }
 // Logotipo en HTML: vertical por defecto, «h» en horizontal
 function logo(cls){ return '<span class="rg-lg' + (cls ? ' ' + cls : '') + '">' + simSVG() + '<span class="t"><b>' + esc(N.nombreCorto) + '</b><small>' + esc(N.oficio) + '</small></span></span>'; }
 
@@ -87,6 +157,9 @@ var I = {
   rayo: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
   micro: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
   atras: '<path d="M15 5l-7 7 7 7"/>',
+  pesa: '<path d="M8 12h8M5.5 7.5v9M18.5 7.5v9M2.5 10v4M21.5 10v4"/>',
+  grupo: '<circle cx="9" cy="8.5" r="3"/><path d="M3 19c.6-3.4 3-5 6-5s5.4 1.6 6 5M16 5.8a3 3 0 0 1 0 5.6M18 14.4c1.7.7 2.7 2.3 3 4.6"/>',
+  vuelve: '<path d="M2 5v6h6"/><path d="M4.5 15a8.5 8.5 0 1 0 2-8.8L2 11"/>',
   puntos: '<circle cx="12" cy="5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/>'
 };
 function ic(n, cls){ return '<svg class="rg-ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[n] + '</svg>'; }
@@ -95,16 +168,7 @@ var ESTADO = '<svg viewBox="0 0 18 12" width="18" height="12" aria-hidden="true"
   '<svg viewBox="0 0 26 12" width="26" height="12" aria-hidden="true"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="23.5" y="4" width="2" height="4" rx="1" opacity=".5"/></svg>';
 function estado(){ return '<div class="fono-estado"><b>9:41</b><span>' + ESTADO + '</span></div>'; }
 
-// Dibujos de las historias destacadas (SVG de 100 × 100)
-var D = {
-  simbolo: N.simboloSVG,
-  peine: '<rect x="14" y="30" width="72" height="14" rx="4" fill="currentColor"/><g fill="currentColor"><rect x="18" y="44" width="4" height="28"/><rect x="27" y="44" width="4" height="28"/><rect x="36" y="44" width="4" height="28"/><rect x="45" y="44" width="4" height="28"/><rect x="54" y="44" width="4" height="28"/><rect x="63" y="44" width="4" height="28"/><rect x="72" y="44" width="4" height="28"/><rect x="81" y="44" width="4" height="28"/></g>',
-  gota: '<path d="M50 10C50 10 22 44 22 62a28 28 0 0 0 56 0C78 44 50 10 50 10Z" fill="currentColor"/>',
-  agenda: '<rect x="16" y="22" width="68" height="62" rx="8" fill="none" stroke="currentColor" stroke-width="7"/><path d="M16 42h68M34 12v18M66 12v18" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="62" r="7" fill="currentColor"/>',
-  reloj: '<circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="7"/><path d="M50 30v21l14 9" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>',
-  pin: '<path d="M50 90S22 62 22 40a28 28 0 0 1 56 0c0 22-28 50-28 50z" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="40" r="9" fill="currentColor"/>'
-};
-function dib(n){ return '<svg viewBox="0 0 100 100" aria-hidden="true">' + (D[n] || D.simbolo) + '</svg>'; }
+function dib(n){ return '<svg viewBox="0 0 100 100" aria-hidden="true">' + (D[n] || SIMBOLO) + '</svg>'; }
 
 /* ---------- Las piezas de Instagram (SVG de 1080 × 1350, las que se descargan) ---------- */
 function esq(f){
@@ -118,7 +182,27 @@ function piePieza(e){
     T({x: 154, y: 1284, s: 46, f: e.fg, l: N.nombreCorto, mw: 420}) +
     T({x: 1000, y: 1280, s: 30, f: e.fg, l: '@' + N.usuario, a: 'end', t: 1, op: .78, mw: 400});
 }
+// Fotos reales del negocio, sacadas de su propia web: N.fotos = {clave: 'fotos/archivo.jpg'}.
+// Claves con uso fijo: local (ficha de Google), sala (galería de Google) y web (portada de la web). Las demás, para las piezas.
+var FOT = N.fotos || {}, NF = 0;
+function rutaFoto(k){ return k ? (FOT[k] || (/[.\/]/.test(k) ? k : '')) : ''; }
+function fotoReal(k){ return '<img class="rg-fr" src="' + esc(FOT[k]) + '" alt="Foto de ' + esc(N.nombre) + '" loading="lazy">'; }
+// Una foto a sangre con un velo del color oscuro de la marca, para que el texto se lea encima
+function fotoFondo(src, an, al, enc){
+  var id = 'rgv' + (++NF);
+  return '<image href="' + esc(src) + '" x="0" y="0" width="' + an + '" height="' + al + '" preserveAspectRatio="' + (enc || 'xMidYMid') + ' slice"/>' +
+    '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + C[1] + '" stop-opacity=".62"/><stop offset=".26" stop-color="' + C[1] + '" stop-opacity=".2"/>' +
+    '<stop offset=".5" stop-color="' + C[1] + '" stop-opacity=".42"/><stop offset=".78" stop-color="' + C[1] + '" stop-opacity=".9"/><stop offset="1" stop-color="' + C[1] + '" stop-opacity=".97"/></linearGradient></defs>' +
+    '<rect width="' + an + '" height="' + al + '" fill="url(#' + id + ')"/>';
+}
 var PLANTILLAS = {
+  // Una foto real del negocio con el titular encima (p.foto: clave de N.fotos; p.encuadre: xMidYMin, xMidYMax…)
+  foto: function(p, e){
+    var n = p.lineas.length, s = 168, yb = (p.sub ? 1004 : 1092) - (n - 1) * s * 1.04;
+    return fotoFondo(rutaFoto(p.foto), 1080, 1350, p.encuadre) + sim(80, 84, 92, e.ac) +
+      T({x: 76, y: yb, s: s, f: e.fg, l: p.lineas, lh: 1.04, mw: 930}) +
+      (p.sub ? '<rect x="80" y="1062" width="110" height="6" fill="' + e.ac + '"/>' + T({x: 80, y: 1140, s: 44, f: e.fg, l: p.sub, t: 1, op: .92, mw: 900}) : '');
+  },
   // Tipografía grande, con un aro de fondo
   titular: function(p, e){
     var n = p.lineas.length, s = 176, yb = (p.sub ? 1000 : 1090) - (n - 1) * s * 1.04;
@@ -194,6 +278,7 @@ var PLANTILLAS = {
 };
 function pieza(p, cls){
   var e = esq(p.fondo || 1), tipo = PLANTILLAS[p.tipo] ? p.tipo : 'titular';
+  if (tipo === 'foto'){ if (rutaFoto(p.foto)) e = esq(1); else tipo = 'titular'; }
   var alt = tipo === 'logo' ? 'Logotipo de ' + N.nombre : 'Imagen: ' + [].concat(p.numero || [], p.unidad || [], p.lineas || []).join(' ');
   return '<svg class="rg-pz' + (cls ? ' ' + cls : '') + '" viewBox="0 0 1080 1350" role="img" aria-label="' + esc(alt) + '">' +
     '<rect width="1080" height="1350" fill="' + e.bg + '"/>' + PLANTILLAS[tipo](p, e) + (tipo === 'logo' ? '' : piePieza(e)) + '</svg>';
@@ -223,7 +308,8 @@ function historia(){
 }
 function reel(){
   var r = N.reel, o = '<svg class="rg-pz" viewBox="0 0 1080 1920" role="img" aria-label="Portada del reel: ' + esc(r.lineas.join(' ')) + '">' +
-    '<rect width="1080" height="1920" fill="' + C[1] + '"/><svg x="0" y="0" width="1080" height="1920" viewBox="0 0 1080 1920" overflow="hidden">' + sim(420, 700, 1100, mix(C[1], C[2], .9)) + '</svg>';
+    '<rect width="1080" height="1920" fill="' + C[1] + '"/>' + (rutaFoto(r.foto) ? fotoFondo(rutaFoto(r.foto), 1080, 1920, r.encuadre) :
+    '<svg x="0" y="0" width="1080" height="1920" viewBox="0 0 1080 1920" overflow="hidden">' + sim(420, 700, 1100, mix(C[1], C[2], .9)) + '</svg>');
   o += T({x: 76, y: 420, s: 180, f: C[4], l: r.lineas, lh: 1.06, mw: 930});
   o += '<circle cx="180" cy="1180" r="98" fill="none" stroke="' + C[4] + '" stroke-width="6"/><path d="M152 1128v104l88-52z" fill="' + C[4] + '"/>';
   // interfaz del reel
@@ -235,6 +321,25 @@ function reel(){
 }
 
 /* ---------- La fachada del local, antes y después ---------- */
+// Lo que se ve por el escaparate cuando el local ya tiene su marca (268 × 278, el suelo empieza en 216)
+function interior(){
+  var A = mix(C[1], BLANCO, .14), B = mix(C[1], BLANCO, .06), V = '#C6D3CF', S = '#1d1d1d';
+  if (TIPO === 'gimnasio') return '<rect x="154" y="64" width="9" height="152" fill="' + A + '"/><rect x="222" y="64" width="9" height="152" fill="' + A + '"/><rect x="144" y="212" width="98" height="8" rx="3" fill="' + A + '"/>' +
+    '<rect x="124" y="114" width="136" height="7" rx="3.5" fill="' + V + '"/><rect x="134" y="92" width="12" height="50" rx="4" fill="' + C[2] + '"/><rect x="238" y="92" width="12" height="50" rx="4" fill="' + C[2] + '"/><rect x="124" y="102" width="8" height="30" rx="3" fill="' + B + '"/><rect x="252" y="102" width="8" height="30" rx="3" fill="' + B + '"/>' +
+    '<ellipse cx="76" cy="236" rx="34" ry="6" fill="' + S + '"/><path d="M60 190a16 16 0 0 1 32 0" fill="none" stroke="' + B + '" stroke-width="8"/><circle cx="76" cy="208" r="24" fill="' + B + '"/><circle cx="68" cy="200" r="6" fill="#fff" opacity=".14"/>';
+  if (TIPO === 'clinica') return '<rect x="170" y="60" width="72" height="72" rx="8" fill="#F1F4F3"/><path d="M198 76h16v14h14v16h-14v14h-16v-14h-14V90h14z" fill="' + C[1] + '"/>' +
+    '<ellipse cx="112" cy="236" rx="86" ry="6" fill="' + S + '"/><path d="M52 182v46M172 182v46" stroke="' + A + '" stroke-width="7" stroke-linecap="round"/>' +
+    '<path d="M30 170l-12-30h34l14 30z" fill="#E9EEF0"/><rect x="28" y="166" width="162" height="17" rx="8" fill="#E9EEF0"/><rect x="28" y="179" width="162" height="4" rx="2" fill="#000" opacity=".12"/>';
+  if (TIPO === 'taller') return '<rect x="30" y="60" width="10" height="158" fill="' + A + '"/><rect x="228" y="60" width="10" height="158" fill="' + A + '"/>' +
+    '<ellipse cx="134" cy="238" rx="92" ry="6" fill="' + S + '"/><rect x="72" y="206" width="26" height="30" rx="5" fill="' + S + '"/><rect x="170" y="206" width="26" height="30" rx="5" fill="' + S + '"/>' +
+    '<path d="M62 220v-42l20-44h104l20 44v42z" fill="' + B + '"/><path d="M90 140h88l14 32H76z" fill="' + V + '" opacity=".85"/><rect x="62" y="196" width="144" height="6" fill="' + A + '"/>' +
+    '<circle cx="84" cy="188" r="9" fill="#FFEBC0"/><circle cx="184" cy="188" r="9" fill="#FFEBC0"/><rect x="112" y="184" width="44" height="10" rx="3" fill="' + A + '"/>';
+  if (TIPO === 'bar') return '<rect x="134" y="92" width="120" height="5" fill="' + A + '"/><rect x="144" y="62" width="12" height="30" rx="4" fill="' + C[2] + '"/><rect x="164" y="54" width="12" height="38" rx="4" fill="' + V + '"/><rect x="184" y="66" width="12" height="26" rx="4" fill="' + C[4] + '"/><rect x="204" y="58" width="12" height="34" rx="4" fill="' + C[2] + '"/><rect x="224" y="64" width="12" height="28" rx="4" fill="' + V + '"/>' +
+    '<rect x="14" y="146" width="240" height="72" fill="' + B + '"/><rect x="8" y="138" width="252" height="11" rx="3" fill="' + C[2] + '"/>' +
+    [64, 134, 204].map(function(x){ return '<rect x="' + (x - 3) + '" y="182" width="6" height="52" fill="' + S + '"/><rect x="' + (x - 18) + '" y="174" width="36" height="10" rx="5" fill="' + C[4] + '"/><rect x="' + (x - 12) + '" y="212" width="24" height="4" fill="' + S + '"/>'; }).join('');
+  return '<path d="M160 216V104a44 44 0 0 1 88 0v112z" fill="#C6D3CF" stroke="' + C[2] + '" stroke-width="5"/><path d="M176 190l44-62M192 204l40-56" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>' +
+    '<rect x="46" y="130" width="58" height="62" rx="16" fill="' + mix(C[1], BLANCO, .06) + '"/><rect x="38" y="184" width="76" height="20" rx="9" fill="' + mix(C[1], BLANCO, .14) + '"/><rect x="72" y="204" width="8" height="30" fill="#1d1d1d"/><ellipse cx="76" cy="238" rx="30" ry="6" fill="#1d1d1d"/>';
+}
 function fachada(des){
   var u = 'rgf' + (++UID);
   var M = des ? C[1] : '#AEB3B8', Mo = mix(M, NEGRO, .3), Mc = mix(M, BLANCO, .16);
@@ -284,9 +389,7 @@ function fachada(des){
   o += '<rect x="338" y="348" width="268" height="278" fill="' + cr + '"/><svg x="338" y="348" width="268" height="278" viewBox="0 0 268 278" overflow="hidden">';
   if (des){
     o += '<rect width="268" height="278" fill="' + mix(C[3], NEGRO, .34) + '"/><rect y="216" width="268" height="62" fill="' + mix(C[1], NEGRO, .5) + '"/>' +
-      '<circle cx="74" cy="60" r="84" fill="url(#' + u + 'l)"/><path d="M74 0v42" stroke="' + C[2] + '" stroke-width="2"/><circle cx="74" cy="56" r="15" fill="#FFEBC0"/>' +
-      '<path d="M160 216V104a44 44 0 0 1 88 0v112z" fill="#C6D3CF" stroke="' + C[2] + '" stroke-width="5"/><path d="M176 190l44-62M192 204l40-56" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>' +
-      '<rect x="46" y="130" width="58" height="62" rx="16" fill="' + mix(C[1], BLANCO, .06) + '"/><rect x="38" y="184" width="76" height="20" rx="9" fill="' + mix(C[1], BLANCO, .14) + '"/><rect x="72" y="204" width="8" height="30" fill="#1d1d1d"/><ellipse cx="76" cy="238" rx="30" ry="6" fill="#1d1d1d"/>';
+      '<circle cx="74" cy="60" r="84" fill="url(#' + u + 'l)"/><path d="M74 0v42" stroke="' + C[2] + '" stroke-width="2"/><circle cx="74" cy="56" r="15" fill="#FFEBC0"/>' + interior();
   } else {
     var p = '';
     for (var yy = 6; yy < 150; yy += 12) p += 'M0 ' + yy + 'H268';
@@ -334,7 +437,7 @@ function puerta(){
     o += T({x: 330, y: y, s: 22, f: C[4], l: f[0], a: 'middle', t: 1, w: 700, mw: 330}) + T({x: 330, y: y + 28, s: 22, f: C[4], l: f[1], a: 'middle', t: 1, op: .82, mw: 330});
   });
   var yf = 362 + H.length * 62;
-  o += '<path d="M220 ' + (yf - 8) + 'h220" stroke="' + C[2] + '" stroke-width="2"/>' + T({x: 330, y: yf + 42, s: 32, f: C[4], l: 'Con cita', a: 'middle', i: 1}) + T({x: 330, y: yf + 82, s: 25, f: C[2], l: tel, a: 'middle', t: 1, w: 700});
+  o += '<path d="M220 ' + (yf - 8) + 'h220" stroke="' + C[2] + '" stroke-width="2"/>' + T({x: 330, y: yf + 42, s: 32, f: C[4], l: tx('vinilo'), a: 'middle', i: 1, mw: tx('vinilo').length > 9 ? 340 : 0}) + T({x: 330, y: yf + 82, s: 25, f: C[2], l: tel, a: 'middle', t: 1, w: 700});
   // reflejos, marco y tirador
   o += '<path d="M72 40h170L72 560z" fill="#fff" opacity=".06"/><path d="M400 40h90L250 720h-90z" fill="#fff" opacity=".04"/>' +
     '<rect width="600" height="42" fill="' + C[1] + '"/><rect width="72" height="720" fill="' + C[1] + '"/><rect x="540" width="60" height="720" fill="' + C[1] + '"/><rect x="68" y="42" width="4" height="678" fill="' + mix(C[1], BLANCO, .2) + '"/><rect x="540" y="42" width="3" height="678" fill="' + mix(C[1], NEGRO, .4) + '"/><rect x="72" y="42" width="468" height="4" fill="' + mix(C[1], NEGRO, .4) + '"/>' +
@@ -362,11 +465,39 @@ function cartel(){
     '<path d="M310 430h72" stroke="' + C[2] + '" stroke-width="2"/>' + T({x: 346, y: 500, s: 46, f: C[2], l: N.nombreCorto, a: 'middle', mw: 180}) + T({x: 346, y: 548, s: 19, f: C[4], l: tel, a: 'middle', t: 1, w: 700});
   return o + '</svg>';
 }
+function camiseta(){
+  var o = '<svg class="rg-ap" viewBox="0 0 520 600" role="img" aria-label="La camiseta con el logotipo">';
+  o += '<ellipse cx="260" cy="566" rx="170" ry="13" fill="#000" opacity=".14"/>' +
+    '<path d="M186 74C214 108 306 108 334 74L436 112 506 226 436 276 404 240V528a16 16 0 0 1-16 16H132a16 16 0 0 1-16-16V240L84 276 14 226 84 112Z" fill="' + C[1] + '"/>' +
+    '<path d="M116 240L84 276 14 226 84 112 150 88Z" fill="#000" opacity=".12"/><path d="M404 240l32 36 70-50-70-114-66-24Z" fill="#000" opacity=".12"/>' +
+    '<path d="M186 74C214 108 306 108 334 74" fill="none" stroke="' + mix(C[1], BLANCO, .22) + '" stroke-width="12" stroke-linecap="round"/><path d="M116 260v268M404 260v268" stroke="#fff" stroke-width="2" opacity=".06"/>' +
+    '<path d="M150 150h60L170 544h-38a16 16 0 0 1-16-16V240z" fill="#fff" opacity=".04"/>' +
+    sim(222, 196, 76, C[2]) + T({x: 260, y: 352, s: 68, f: C[4], l: N.nombreCorto, a: 'middle', mw: 236}) + T({x: 264, y: 388, s: 14.5, f: C[3], l: may(N.oficio), a: 'middle', t: 1, w: 600, ls: '0.34em', mw: 236});
+  return o + '</svg>';
+}
+function toalla(){
+  var o = '<svg class="rg-ap" viewBox="0 0 520 600" role="img" aria-label="La toalla con el logotipo">';
+  o += '<rect x="60" y="70" width="400" height="14" rx="7" fill="#9aa0a6"/><circle cx="60" cy="77" r="13" fill="#7d848a"/><circle cx="460" cy="77" r="13" fill="#7d848a"/>' +
+    '<ellipse cx="260" cy="566" rx="150" ry="11" fill="#000" opacity=".12"/>' +
+    '<path d="M132 78h256v452a12 12 0 0 1-12 12H144a12 12 0 0 1-12-12z" fill="' + C[1] + '"/><path d="M132 78h256v36H132z" fill="#000" opacity=".2"/>' +
+    '<path d="M132 78h70L176 542h-32a12 12 0 0 1-12-12z" fill="#fff" opacity=".05"/>' +
+    '<rect x="132" y="452" width="256" height="12" fill="' + C[2] + '"/><rect x="132" y="476" width="256" height="5" fill="' + C[2] + '"/>' +
+    sim(222, 190, 76, C[2]) + T({x: 260, y: 346, s: 64, f: C[4], l: N.nombreCorto, a: 'middle', mw: 220}) + T({x: 264, y: 380, s: 14, f: C[3], l: may(N.oficio), a: 'middle', t: 1, w: 600, ls: '0.34em', mw: 220});
+  return o + '</svg>';
+}
+function posavasos(){
+  var o = '<svg class="rg-ap" viewBox="0 0 520 600" role="img" aria-label="Los posavasos con el logotipo">';
+  o += '<ellipse cx="206" cy="372" rx="150" ry="14" fill="#000" opacity=".12"/><circle cx="200" cy="214" r="152" fill="' + C[4] + '"/><circle cx="200" cy="214" r="136" fill="none" stroke="' + C[1] + '" stroke-width="2" opacity=".5"/>' +
+    sim(128, 142, 144, C[1]) +
+    '<ellipse cx="326" cy="556" rx="150" ry="14" fill="#000" opacity=".16"/><circle cx="320" cy="396" r="152" fill="' + C[1] + '"/><circle cx="320" cy="396" r="136" fill="none" stroke="' + C[2] + '" stroke-width="2.5"/>' +
+    sim(294, 286, 52, C[2]) + T({x: 320, y: 420, s: 66, f: C[4], l: N.nombreCorto, a: 'middle', mw: 220}) + T({x: 323, y: 454, s: 13, f: C[3], l: may(N.oficio), a: 'middle', t: 1, w: 600, ls: '0.34em', mw: 200});
+  return o + '</svg>';
+}
 function mapa(){
   return '<svg class="rg-ap" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="300" fill="#E8EEF1"/>' +
     '<path d="M-10 70L310 40M-10 190L310 150M70 -10L100 310M210 -10L230 310" stroke="#fff" stroke-width="18"/><path d="M-10 250L310 230M150 -10L160 310" stroke="#fff" stroke-width="9"/>' +
     '<path d="M112 84l86-8 6 60-88 10z" fill="#CFE5CF"/><path d="M240 170l70-8v70l-66 6z" fill="#F4E8C8"/>' +
-    '<path d="M150 66c-20 0-34 15-34 33 0 24 34 58 34 58s34-34 34-58c0-18-14-33-34-33z" fill="' + C[1] + '" stroke="#fff" stroke-width="3"/><g transform="translate(135 82) scale(.3)" color="' + C[2] + '">' + N.simboloSVG + '</g></svg>';
+    '<path d="M150 66c-20 0-34 15-34 33 0 24 34 58 34 58s34-34 34-58c0-18-14-33-34-33z" fill="' + C[1] + '" stroke="#fff" stroke-width="3"/><g transform="translate(135 82) scale(.3)" color="' + C[2] + '">' + SIMBOLO + '</g></svg>';
 }
 
 /* ---------- Calendario ---------- */
@@ -385,16 +516,26 @@ function fechaPub(i){ var d = FECHAS[i]; return d ? {d: d, dia: DIAS[new Date(ME
 /* ====================================================================
    LA PÁGINA
    ==================================================================== */
-var BLOQUES = [
-  // id, nombre en la barra, nombre en el índice de la portada
-  ['marca', 'Marca', 'Tu marca'],
+var BLOQUES = [];
+// id, nombre en la barra, nombre en el índice de la portada
+if (N.visto) BLOQUES.push(['visto', 'Lo que hemos visto', 'Lo que hemos visto']);
+if (N.cuentas) BLOQUES.push(['cuentas', 'Las cuentas', 'Las cuentas']);
+if (!MP) BLOQUES.push(['marca', 'Marca', 'Tu marca']);
+BLOQUES.push(
   ['instagram', 'Instagram', 'Tu Instagram'],
   ['google', 'Google', 'Tu ficha de Google'],
   ['web', 'Web', 'Tu web'],
   ['mensajes', 'Mensajes', 'Tus mensajes'],
-  ['publicaciones', 'Publicaciones', 'Ocho publicaciones'],
+  ['publicaciones', 'Publicaciones', Num(P.length) + ' publicaciones'],
   ['plan', 'Primeros pasos', 'Por dónde empezar']
-];
+);
+// El último bloque: la propuesta con su precio, si el regalo la trae; si no, el cierre de siempre
+var FIN = N.propuesta ? ['propuesta', 'Nuestra propuesta'] : ['cierre', '¿Te gusta?'];
+// Lo que se avisa en la portada y antes del pie
+var NOTA = EJ ? '<p class="rg-ej">Es un ejemplo con un negocio inventado.</p>' :
+  '<p class="rg-ej">Propuesta preparada por Fat Click para ' + esc(N.nombre) + '. No es su web ni sus perfiles oficiales.</p>';
+// Rótulo de las maquetas cuando el negocio es real
+var MAQ = EJ ? '' : '<span class="rg-maq">Maqueta</span>';
 // Titulares: cada línea va entera, y el salto cae donde se ha decidido (coma, punto o grupo de sentido)
 function L(){ return Array.prototype.map.call(arguments, function(l){ return '<span class="rg-l">' + l + '</span>'; }).join(''); }
 var masc = function(n, alt, cls){ return '<img class="rg-masc' + (cls ? ' ' + cls : '') + '" src="' + IMG + n + '.webp" alt="' + (alt || '') + '"' + (alt ? '' : ' aria-hidden="true"') + ' loading="lazy" width="900" height="880">'; };
@@ -408,22 +549,45 @@ H += '<a class="skip" href="#contenido">Saltar al contenido</a>' +
   '<button class="hamb" aria-expanded="false" aria-controls="movil" aria-label="Abrir menú"><span></span><span></span><span></span></button></div>' +
   '<nav class="movil" id="movil" aria-label="Menú móvil">' + MENU.map(function(m){ return '<a href="' + W + m[0] + '">' + m[1] + '</a>'; }).join('') + '<a href="' + W + 'contacto.html" class="btn">Contacto</a></nav></header>' +
   // índice del regalo: barra flotante abajo, con el bloque en el que estás
-  '<nav class="rg-nav" aria-label="Índice del regalo"><button type="button" class="rg-nav-b" aria-expanded="false" aria-controls="rg-nav-l"><i aria-hidden="true">' + ic('menu') + '</i><span><b>Índice</b><small></small></span></button>' +
-  '<ol id="rg-nav-l">' + BLOQUES.map(function(b){ return '<li><a href="#' + b[0] + '" data-ir="' + b[0] + '">' + b[1] + '</a></li>'; }).join('') + '<li><a href="#cierre" data-ir="cierre">¿Te gusta?</a></li></ol><u class="rg-nav-p" aria-hidden="true"></u></nav><main id="contenido">';
+  '<nav class="rg-nav' + (BLOQUES.length > 7 ? ' muchos' : '') + '" aria-label="Índice del regalo"><button type="button" class="rg-nav-b" aria-expanded="false" aria-controls="rg-nav-l"><i aria-hidden="true">' + ic('menu') + '</i><span><b>Índice</b><small></small></span></button>' +
+  '<ol id="rg-nav-l">' + BLOQUES.map(function(b){ return '<li><a href="#' + b[0] + '" data-ir="' + b[0] + '">' + b[1] + '</a></li>'; }).join('') + '<li><a href="#' + FIN[0] + '" data-ir="' + FIN[0] + '">' + FIN[1] + '</a></li></ol><u class="rg-nav-p" aria-hidden="true"></u></nav><main id="contenido">';
 
 /* --- portada --- */
 H += '<section class="hero rg-hero"><div class="wrap"><div>' +
   '<h1>' + L('Tu regalo,', '<span class="am">' + esc(N.nombre) + '</span>') + '</h1>' +
-  '<p class="sub">Esto es lo que haría un equipo que te lo lleva todo: tu marca, tu Instagram, tu ficha de Google, tu web y las publicaciones de un mes. Es gratis y es tuyo. Puedes usarlo aunque no nos contrates.</p>' +
-  '<ul class="rg-indice" aria-label="Qué hay dentro">' + BLOQUES.map(function(b){ return '<li><a href="#' + b[0] + '">' + b[2] + '</a></li>'; }).join('') + '</ul>' +
-  (N.esEjemplo ? '<p class="rg-ej">Es un ejemplo con un negocio inventado.</p>' : '') + '</div>' +
+  '<p class="sub">Esto es lo que haría un equipo que te lo lleva todo: ' + (MP ? '' : 'tu marca, ') + 'tu Instagram, tu ficha de Google, tu web y las publicaciones de un mes. Es gratis y es tuyo. Puedes usarlo aunque no nos contrates.</p>' +
+  '<ul class="rg-indice" aria-label="Qué hay dentro">' + BLOQUES.map(function(b){ return '<li><a href="#' + b[0] + '">' + b[2] + '</a></li>'; }).join('') + (N.propuesta ? '<li><a href="#propuesta">Nuestra propuesta</a></li>' : '') + '</ul>' +
+  NOTA + '</div>' +
   '<div class="rg-escena" aria-hidden="true"><div class="rg-carta c1">' + pieza(P[1].pieza) + '</div><div class="rg-carta c2">' + pieza(PORTADA) + '</div><div class="rg-carta c3">' + pieza(P[2].pieza) + '</div>' +
   '<div class="rg-tj rg-tj-a rg-escena-tj">' + logo() + '</div><i class="rg-conf a"></i><i class="rg-conf b"></i><i class="rg-conf c"></i>' +
   '<img class="rg-escena-m" src="' + IMG + 'amarilla-salta-contorno.webp" alt="" width="900" height="962" fetchpriority="high"></div>' +
   '</div></section>';
 
+/* --- Lo que hemos visto (solo si el regalo trae NEGOCIO.visto) --- */
+var V = N.visto;
+if (V) H += '<section id="visto" class="fondo rg-visto" data-bloque="visto"><div class="wrap"><div class="rg-cab3"><div><h2>' + L('Tu negocio,', 'visto como lo ve', 'un cliente nuevo.') + '</h2>' +
+  (V.intro ? '<p class="intro">' + esc(V.intro) + '</p>' : '') + '</div><img class="rg-masc rg-vis-m" src="' + IMG + 'amarilla-cabeza.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="787"></div>' +
+  '<div class="rg-vis">' +
+  ((V.bien || []).length ? '<div class="card rg-bien"><h3>Lo que ya haces bien</h3><ul class="lista corta">' + V.bien.map(function(b){ return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>' : '') +
+  ((V.escapa || []).length ? '<div class="rg-esc"><h3>Por dónde se te escapa gente</h3><div class="rg-fugas">' + V.escapa.map(function(f){
+    return '<article class="card rg-fuga"><h4>' + esc(f.titulo) + '</h4><p>' + esc(f.hecho) + '</p>' + (f.arreglo ? '<p class="rg-arr">' + ic('check') + '<span>' + esc(f.arreglo) + '</span></p>' : '') + '</article>';
+  }).join('') + '</div></div>' : '') + '</div>' +
+  (V.fecha ? '<p class="aviso-demo rg-mirado">Mirado el ' + esc(V.fecha) + ' en ' + esc(V.donde || 'tu ficha de Google, tu web y tu Instagram') + '.</p>' : '') + '</div></section>';
+
+/* --- Las cuentas (solo si el regalo trae NEGOCIO.cuentas). Los números vienen escritos: aquí solo se pintan --- */
+var Q = N.cuentas;
+if (Q) H += '<section id="cuentas" class="rg-tinta rg-cuentas" data-bloque="cuentas"><div class="wrap"><h2>' + L('Las cuentas,', 'a la vista.') + '</h2>' +
+  (Q.intro ? '<p class="intro">' + esc(Q.intro) + '</p>' : '') +
+  '<div class="rg-cts">' + (Q.tarjetas || []).map(function(t){
+    return '<article class="card rg-ct"><h3>' + esc(t.titulo) + '</h3><table class="rg-suma"><tbody>' + (t.filas || []).map(function(f){
+      return '<tr><th scope="row">' + esc(f[0]) + '</th><td>' + (f[2] ? '<i>' + esc(f[2]) + '</i>' : '') + esc(f[1]) + '</td></tr>';
+    }).join('') + '</tbody>' + (t.total ? '<tfoot><tr><th scope="row">' + esc(t.total[0]) + '</th><td>' + esc(t.total[1]) + '</td></tr></tfoot>' : '') + '</table>' +
+      (t.nota ? '<p class="rg-ct-n">' + esc(t.nota) + '</p>' : '') + '</article>';
+  }).join('') + '</div>' +
+  (Q.aviso ? '<p class="rg-ct-a">' + esc(Q.aviso) + '</p>' : '') + '</div></section>';
+
 /* --- 1. Tu marca, renovada --- */
-H += '<section id="marca" data-bloque="marca"><div class="wrap"><h2>' + L('Tu marca,', 'renovada.') + '</h2>' +
+if (!MP) H += '<section id="marca" data-bloque="marca"><div class="wrap"><h2>' + L('Tu marca,', 'renovada.') + '</h2>' +
   '<p class="intro">El nombre es el mismo. Lo que cambia es que el rótulo, la tarjeta y el perfil se reconocen como del mismo sitio. Arrastra la barra y compáralo.</p>' +
   '<div class="rg-comp" style="--p:50%"><div class="rg-comp-d">' + fachada(true) + '</div><div class="rg-comp-a">' + fachada(false) + '</div>' +
   '<span class="rg-comp-et a">Antes</span><span class="rg-comp-et d">Después</span><span class="rg-comp-tir" aria-hidden="true"><i>' + ic('izq') + ic('der') + '</i></span>' +
@@ -437,7 +601,7 @@ var VERS = [
   ['Sobre oscuro', 'La del rótulo y los fondos oscuros.', 'v2', logo()],
   ['Solo el símbolo', 'Para la foto de perfil. Se distingue también en pequeño, que es como se ve casi siempre.', 'v3', '<span class="rg-av g">' + simSVG() + '</span><span class="rg-av m">' + simSVG() + '</span><span class="rg-av p">' + simSVG() + '</span>']
 ];
-H += '<section class="fondo rg-id" data-bloque="marca"><div class="wrap">' +
+if (!MP) H += '<section class="fondo rg-id" data-bloque="marca"><div class="wrap">' +
   '<div class="card rg-logos"><div class="rg-logos-t"><h3>El logotipo, <span class="nw">en sus cuatro versiones</span></h3><p>Una para cada sitio, y así nadie tiene que estirarlo ni recortarlo. Toca cada una para verla en grande.</p>' +
   '<div class="rg-vers" role="tablist" aria-label="Versiones del logotipo">' + VERS.map(function(v, i){
     return '<button type="button" role="tab" id="rg-vt' + i + '" aria-controls="rg-lienzo" aria-selected="' + (i ? 'false' : 'true') + '"' + (i ? ' tabindex="-1"' : '') + ' data-ver="' + i + '"><span class="rg-mini ' + v[2] + '">' + v[3] + '</span><b>' + v[0] + '</b></button>';
@@ -456,20 +620,55 @@ H += '<section class="fondo rg-id" data-bloque="marca"><div class="wrap">' +
 
 // aplicaciones
 var H2 = N.horarioDias || [];
-var tarjetas = '<div class="rg-tjs"><div class="rg-tj rg-tj-r"><div class="n"><b>' + esc(N.nombreCorto) + '</b><small>' + esc(N.oficio) + '</small></div><p>' + esc(N.direccion) + '<br>' + esc(tel) + '<br>' + esc(N.horario) + '<br>@' + esc(N.usuario) + '</p><span class="rg-bd">' + simSVG() + '</span></div><div class="rg-tj rg-tj-a">' + logo() + '</div></div>';
+var Wb = N.web;
 var R = N.reserva;
-var cita = '<div class="rg-citas"><div class="rg-cita atras"></div><div class="rg-cita">' + simSVG() + '<b>Tu próxima cita</b><dl><div><dt>Día</dt><dd>' + esc((R.diasLargos[R.dia] || '').toLowerCase()) + '</dd></div><div><dt>Hora</dt><dd>' + esc(R.hora) + '</dd></div><div><dt>Para</dt><dd>' + esc(R.servicio.toLowerCase()) + '</dd></div></dl><p>Si no puedes venir, avísanos:<br><strong>' + esc(tel) + '</strong></p></div></div>';
-var vale = '<div class="rg-vales"><div class="rg-sobre"><i></i></div><div class="rg-vale"><span class="arr">' + simSVG() + '<em>Vale regalo</em></span><b>' + esc(T_.vale || 'Vale regalo') + '</b><dl><div><dt>Para</dt><dd></dd></div><div><dt>De parte de</dt><dd></dd></div></dl><span class="fir">' + esc(N.nombreCorto) + '</span></div></div>';
-var LOSAS = [
-  ['t2 l-tj', tarjetas, 'La tarjeta, por las dos caras.'],
-  ['l-ci', cita, 'La tarjeta de la próxima cita.'],
-  ['sangre', puerta(), 'El horario, en vinilo sobre la puerta.'],
-  ['l-bo', bolsa(), 'La bolsa.'],
-  ['sangre', cartel(), 'El cartel de la acera.'],
-  ['t2 l-va', vale, 'El vale regalo, con su sobre.']
-];
-H += '<section class="rg-azul" data-bloque="marca"><div class="wrap"><h2>' + L('En la calle,', 'todo a juego.') + '</h2>' +
-  '<p class="intro">Del rótulo a la bolsa: así se ve la marca en lo que tus clientes tocan y en lo que ven al pasar por delante.</p>' +
+var tarjetas = '<div class="rg-tjs"><div class="rg-tj rg-tj-r"><div class="n"><b>' + esc(N.nombreCorto) + '</b><small>' + esc(N.oficio) + '</small></div><p>' + esc(N.direccion) + '<br>' + esc(tel) + '<br>' + esc(N.horario) + '<br>@' + esc(N.usuario) + '</p><span class="rg-bd">' + simSVG() + '</span></div><div class="rg-tj rg-tj-a">' + logo() + '</div></div>';
+// Tarjeta de la próxima cita (o de la próxima revisión). a.titulo, a.campos [[rótulo, valor]…] y a.aviso la cambian
+function apCita(a){
+  var campos = a.campos || [['Día', (R.diasLargos[R.dia] || '').toLowerCase()], ['Hora', R.hora], ['Para', R.servicio.toLowerCase()]];
+  return '<div class="rg-citas"><div class="rg-cita atras"></div><div class="rg-cita">' + simSVG() + '<b>' + esc(a.titulo || (TIPO === 'taller' ? 'Tu próxima revisión' : 'Tu próxima cita')) + '</b><dl>' +
+    campos.map(function(c){ return '<div><dt>' + esc(c[0]) + '</dt><dd>' + esc(c[1]) + '</dd></div>'; }).join('') + '</dl><p>' + esc(a.aviso || 'Si no puedes venir, avísanos:') + '<br><strong>' + esc(tel) + '</strong></p></div></div>';
+}
+// Vale con su sobre: sirve para el vale regalo y para el pase de prueba. a.etiqueta, a.titulo y a.campos lo cambian
+function apVale(a, d){
+  return '<div class="rg-vales"><div class="rg-sobre"><i></i></div><div class="rg-vale"><span class="arr">' + simSVG() + '<em>' + esc(a.etiqueta || d.etiqueta) + '</em></span><b>' + esc(a.titulo || d.titulo) + '</b><dl>' +
+    (a.campos || d.campos).map(function(c){ return '<div><dt>' + esc(c) + '</dt><dd></dd></div>'; }).join('') + '</dl><span class="fir">' + esc(N.nombreCorto) + '</span></div></div>';
+}
+// Bono de sellos: a.titulo, a.casillas (cuántas), a.selladas (cuántas llevan ya el sello) y a.nota
+function apBono(a, d){
+  var n = a.casillas || d.casillas, hechas = a.selladas == null ? 3 : a.selladas, c = '';
+  for (var i = 0; i < n; i++) c += '<li' + (i < hechas ? ' class="on">' + simSVG() : '>') + '</li>';
+  return '<div class="rg-bonos"><div class="rg-bono atras"></div><div class="rg-bono"><div class="c">' + simSVG() + '<span><b>' + esc(a.titulo || d.titulo) + '</b><small>' + esc(N.nombreCorto) + '</small></span></div><ol style="--n:' + (n > 6 ? Math.ceil(n / 2) : n) + '">' + c + '</ol><p>' + esc(a.nota || d.nota) + '</p></div></div>';
+}
+// Hoja con membrete: a.titulo y a.filas [[nombre, texto]…]. Sirve de carta, de presupuesto o de informe
+function apHoja(a, d){
+  var filas = a.filas || (Wb.servicios || []);
+  return '<div class="rg-hojas"><div class="rg-hoja-s"><i></i></div><div class="rg-hoja"><div class="m">' + logo('h') + '<span>' + esc(tel) + '</span></div><b>' + esc(a.titulo || d.titulo) + '</b><dl>' +
+    filas.map(function(f){ return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1] || '') + '</dd></div>'; }).join('') + '</dl><p>' + esc(N.direccion) + '</p></div></div>';
+}
+// Cada aplicación devuelve [clases de la losa, dibujo, pie]. El pie se puede pisar con a.pie
+var APS = {
+  tarjeta: function(){ return ['l-tj', tarjetas, 'La tarjeta, por las dos caras.']; },
+  cita: function(a){ return ['l-ci', apCita(a), TIPO === 'taller' ? 'La tarjeta de la próxima revisión.' : 'La tarjeta de la próxima cita.']; },
+  vinilo: function(){ return ['sangre', puerta(), 'El horario, en vinilo sobre la puerta.']; },
+  bolsa: function(){ return ['l-bo', bolsa(), 'La bolsa.']; },
+  cartel: function(){ return ['sangre', cartel(), 'El cartel de la acera.']; },
+  vale: function(a){ return ['l-va', apVale(a, {etiqueta: 'Vale regalo', titulo: T_.vale || 'Vale regalo', campos: ['Para', 'De parte de']}), 'El vale regalo, con su sobre.']; },
+  pase: function(a){ return ['l-va', apVale(a, {etiqueta: 'Pase de prueba', titulo: TIPO === 'gimnasio' ? 'Vale por una clase' : 'Vale por una visita', campos: ['Para', 'Día']}), 'El pase de prueba, con su sobre.']; },
+  bono: function(a){ var g = TIPO === 'gimnasio'; return ['l-bn', apBono(a, g ? {titulo: 'Bono de 10 clases', casillas: 10, nota: 'Un sello por clase.'} : {titulo: 'Bono de 5 sesiones', casillas: 5, nota: 'Un sello por sesión.'}), g ? 'El bono de clases.' : 'El bono de sesiones.']; },
+  camiseta: function(){ return ['l-bo', camiseta(), {gimnasio: 'La camiseta.', clinica: 'El uniforme.', taller: 'La ropa de trabajo.', bar: 'La camiseta del equipo.'}[TIPO] || 'La camiseta.']; },
+  toalla: function(){ return ['l-bo', toalla(), 'La toalla.']; },
+  posavasos: function(){ return ['l-ps', posavasos(), 'Los posavasos.']; },
+  hoja: function(a){ var d = {bar: ['Carta', 'La carta.'], taller: ['Presupuesto', 'El presupuesto, con tu membrete.'], clinica: ['Qué tratamos', 'La hoja de servicios, con tu membrete.']}[TIPO] || ['Servicios', 'La hoja de servicios, con tu membrete.']; return ['l-ho', apHoja(a, {titulo: d[0]}), d[1]]; }
+};
+var LOSAS = (N.aplicaciones || TP.aplicaciones).map(function(a, i){
+  a = typeof a === 'string' ? {tipo: a} : a;
+  if (!APS[a.tipo]) return null;
+  var l = APS[a.tipo](a);
+  return [(i === 0 || i === 5 ? 't2 ' : '') + l[0], l[1], a.pie || l[2]];
+}).filter(Boolean);
+if (!MP) H += '<section class="rg-azul" data-bloque="marca"><div class="wrap"><h2>' + L('En la calle,', 'todo a juego.') + '</h2>' +
+  '<p class="intro">' + esc(tx('calle')) + ': así se ve la marca en lo que tus ' + esc(tx('clientes')) + ' tocan y en lo que ven al pasar por delante.</p>' +
   '<div class="rg-carr" data-carr><div class="rg-losas rg-pista" tabindex="0" role="group" aria-label="Aplicaciones de la marca">' + LOSAS.map(function(l){
     return '<figure class="rg-losa ' + l[0] + '"><div class="rg-losa-d">' + l[1] + '</div><figcaption>' + l[2] + '</figcaption></figure>';
   }).join('') + '<div class="rg-losa-m"><p class="rg-globo">Los archivos van listos para la imprenta y para el rotulista.</p>' + masc('amarilla-senala-contorno') + '</div></div>' + ctlCarr('aplicación') + '</div></div></section>';
@@ -481,56 +680,59 @@ var perfil = '<div class="fono rg-fono"><span class="fono-isla"></span><div clas
   '<div class="ig-top"><b>' + esc(N.usuario) + '</b><span>' + ic('plus') + ic('menu') + '</span></div>' +
   '<div class="ig-quien"><span class="rg-av">' + simSVG() + '</span><ul><li><b>' + orden.length + '</b>publicaciones</li><li><i></i>seguidores</li><li><i></i>seguidos</li></ul></div>' +
   '<div class="ig-bio"><b>' + esc(N.nombre) + '</b><span class="cat">' + esc(N.categoria) + '</span>' + N.bio.map(function(l){ return '<span>' + esc(l) + '</span>'; }).join('') + '<span class="url">' + ic('enlace') + esc(N.dominio) + '</span></div>' +
-  '<div class="ig-bots"><span class="p">Seguir</span><span>Mensaje</span><span>Pedir cita</span></div>' +
+  '<div class="ig-bots"><span class="p">Seguir</span><span>Mensaje</span><span>' + esc(tx('reservarCorto')) + '</span></div>' +
   '<ul class="ig-dest">' + N.destacadas.map(function(d){ return '<li><i>' + dib(d.dibujo) + '</i>' + esc(d.nombre) + '</li>'; }).join('') + '</ul>' +
   '<div class="ig-tabs">' + ic('rejilla', 'on') + ic('reels') + ic('persona') + '</div>' +
   '<div class="ig-rej">' + orden.map(function(i){ return i === 'p' ? '<span>' + pieza(PORTADA) + '</span>' : '<a href="#pub-' + (i + 1) + '" data-pub="' + i + '" aria-label="Ver la publicación ' + (i + 1) + '">' + pieza(P[i].pieza) + '</a>'; }).join('') + '</div>' +
   '<div class="ig-nav">' + ic('casa') + ic('lupa') + ic('plus') + ic('reels') + '<span class="rg-av">' + simSVG() + '</span></div></div></div>';
 H += '<section id="instagram" class="rg-am" data-bloque="instagram"><div class="wrap"><div class="rg-cab2"><h2>' + L('Tu Instagram,', 'tal como quedaría.') + '</h2>' +
-  '<p class="intro">Quien entra al perfil ve de un vistazo qué haces, dónde estás y cómo pedir cita. Las nueve publicaciones llevan tus colores y tu letra, y se nota que son tuyas sin leer el nombre.</p></div>' +
+  '<p class="intro">Quien entra al perfil ve de un vistazo qué haces, dónde estás y cómo ' + esc(tx('paraReservar')) + '. ' + (MP ? 'Las nueve publicaciones llevan tus colores y hablan de lo tuyo: tus horarios, tus precios y cómo trabajas.' : 'Las nueve publicaciones llevan tus colores y tu letra, y se nota que son tuyas sin leer el nombre.') + '</p></div>' +
   '<div class="tabs rg-tabs" role="tablist" aria-label="Qué ver de Instagram">' + [['perfil', 'El perfil'], ['historia', 'Una historia'], ['reel', 'Un reel']].map(function(t, i){
     return '<button type="button" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" data-ig="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-  '<div class="rg-igs" data-ver="perfil"><figure class="rg-igv" data-v="historia"><div class="fono rg-fono ch"><div class="fono-pant">' + historia() + '</div></div><figcaption>Una historia con los huecos de la semana.</figcaption></figure>' +
-  '<figure class="rg-igv" data-v="perfil">' + perfil + '<figcaption>El perfil. Toca una publicación para verla en grande.</figcaption></figure>' +
-  '<figure class="rg-igv" data-v="reel"><div class="fono rg-fono ch"><div class="fono-pant">' + reel() + '</div></div><figcaption>La portada de un reel.</figcaption></figure></div></div></section>';
+  '<div class="rg-igs" data-ver="perfil"><figure class="rg-igv" data-v="historia">' + MAQ + '<div class="fono rg-fono ch"><div class="fono-pant">' + historia() + '</div></div><figcaption>' + esc(N.historia.pie || tx('historiaPie')) + '</figcaption></figure>' +
+  '<figure class="rg-igv" data-v="perfil">' + MAQ + perfil + '<figcaption>El perfil. Toca una publicación para verla en grande.</figcaption></figure>' +
+  '<figure class="rg-igv" data-v="reel">' + MAQ + '<div class="fono rg-fono ch"><div class="fono-pant">' + reel() + '</div></div><figcaption>La portada de un reel.</figcaption></figure></div></div></section>';
 
 /* --- 3. Ficha de Google --- */
 var G = N.google;
 var gBot = function(i, t, p){ return '<span class="' + (p ? 'p' : '') + '"><i>' + ic(i) + '</i>' + t + '</span>'; };
 var ficha = '<div class="rg-gf" role="group" aria-label="Maqueta de la ficha de Google">' +
   '<div class="gf-busca"><img src="' + IMG + 'logos/google-g.svg" width="22" height="22" alt="Google"><span>' + esc(G.busqueda) + '</span>' + ic('lupa') + '</div>' +
-  '<div class="gf-fotos"><div class="a">' + fachada(true) + '</div><div class="b">' + mapa() + '</div><div class="c">' + pieza(PORTADA) + '</div></div>' +
+  '<div class="gf-fotos"><div class="a">' + (FOT.local ? fotoReal('local') : fachada(true)) + '</div><div class="b">' + mapa() + '</div><div class="c">' + pieza(PORTADA) + '</div></div>' +
   '<div class="gf-cab"><b class="gf-n">' + esc(N.nombre) + '</b><p>' + esc(G.categoria) + '</p><p><strong>' + esc(G.estado[0]) + '</strong> ' + esc(G.estado[1]) + '</p></div>' +
   '<div class="gf-bots">' + gBot('tel', 'Llamar', 1) + gBot('ruta', 'Cómo llegar') + gBot('cal', 'Reservar') + gBot('globo', 'Web') + '</div>' +
-  '<div class="gf-tabs" role="tablist" aria-label="Apartados de la ficha">' + ['Resumen', 'Servicios', 'Fotos'].map(function(t, i){ return '<button type="button" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" data-gf="' + i + '">' + t + '</button>'; }).join('') + '</div>' +
+  '<div class="gf-tabs" role="tablist" aria-label="Apartados de la ficha">' + ['Resumen', tx('gfServicios'), 'Fotos'].map(function(t, i){ return '<button type="button" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" data-gf="' + i + '">' + t + '</button>'; }).join('') + '</div>' +
   '<div class="gf-p" data-p="0"><ul class="gf-datos"><li>' + ic('pin') + '<span>' + esc(N.direccion) + '</span></li>' +
   '<li>' + ic('reloj') + '<span><strong>' + esc(G.estado[0]) + '</strong> ' + esc(G.estado[1]) + '<table>' + H2.map(function(f){ return '<tr><td>' + esc(f[0]) + '</td><td>' + esc(f[1]) + '</td></tr>'; }).join('') + '</table></span></li>' +
-  '<li>' + ic('tel') + '<span>' + esc(tel) + '</span></li><li>' + ic('cal') + '<span>Citas en <u>' + esc(N.dominio) + '</u></span></li></ul>' +
+  '<li>' + ic('tel') + '<span>' + esc(tel) + '</span></li><li>' + ic('cal') + '<span>' + esc(tx('enWeb')) + ' <u>' + esc(N.dominio) + '</u></span></li></ul>' +
   '<div class="gf-desc"><b>De ' + esc(N.nombre) + '</b><p>' + esc(G.descripcion) + '</p></div>' +
   '<div class="gf-nov"><b>Novedades</b><div class="gf-nov-l">' + [6, 0, 5].map(function(i){ return '<div class="gf-post">' + pieza(P[i].pieza) + '<p>' + esc(P[i].texto.slice(0, 74).replace(/\s+\S*$/, '')) + '…</p><span>Reservar</span></div>'; }).join('') + '</div></div></div>' +
   '<div class="gf-p" data-p="1" hidden><ul class="gf-serv">' + G.servicios.map(function(s){ return '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ul><p class="gf-pie">Con cada servicio, un botón para reservar.</p></div>' +
-  '<div class="gf-p" data-p="2" hidden><div class="gf-gal"><div class="g1">' + fachada(true) + '</div><div>' + puerta() + '</div><div>' + pieza(P[0].pieza) + '</div><div>' + pieza(P[3].pieza) + '</div><div>' + cartel() + '</div></div></div></div>';
+  '<div class="gf-p" data-p="2" hidden><div class="gf-gal"><div class="g1">' + (FOT.local ? fotoReal('local') : fachada(true)) + '</div><div>' + (FOT.sala ? fotoReal('sala') : puerta()) + '</div><div>' + pieza(P[0].pieza) + '</div><div>' + pieza(P[3].pieza) + '</div><div>' + cartel() + '</div></div></div></div>';
 H += '<section id="google" class="fondo" data-bloque="google"><div class="wrap dos rg-g"><div class="txt"><h2>' + L('Tu ficha de Google,', 'al día.') + '</h2>' +
   '<p class="intro">' + esc(T_.google || 'Es lo primero que ve quien te busca en Google. Así la dejaríamos.') + '</p>' +
   '<div class="card rg-cambia"><h3>Qué cambia</h3><ul class="lista corta">' + G.cambios.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>' + masc('amarilla-saluda', '', 'rg-g-m') + '</div>' +
-  '<div>' + ficha + '<p class="aviso-demo">Maqueta de cómo quedaría. Toca «Servicios» y «Fotos».</p></div></div></section>';
+  '<div>' + MAQ + ficha + '<p class="aviso-demo">Maqueta de cómo quedaría. Toca «' + esc(tx('gfServicios')) + '» y «Fotos».</p></div></div></section>';
 
 /* --- 4. Web --- */
-var Wb = N.web;
+var conClase = R.horas.some(function(h){ return [].concat(h)[1]; });   // en un gimnasio cada hora lleva su clase: ['18:30', 'Fuerza']
 var webInicio = '<div class="fono rg-fono"><span class="fono-isla"></span><div class="fono-pant rg-w">' + estado() + '<div class="fono-url">' + ic('candado') + esc(N.dominio) + '</div>' +
   '<div class="w-cab">' + logo('h') + ic('menu') + '</div>' +
-  '<div class="w-hero"><p class="w-h">' + Wb.titular.map(esc).join('<br>') + '</p><p class="w-s">' + esc(Wb.sub) + '</p><button type="button" class="w-btn" data-cita>Pedir cita</button><span class="w-tel">o llama al ' + esc(tel) + '</span></div>' +
-  '<div class="w-foto">' + fachada(true) + '</div>' +
-  '<div class="w-serv"><b>Qué hacemos</b>' + Wb.servicios.map(function(s){ return '<div><strong>' + esc(s[0]) + '</strong><span>' + esc(s[1]) + '</span></div>'; }).join('') + '</div>' +
+  '<div class="w-hero"><p class="w-h">' + Wb.titular.map(esc).join('<br>') + '</p><p class="w-s">' + esc(Wb.sub) + '</p><button type="button" class="w-btn" data-cita>' + esc(tx('reservar')) + '</button><span class="w-tel">o llama al ' + esc(tel) + '</span></div>' +
+  '<div class="w-foto">' + (FOT.web || FOT.local ? fotoReal(FOT.web ? 'web' : 'local') : fachada(true)) + '</div>' +
+  '<div class="w-serv"><b>' + esc(Wb.tituloServicios || tx('webServicios')) + '</b>' + Wb.servicios.map(function(s){ return '<div><strong>' + esc(s[0]) + '</strong><span>' + esc(s[1]) + '</span></div>'; }).join('') + '</div>' +
   '<div class="w-donde"><div><b>Horario</b>' + H2.map(function(f){ return '<span>' + esc(f[0]) + ': <i>' + esc(f[1].toLowerCase()) + '</i></span>'; }).join('') + '</div><div><b>Dónde</b><span>' + esc(N.direccion) + '</span></div></div>' +
-  '<div class="w-fijo"><button type="button" class="w-btn" data-cita>Pedir cita</button></div></div></div>';
+  '<div class="w-fijo"><button type="button" class="w-btn" data-cita>' + esc(tx('reservar')) + '</button></div></div></div>';
 var pasos = '<ol class="rg-rps">' +
   '<li class="rg-rp" id="rg-rp1"><div class="rg-rp-c"><b class="n">1</b><h3>Elige el día</h3></div><div class="rg-rp-ui"><p class="rp-t">¿Qué día te viene bien?</p><div class="rp-dias">' + R.dias.map(function(d, i){ return '<button type="button" data-dia="' + i + '" aria-pressed="' + (i === R.dia) + '"><small>' + esc(d[0]) + '</small><b>' + esc(d[1]) + '</b></button>'; }).join('') + '</div></div></li>' +
-  '<li class="rg-rp" id="rg-rp2"><div class="rg-rp-c"><b class="n">2</b><h3>Elige la hora</h3></div><div class="rg-rp-ui"><p class="rp-t">Horas libres</p><div class="rp-horas">' + R.horas.map(function(h){ var oc = (R.ocupadas || []).indexOf(h) > -1; return '<button type="button" data-hora="' + h + '"' + (oc ? ' disabled' : '') + ' aria-pressed="' + (h === R.hora) + '">' + h + '</button>'; }).join('') + '</div></div></li>' +
+  '<li class="rg-rp" id="rg-rp2"><div class="rg-rp-c"><b class="n">2</b><h3>' + esc(tx('pasoHora')) + '</h3></div><div class="rg-rp-ui"><p class="rp-t">' + esc(tx('pasoHoraSub')) + '</p><div class="rp-horas' + (conClase ? ' rp-con' : '') + '">' + R.horas.map(function(h){
+    var hh = [].concat(h), oc = (R.ocupadas || []).indexOf(hh[0]) > -1;
+    return '<button type="button" data-hora="' + hh[0] + '"' + (hh[1] ? ' data-clase="' + esc(hh[1]) + '"' : '') + (oc ? ' disabled' : '') + ' aria-pressed="' + (hh[0] === R.hora && (!R.clase || hh[1] === R.clase)) + '">' + (hh[1] ? '<b>' + hh[0] + '</b><small>' + esc(hh[1]) + '</small>' : hh[0]) + '</button>';
+  }).join('') + '</div></div></li>' +
   '<li class="rg-rp" id="rg-rp3"><div class="rg-rp-c"><b class="n">3</b><h3>Confirmado</h3></div><div class="rg-rp-ui fin"><span class="rp-ok">' + ic('check') + '</span><p class="rp-t" id="rg-res" aria-live="polite"></p><p class="rp-s">' + esc(R.servicio) + ', en ' + esc(N.nombre) + '</p><p class="rp-n">Te llega un recordatorio el día antes.</p></div></li></ol>';
 H += '<section id="web" class="rg-azul" data-bloque="web"><div class="wrap rg-web"><div class="rg-web-t"><h2>' + L('Tu web,', 'en una pantalla.') + '</h2>' +
-  '<p class="intro">Una sola página, hecha para el móvil. Arriba, qué haces y dónde estás. Y un botón para pedir cita que funciona a cualquier hora, también con el local cerrado.</p>' +
-  '<p class="rg-prueba">Pruébalo: toca «Pedir cita» y elige <span class="nw">día y hora.</span></p>' + masc('amarilla-movil-contorno', '', 'rg-web-m') + '</div>' + webInicio + pasos + '</div></section>';
+  '<p class="intro">Una sola página, hecha para el móvil. Arriba, qué haces y dónde estás. Y un botón para ' + esc(tx('paraReservar')) + ' que funciona a cualquier hora, también con el local cerrado.</p>' +
+  '<p class="rg-prueba">Pruébalo: toca «' + esc(tx('reservar')) + '» y elige <span class="nw">' + esc(tx('elige')) + '.</span></p>' + masc('amarilla-movil-contorno', '', 'rg-web-m') + '</div>' + (MAQ ? '<div class="rg-web-f">' + MAQ + webInicio + '</div>' : webInicio) + pasos + '</div></section>';
 
 /* --- 5. Mensajes --- */
 var M = N.mensajes, icoM = ['reloj', 'cal', 'rayo'];
@@ -544,7 +746,7 @@ var chat = '<div class="fono rg-fono"><span class="fono-isla"></span><div class=
 H += '<section id="mensajes" data-bloque="mensajes"><div class="wrap dos rg-m"><div class="txt"><h2>' + L('Cómo contestarías', 'sin estar pendiente', 'del móvil.') + '</h2>' +
   '<p class="intro">' + esc(N.fraseMensajes || 'Tres mensajes que salen solos. Se escriben una vez, con tu forma de hablar.') + '</p>' +
   '<div class="rg-msgs">' + M.map(function(m, i){
-    return '<article class="card rg-msg"><div class="rg-msg-c"><div class="ico">' + ic(icoM[i % 3]) + '</div><div><h3>' + esc(m.titulo) + '</h3><p>' + esc(m.sale) + '</p></div></div><div class="rg-bots"><button type="button" class="btn" data-copia-msg="' + i + '" data-hecho="Mensaje copiado">' + ic('copiar') + '<span data-rot>Copiar el mensaje</span></button><button type="button" class="btn lin" data-ver-msg="' + i + '">Verlo en el chat</button></div></article>';
+    return '<article class="card rg-msg"><div class="rg-msg-c"><div class="ico">' + ic(I[m.icono] ? m.icono : icoM[i % 3]) + '</div><div><h3>' + esc(m.titulo) + '</h3><p>' + esc(m.sale) + '</p></div></div><div class="rg-bots"><button type="button" class="btn" data-copia-msg="' + i + '" data-hecho="Mensaje copiado">' + ic('copiar') + '<span data-rot>Copiar el mensaje</span></button><button type="button" class="btn lin" data-ver-msg="' + i + '">Verlo en el chat</button></div></article>';
   }).join('') + '</div>' +
   '<div class="rg-frase">' + masc('amarilla-movil', '') + '<p><span>Si trabajas solo, <i>es como</i> tener a alguien que contesta por ti.</span> <span>Si sois varios, todos contestáis igual.</span></p></div></div>' +
   '<div>' + chat + '</div></div></section>';
@@ -563,25 +765,40 @@ var pubs = P.map(function(p, i){
 }).join('');
 var nSem = Math.ceil(P.length / 2), sem = '';
 for (var s = 0; s < nSem; s++) sem += '<button type="button" aria-pressed="' + (s ? 'false' : 'true') + '" data-sem="' + s + '" aria-label="Semana ' + (s + 1) + '">' + (s + 1) + '</button>';
-H += '<section id="publicaciones" class="fondo" data-bloque="publicaciones"><div class="wrap"><div class="rg-cab3"><div><h2>' + L('Ocho publicaciones', 'para un mes.') + '</h2>' +
+H += '<section id="publicaciones" class="fondo" data-bloque="publicaciones"><div class="wrap"><div class="rg-cab3"><div><h2>' + L(Num(P.length) + ' publicaciones', 'para un mes.') + '</h2>' +
   '<p class="intro">Dos por semana, martes y viernes. El texto está escrito y la imagen, hecha: copias, descargas y publicas.</p></div>' + masc('amarilla-salta', '', 'rg-pub-m') + '</div>' +
   '<div class="card rg-cal"><div class="rg-cal-c"><h3>' + esc(MES.nombre) + ' de ' + MES.anio + '</h3><p>Toca un día para ver su publicación.</p></div>' +
   '<div class="rg-cal-s" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="rg-cal-r">' + cal + '</div></div>' +
   '<div class="rg-carr" data-carr="pubs"><div class="rg-carr-top"><div class="tabs rg-sems" role="group" aria-label="Ir a una semana"><span aria-hidden="true">Semana</span>' + sem + '</div>' + ctlCarr('publicación') + '</div>' +
-  '<div class="rg-pubs rg-pista" tabindex="0" role="group" aria-label="Las ocho publicaciones">' + pubs + '</div></div>' +
+  '<div class="rg-pubs rg-pista" tabindex="0" role="group" aria-label="Las ' + num(P.length) + ' publicaciones">' + pubs + '</div></div>' +
   '<p class="vh" id="rg-aviso" role="status" aria-live="polite"></p></div></section>';
 
 /* --- 7. Por dónde empezaríamos --- */
-H += '<section id="plan" data-bloque="plan"><div class="wrap"><h2>' + L('Por dónde', 'empezaríamos.') + '</h2><p class="intro">Cinco cosas, en este orden. Cada una queda terminada antes de pasar a la siguiente.</p>' +
+H += '<section id="plan" data-bloque="plan"><div class="wrap"><h2>' + L('Por dónde', 'empezaríamos.') + '</h2><p class="intro">' + Num(N.mejoras.length) + ' cosas, en este orden. Cada una queda terminada antes de pasar a la siguiente.</p>' +
   '<ol class="pasos rg-plan">' + N.mejoras.map(function(m){ return '<li class="paso"><b class="n"></b><div><h3>' + esc(m[0]) + '</h3><p>' + esc(m[1]) + '</p></div></li>'; }).join('') +
   '<li class="rg-plan-m" aria-hidden="true">' + masc('amarilla-senala') + '</li></ol></div></section>';
 
-/* --- 8. Cierre y pie, como los de la web --- */
+/* --- 8. Cierre (o la propuesta con su precio, si el regalo trae NEGOCIO.propuesta) y pie, como los de la web --- */
+var PR = N.propuesta;
+function boton(b, cls){ return b && b.texto ? '<a class="btn ' + cls + '" href="' + esc(b.enlace || W + 'contacto.html') + '">' + esc(b.texto) + '</a>' : ''; }
+if (PR){
+  var cuota = String(PR.cuota || '').split('/');
+  H += '<section id="propuesta" class="hero rg-cierre rg-prop" data-bloque="propuesta"><div class="wrap"><div><h2>' + (Array.isArray(PR.titulo) ? L.apply(null, PR.titulo.map(esc)) : esc(PR.titulo || 'Nuestra propuesta')) + '</h2>' +
+    (PR.texto ? '<p class="sub">' + esc(PR.texto) + '</p>' : '') +
+    ((PR.garantias || []).length ? '<ul class="rg-gar">' + PR.garantias.map(function(g){ return '<li>' + ic('check') + esc(g) + '</li>'; }).join('') + '</ul>' : '') + '</div>' +
+    '<div class="rg-pack-c"><img class="rg-pack-m" src="' + IMG + 'amarilla-saluda-contorno.webp" width="900" height="883" alt="" aria-hidden="true" loading="lazy">' +
+    '<div class="pack rg-pack">' + (PR.pack ? '<h3>Pack ' + esc(PR.pack) + '</h3>' : '') +
+    (PR.cuota ? '<div class="precio">' + esc(cuota[0].trim()) + (cuota[1] ? ' <small>/' + esc(cuota[1].trim()) + '</small>' : '') + '</div>' : '') +
+    (PR.alta ? '<p class="alta2"><b>Alta ' + esc(PR.alta) + '</b>' + (PR.altaAntes ? ' <s>' + esc(PR.altaAntes) + '</s>' : '') + (PR.hasta ? ' <span>hasta el ' + esc(PR.hasta) + '</span>' : '') + '</p><p class="rg-iva">Precios sin IVA.</p>' : '') +
+    ((PR.incluye || []).length ? '<ul>' + PR.incluye.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="acciones">' + boton(PR.boton, 'am') + boton(PR.boton2, 'lin') + '</div></div></div>' + NOTA + '</div></section></main>';
+} else {
 H += '<section id="cierre" class="hero rg-cierre" data-bloque="cierre"><div class="wrap"><div><h2>' + L('¿Te gusta', 'cómo queda?') + '</h2>' +
   '<p class="sub">Esto es la muestra de un mes. Si quieres, lo hacemos nosotros todos los meses y tú te dedicas a tu negocio.</p>' +
   '<div class="acciones"><a class="btn am" href="' + W + 'contacto.html">Quiero que me lo llevéis</a><a class="btn bl" href="' + W + 'precios.html">Ver packs y precios</a></div>' +
-  (N.esEjemplo ? '<p class="rg-ej">Es un ejemplo con un negocio inventado.</p>' : '') + '</div>' +
+  NOTA + '</div>' +
   '<img class="mascota" src="' + IMG + 'amarilla-saluda-contorno.webp" width="900" height="883" alt="Mascota de Fat Click saludando" loading="lazy"></div></section></main>';
+}
 H += '<footer><div class="wrap cols"><div><img class="logo" src="' + IMG + 'fatclick-blanco-y-amarillo.webp" width="800" height="280" alt="Fat Click" loading="lazy"><p>Marketing, automatización y tiendas online para tu negocio.</p></div>' +
   '<div><b>Páginas</b><ul><li><a href="' + W + 'servicios.html">Servicios</a></li><li><a href="' + W + 'como-trabajamos.html">Cómo trabajamos</a></li><li><a href="' + W + 'precios.html">Packs y precios</a></li><li><a href="' + W + 'demo.html">Demo en vivo</a></li><li><a href="' + W + 'contacto.html">Contacto</a></li></ul></div>' +
   '<div><b>Contacto</b><ul><li><a href="mailto:info@bigfatclick.com">info@bigfatclick.com</a></li><li><a href="https://www.instagram.com/fatclickk/">Instagram @fatclickk</a></li><li><a href="https://www.facebook.com/profile.php?id=61598244031950">Facebook</a></li><li><a href="https://t.me/bigfatclick_bot">Telegram @bigfatclick_bot</a></li></ul></div></div>' +
@@ -658,7 +875,8 @@ document.addEventListener('click', function(e){
 
 // Comparador antes / después
 (function(){
-  var c = $('.rg-comp'), r = $('input', c);
+  var c = $('.rg-comp'); if (!c) return;
+  var r = $('input', c);
   function pon(){
     var v = +r.value; c.style.setProperty('--p', v + '%');
     r.setAttribute('aria-valuetext', v <= 2 ? 'Todo después' : v >= 98 ? 'Todo antes' : v + ' % antes, ' + (100 - v) + ' % después');
@@ -752,18 +970,21 @@ document.addEventListener('click', function(e){
 
 // Web: pedir cita, día y hora
 (function(){
-  var dia = R.dia, hora = R.hora, res = $('#rg-res');
+  var dia = R.dia, hora = R.hora, res = $('#rg-res'), serv = $('#rg-rp3 .rp-s');
+  // con clases, la elegida al abrir es R.clase o la primera que haya a esa hora
+  var clase = R.clase || (conClase ? ([].concat(R.horas.filter(function(h){ return [].concat(h)[0] === hora; })[0] || [])[1] || '') : '');
   function pinta(){
     $$('[data-dia]').forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.dia === dia); });
-    $$('[data-hora]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.hora === hora); });
+    $$('[data-hora]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.hora === hora && (b.dataset.clase || '') === clase); });
     res.textContent = R.diasLargos[dia] + ', a las ' + hora;
+    if (conClase) serv.textContent = R.servicio + (clase ? ' de ' + clase : '') + ', en ' + N.nombre;
   }
   function mira(id){ var e = $(id); e.classList.remove('mira'); void e.offsetWidth; e.classList.add('mira'); return e; }
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-cita],[data-dia],[data-hora]'); if (!b) return;
     if (b.dataset.cita != null){ var p = mira('#rg-rp1'); p.scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block: 'center'}); $('[data-dia][aria-pressed=true]').focus({preventScroll: true}); return; }
     if (b.dataset.dia != null){ dia = +b.dataset.dia; pinta(); mira('#rg-rp2'); return; }
-    hora = b.dataset.hora; pinta(); mira('#rg-rp3');
+    hora = b.dataset.hora; clase = b.dataset.clase || ''; pinta(); mira('#rg-rp3');
   });
   pinta();
 })();
@@ -792,6 +1013,12 @@ function aPNG(svg, an, al){
     c.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); c.setAttribute('width', an); c.setAttribute('height', al); c.removeAttribute('class');
     $$('[data-w],[data-ok]', c).forEach(function(t){ t.removeAttribute('data-w'); t.removeAttribute('data-ok'); });
     var st = document.createElementNS('http://www.w3.org/2000/svg', 'style'); st.textContent = css; c.insertBefore(st, c.firstChild);
+    return Promise.all($$('image', c).map(function(g){
+      var h = g.getAttribute('href'); if (!h || /^data:/.test(h)) return null;
+      return fetch(h).then(function(r){ return r.blob(); }).then(function(b){
+        return new Promise(function(ok){ var fr = new FileReader(); fr.onload = function(){ g.setAttribute('href', fr.result); ok(); }; fr.onerror = ok; fr.readAsDataURL(b); });
+      }).catch(function(){});
+    })).then(function(){
     var src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
     return new Promise(function(ok, mal){
       var im = new Image();
@@ -804,6 +1031,7 @@ function aPNG(svg, an, al){
       };
       im.onerror = mal; im.src = src;
     });
+    });
   });
 }
 window.REGALO = {aPNG: aPNG};   // para poder comprobarlo desde fuera
@@ -813,7 +1041,7 @@ document.addEventListener('click', function(e){
   b.classList.add('rg-esp'); rotulo(b, 'Preparando la imagen', null, 20000);
   aPNG(svg, 1080, 1350).then(function(blob){
     var a = document.createElement('a'), u = URL.createObjectURL(blob);
-    a.href = u; a.download = slug(N.nombreCorto) + '-publicacion-' + (i + 1) + '.png';
+    a.href = u; a.download = slug(N.nombre) + '-publicacion-' + (i + 1) + '.png';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
     b.classList.remove('rg-esp'); rotulo(b, 'Imagen descargada', 'rg-ok');
@@ -833,7 +1061,7 @@ document.addEventListener('click', function(e){
   nav.addEventListener('click', function(e){ if (e.target.closest('a')) cierra(); });
   document.addEventListener('click', function(e){ if (!e.target.closest('.rg-nav')) cierra(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && nav.classList.contains('abierto')){ cierra(); bt.focus(); } });
-  var ids = BLOQUES.map(function(b){ return b[0]; }).concat('cierre'), secs = $$('[data-bloque]'), ahora = null;
+  var ids = BLOQUES.map(function(b){ return b[0]; }).concat(FIN[0]), secs = $$('[data-bloque]'), ahora = null;
   function donde(){
     var y = window.innerHeight * .4, act = '';
     secs.forEach(function(s){ var r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) act = s.dataset.bloque; });
@@ -844,7 +1072,7 @@ document.addEventListener('click', function(e){
     if (act === ahora) return; ahora = act;
     $$('[data-ir]').forEach(function(a){ var on = a.dataset.ir === act; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     var i = ids.indexOf(act);
-    nom.textContent = i < 0 ? 'Índice' : i === ids.length - 1 ? '¿Te gusta?' : BLOQUES[i][1];
+    nom.textContent = i < 0 ? 'Índice' : i === ids.length - 1 ? FIN[1] : BLOQUES[i][1];
     cu.textContent = i < 0 ? '' : (i + 1) + ' de ' + ids.length;
   }
   var tic = false;

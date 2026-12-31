@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu regalo | Fat Click</title>
+<meta name="theme-color" content="#2B3BFF">
+<link rel="icon" href="../../assets/img/favicon.png?v=2" type="image/png">
+<link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/estilos.css?v=25">
+<link rel="stylesheet" href="../regalo.css?v=3">
+
+<!-- ====== MARCA DEL NEGOCIO: los colores de su web y de su logotipo (mirados el 31/12/2026) ====== -->
+<style>
+:root{
+  --marca-1:#0F0F11; /* el negro de su web */
+  --marca-2:#0076CD; /* el azul de su logotipo */
+  --marca-3:#BFE0F7; /* azul suave */
+  --marca-4:#F4F8FB; /* claro, de fondo */
+  --marca-letra:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --marca-texto:Figtree,system-ui,sans-serif;
+}
+.rp-dias{grid-template-columns:repeat(4,1fr)} /* cuatro días: de lunes a jueves, que comparten horario */
+/* la marca, más grande en la foto de perfil */
+.rg-av svg{width:84%;height:84%}
+.rg-lg.h svg{width:2.3em;height:2.3em;margin:-.66em 0}
+.rg-lg:not(.h) svg{width:1.5em;height:1.5em;margin:-.44em 0 -.3em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Para ver tu regalo hace falta tener JavaScript activado en el navegador.</p></noscript>
+<div id="regalo"></div>
+
+<!-- ====== DATOS DEL NEGOCIO ====== -->
+<!-- Negocio real. Todo lo que se afirma está comprobado el 31/12/2026 en su web, su ficha de Google y su Instagram.
+     Fuentes y capturas de datos: captacion-40/fichas/05-crossfit-wan.md -->
+<script>
+const NEGOCIO = {
+  marcaPropia: true,                // ya tiene su marca: no se le propone otra
+  tipo: 'gimnasio',
+
+  nombre: 'CrossFit WAN',
+  nombreCorto: 'CrossFit',
+  oficio: 'Logroño',
+  ciudad: 'Logroño',
+  rotuloAntes: 'CROSSFIT WAN',
+  direccion: 'Prado Viejo, 28, bajo 2, Logroño',
+  calle: 'Prado Viejo',
+  numero: '28',
+  telefono: '689 299 694',
+  horario: 'Clases de lunes a sábado',
+  horarioDias: [
+    ['Lunes a jueves', '7:30 a 22:00'],
+    ['Viernes', '7:30 a 20:00'],
+    ['Sábado', '9:00 a 11:00'],
+    ['Domingo', 'Sin clases']
+  ],
+  dominio: 'crossfitwan.com',
+
+  colores: [
+    {nombre: 'Negro', uso: 'Fondos y texto'},
+    {nombre: 'Azul WAN', uso: 'El logotipo y los detalles'},
+    {nombre: 'Azul claro', uso: 'Fondos suaves'},
+    {nombre: 'Blanco roto', uso: 'El papel y las letras sobre negro'}
+  ],
+  letras: [
+    {nombre: 'Barlow Condensed', uso: 'Para los títulos y las frases cortas.',
+     archivo: '../letras/barlow-condensed.woff2', cursiva: '../letras/barlow-condensed-cursiva.woff2', pesos: '400 900'},
+    {nombre: 'Figtree', uso: 'Para el horario, los datos y los textos largos.'}
+  ],
+  // Fotos reales, de su propia web (origen de cada una en la ficha del negocio)
+  fotos: {local: 'fotos/03.jpg', web: 'fotos/03.jpg'},
+  simboloSVG: '<path fill="currentColor" fill-rule="evenodd" d="M59.4 50.7Q56.8 44.5 56.5 43.9Q56.2 43.4 55.6 43Q55.1 42.7 53.9 42.7Q52.8 42.7 52.5 42.8Q52.2 42.9 44.9 49.2L37.7 55.5L37.9 55.8Q38 56.2 38.7 56.6Q39.5 57.1 40.1 57.1Q40.8 57.2 41.3 57.1Q41.8 56.9 45.5 54Q49.1 51 50.1 50.5Q51.1 49.9 51.9 49.7Q52.7 49.4 53.1 49.4Q53.6 49.4 54 49.8Q54.4 50.1 54.6 50.5Q54.9 50.9 55.9 53.3Q56.9 55.8 57.4 56.4Q57.9 57.1 58.3 57.2Q58.6 57.4 60 57.4L61.5 57.4L61.7 57.2L62 57L59.4 50.7ZM2.7 49.5Q5.3 55.9 5.7 56.4Q6 56.9 6.5 57.1Q7 57.4 8.3 57.3L9.7 57.3L12.6 54.6Q15.6 52 16.6 51.5Q17.6 51 18.7 50.8Q19.8 50.7 21.3 50.8Q22.9 51 23.9 51.4Q25 51.9 28.1 54.6L31.1 57.3L32.6 57.3L34.1 57.3L34.7 56.7Q35.3 56 38 49.8Q40.6 43.5 40.6 43.2L40.5 42.9L40.2 42.8Q40 42.7 38.6 42.7Q37.2 42.7 36.8 42.9Q36.4 43.1 35.9 44Q35.4 44.8 34.3 47.3Q33.3 49.8 32.7 50.2L32.1 50.7L31.3 50.5Q30.4 50.4 29.5 49.9Q28.6 49.4 27.1 48.4Q25.6 47.3 24.1 46Q22.5 44.6 21.6 44.2Q20.8 43.7 20.2 43.8Q19.7 43.8 18.9 44.2Q18.1 44.6 16.5 46Q14.9 47.5 13.1 48.6Q11.4 49.8 10.8 50.1Q10.2 50.4 9.3 50.6Q8.5 50.7 8.2 50.6Q7.9 50.4 7.6 50.1Q7.4 49.7 5.9 46.5Q4.4 43.3 3.9 43Q3.4 42.7 2 42.7Q0.6 42.7 0.3 42.9L0 43L2.7 49.5ZM64.3 57.2L64.5 57.4L66 57.4Q67.5 57.4 67.8 57.2Q68.2 57.1 68.7 56.4Q69.2 55.6 70.2 53.1Q71.3 50.6 71.9 50L72.4 49.4L72.9 49.5Q73.4 49.5 74.6 50Q75.9 50.6 77.3 51.5Q78.7 52.5 80.9 54.3Q83.1 56.1 83.5 56.2Q83.8 56.4 84.5 56.3Q85.2 56.3 85.7 56Q86.3 55.7 93 49.7Q99.7 43.6 99.9 43.2L100 42.9L99.9 42.8L99.7 42.7L97.1 42.7L94.5 42.8L90.9 45.8Q87.3 48.8 86.3 49.1Q85.4 49.4 84.6 49.5Q83.9 49.5 82.7 49.3Q81.5 49 80.7 48.7Q80 48.4 76.7 45.6Q73.4 42.8 73 42.7Q72.5 42.6 71.6 42.7Q70.7 42.8 70.2 43.2Q69.7 43.6 66.9 50.3L64.1 57L64.3 57.2Z"/>',
+
+  // Instagram
+  usuario: 'crossfitwan',
+  categoria: 'Box de CrossFit',
+  bio: [
+    'CrossFit en Logroño. Clases de 60 minutos con entrenador.',
+    'De lunes a sábado, desde las 7:30.',
+    'Prueba gratuita: pídela por mensaje o en el 689 299 694.'
+  ],
+  destacadas: [
+    {nombre: 'Prueba', dibujo: 'calendario'},
+    {nombre: 'Clases', dibujo: 'grupo'},
+    {nombre: 'Horario', dibujo: 'reloj'},
+    {nombre: 'Tarifas', dibujo: 'agenda'},
+    {nombre: 'Dónde', dibujo: 'pin'}
+  ],
+  historia: {
+    lineas: ['Clases', 'de mañana'],
+    filas: [['Mañana', '7:30 y 10:00'], ['Tarde', 'desde las 17:00']],
+    boton: 'Reservar prueba',
+    pie: 'Una historia con las clases del día siguiente.'
+  },
+  reel: {
+    lineas: ['El burpee,', 'paso a paso'],
+    pie: 'El burpee, explicado despacio para quien empieza.'
+  },
+
+  // Ficha de Google
+  google: {
+    busqueda: 'crossfit en Logroño',
+    categoria: 'Gimnasio de CrossFit en Logroño',
+    estado: ['Abierto', 'Cierra a las 22:00'],
+    descripcion: 'Box de CrossFit en Logroño, en Prado Viejo. Clases dirigidas de 60 minutos con entrenador certificado, ajustadas al nivel de cada persona, de lunes a sábado desde las 7:30. La prueba es gratuita y se reserva desde el móvil. Tarifas desde 55 € al mes.',
+    servicios: [
+      ['Clase de CrossFit', '60 minutos, en grupo y con entrenador certificado.'],
+      ['Prueba gratuita', 'Ven a conocer el box antes de apuntarte.'],
+      ['Tarifas', 'Standard, 55 €. Premium, 70 €. Infinity, 85 € al mes.']
+    ],
+    cambios: [
+      'El botón «Reservar», para pedir la prueba gratuita desde la propia ficha.',
+      'Las tres tarifas, con su precio, en el apartado de servicios.',
+      'Una descripción escrita para quien busca CrossFit en Logroño y todavía no te conoce.',
+      'El horario de clases, día por día.',
+      'Una publicación cada semana.'
+    ]
+  },
+
+  // Web
+  web: {
+    titular: ['CrossFit en Logroño,', 'para todos los niveles'],
+    sub: 'Clases de 60 minutos con entrenador. La prueba es gratuita.',
+    tituloServicios: 'Tarifas',
+    servicios: [
+      ['Standard', '9 clases al mes, 55 €.'],
+      ['Premium', '14 clases al mes, 70 €.'],
+      ['Infinity', 'Clases ilimitadas, 85 €.']
+    ]
+  },
+  // Horas reales de su horario que se repiten de lunes a jueves
+  reserva: {
+    servicio: 'Prueba gratuita',
+    dias: [['lun', '18'], ['mar', '19'], ['mié', '20'], ['jue', '21']],
+    diasLargos: ['Lunes 18', 'Martes 19', 'Miércoles 20', 'Jueves 21'],
+    dia: 1,
+    horas: [['7:30', 'CrossFit'], ['10:00', 'CrossFit'], ['17:00', 'CrossFit'], ['18:00', 'CrossFit'], ['19:00', 'CrossFit'], ['20:00', 'CrossFit']],
+    ocupadas: ['18:00'],
+    hora: '19:00'
+  },
+
+  // Los 3 mensajes automáticos
+  mensajes: [
+    {titulo: 'Fuera de horario',
+     sale: 'Sale cuando te escriben y no hay nadie para contestar.',
+     cuando: 'Domingo', hora: '20:15',
+     cliente: 'Hola, ¿puedo ir a probar una clase esta semana?',
+     respuesta: 'Hola, gracias por escribir a CrossFit WAN. Hoy no hay clases; mañana, lunes, empiezan a las 7:30. La prueba es gratuita: dime qué día y a qué hora te viene bien y si has hecho CrossFit antes, y te guardamos sitio.'},
+    {titulo: 'Recordatorio de la prueba',
+     sale: 'Sale el día antes, a la hora que tú elijas.',
+     cuando: 'Lunes', hora: '18:00',
+     respuesta: 'Hola, Marcos. Te recordamos tu prueba gratuita de mañana, martes, a las 19:00, en Prado Viejo, 28. Trae ropa cómoda, agua y una toalla. Si no puedes venir, contesta a este mensaje y te buscamos otro día.'},
+    {titulo: 'Te echamos de menos',
+     sale: 'Sale cuando un socio lleva dos semanas sin reservar clase.',
+     cuando: 'Jueves', hora: '11:00', icono: 'corazon',
+     respuesta: 'Hola, Marcos. Hace dos semanas que no te vemos por el box. Si te ha cambiado el horario, dinos cuál te viene mejor ahora: de lunes a jueves hay clases desde las 7:30 hasta las 21:00.'}
+  ],
+  fraseMensajes: 'Tres mensajes que salen solos. Se escriben una vez, con tu forma de hablar, y tú sigues con la clase.',
+
+  mes: {nombre: 'Febrero', numero: 2, anio: 2027, desde: 2},
+
+  // 8 publicaciones: todo lo que dicen sale de su web (horario, tarifas, cómo es la clase)
+  publicaciones: [
+    {pieza: {tipo: 'titular', fondo: 1, lineas: ['Prueba', 'gratuita'], sub: 'En Prado Viejo, 28'},
+     texto: 'La prueba en CrossFit WAN es gratuita. Escríbenos o llama al 689 299 694, dinos qué día te viene bien y ven con ropa cómoda. Te enseñamos el box y cómo es una clase antes de que decidas nada.'},
+    {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Hace falta', 'estar en forma', 'para empezar?']},
+     texto: '¿Hace falta estar en forma para empezar? No. En cada clase el entrenador ajusta el peso, la intensidad y los movimientos a tu nivel, tanto si es tu primer día como si llevas años.'},
+    {pieza: {tipo: 'dato', fondo: 2, numero: '60', unidad: 'minutos', lineas: ['dura cada clase,', 'con entrenador']},
+     texto: 'Cada clase dura 60 minutos y la dirige un entrenador certificado: calentamiento guiado, una ronda de práctica, el entrenamiento y la vuelta a la calma.'},
+    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«No tengo', 'tiempo»'], remate: ['Hay clases desde', 'las 7:30 de la mañana', 'hasta las 21:00.']},
+     texto: '«No tengo tiempo.» De lunes a jueves hay clases desde las 7:30 de la mañana hasta las 21:00, y los sábados, a las 9:00 y a las 10:00. Mira el horario y elige las que menos te cuesten.'},
+    {pieza: {tipo: 'simbolo', fondo: 1, lineas: ['El burpee', 'tiene su porqué'], sub: 'Levantarte del suelo'},
+     texto: 'Los burpees son exigentes y sirven para algo muy concreto: levantarte del suelo. Es un movimiento de la vida diaria, y por eso se entrena.'},
+    {pieza: {tipo: 'lista', fondo: 3, lineas: ['Una clase,', 'en 4 pasos'], pasos: ['Calentamiento guiado', 'Ronda de práctica', 'Entrenamiento', 'Vuelta a la calma']},
+     texto: 'Así es una clase: un calentamiento guiado con la demostración de los movimientos, una ronda de práctica, el entrenamiento, que dura entre 5 y 40 minutos, y la vuelta a la calma.'},
+    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['Tarifas', 'al mes'], filas: [['Standard', '55 €'], ['Premium', '70 €'], ['Infinity', '85 €']]},
+     texto: 'Tres tarifas, todas de pago mensual. Standard, con 9 clases al mes: 55 €. Premium, con 14 clases: 70 €. Infinity, con clases ilimitadas: 85 €.'},
+    {pieza: {tipo: 'arco', fondo: 2, lineas: ['Sábados', 'también'], sub: ['Clases a las 9:00', 'y a las 10:00']},
+     texto: 'Los sábados también hay clase: a las 9:00 y a las 10:00. Se reservan desde la app, como las demás.'}
+  ],
+
+  // Por dónde empezaríamos
+  mejoras: [
+    ['La prueba gratuita, con día y hora', 'Un botón en tu web para elegir día y hora, sin formulario y a cualquier hora. Enlazado desde Google y desde Instagram.'],
+    ['Instagram, otra vez en marcha', 'Biografía con la prueba gratuita, destacadas con el horario y las tarifas, y dos publicaciones por semana.'],
+    ['La ficha de Google', 'El botón de reserva, las tres tarifas, la descripción y una publicación cada semana.'],
+    ['Los tres mensajes automáticos', 'Los dejamos puestos en tu móvil, escritos con tu forma de hablar.'],
+    ['La prueba, en todas las páginas', 'Hoy solo se nombra en la portada. La ponemos también en tarifas, en horarios y en la página de la clase.']
+  ],
+
+  // Lo que hemos visto: solo hechos comprobados el 31/12/2026
+  visto: {
+    fecha: '31 de diciembre de 2026',
+    intro: 'Hemos mirado tu web, tu ficha de Google y tu Instagram como lo haría alguien que busca dónde hacer CrossFit en Logroño y todavía no te conoce.',
+    bien: [
+      'En la web están las tres tarifas con su precio y el horario completo de clases.',
+      'Ofreces una prueba gratuita y lo dices en la primera línea de la portada.',
+      'La dirección, el teléfono y la web de tu ficha de Google coinciden con los de tu página.',
+      'Los socios reservan sus clases desde una app.'
+    ],
+    escapa: [
+      {titulo: 'Instagram lleva parado desde julio',
+       hecho: 'Tu última publicación es del 6 de julio de 2026 y la anterior, del 29 de junio. Te siguen 1.668 personas, y quien entra hoy al perfil lo primero que ve es una publicación de hace casi seis meses.',
+       arreglo: 'Dos publicaciones por semana, ya escritas y con tus colores.'},
+      {titulo: 'La prueba gratuita se pide con un formulario',
+       hecho: 'El botón «Únete» lleva a un formulario con nombre, apellido, teléfono, correo y asunto. Quien lo rellena no elige día ni hora y se queda esperando a que le contesten.',
+       arreglo: 'Un botón para elegir día y hora de la prueba, a cualquier hora.'},
+      {titulo: 'La prueba solo se nombra en la portada',
+       hecho: 'En las páginas de tarifas, de horarios y de la clase no aparece. Quien llega directamente a ver los precios no se entera de que puede probar gratis.',
+       arreglo: 'La prueba gratuita, con su botón, en todas las páginas y en la ficha de Google.'}
+    ]
+  },
+
+  // Las cuentas: con el horario y las tarifas que publica en su web
+  cuentas: {
+    intro: 'Dos cuentas hechas con lo que publicas en tu web: el horario de clases y las tarifas.',
+    tarjetas: [
+      {titulo: 'Horas',
+       filas: [['La semana tiene', '168 h'], ['Clases en tu horario', '39 h', '−']],
+       total: ['Sin clase en marcha', '129 h'],
+       nota: 'Y en las 39 horas de clase, el entrenador está con el grupo. La reserva de la prueba funciona las 168.'},
+      {titulo: 'Dinero',
+       filas: [['Tarifa Standard al mes', '55 €'], ['Meses de un año', '12', '×']],
+       total: ['Un socio que se queda un año', '660 €'],
+       nota: 'Con la Premium, que es la que recomiendas, son 840 €. Cuánto se queda un socio lo sabes tú: cambia el 12 por tu número.'}
+    ],
+    aviso: 'Son cuentas hechas con el horario y los precios de tu web. No prometen ingresos.'
+  },
+
+  // Nuestra propuesta
+  propuesta: {
+    titulo: ['Te lo llevamos', 'todo nosotros.'],
+    texto: 'Lo que has visto en esta página, puesto en marcha y al día todos los meses: la reserva de la prueba, la ficha de Google y las publicaciones. Tú te dedicas a las clases.',
+    pack: 'Pro',
+    cuota: '299 €/mes',
+    alta: '790 €',
+    altaAntes: '1.100 €',
+    hasta: '31 de enero',
+    incluye: [
+      'Web de hasta 6 páginas, con reservas',
+      'Ficha de Google y posicionamiento en tu zona',
+      '12 publicaciones al mes en 2 redes, 4 de ellas vídeos',
+      'Reservas 24 h',
+      'Panel de citas, clientes y solicitudes',
+      'Estrategia e informe mensual'
+    ],
+    garantias: ['Sin permanencia', 'Todo queda a tu nombre', 'Lo ves antes de pagar'],
+    boton: {texto: 'Quiero que me lo llevéis', enlace: '../../contacto.html'},
+    boton2: {texto: 'Ver packs y precios', enlace: '../../precios.html'}
+  },
+
+  textos: {
+    pasoHoraSub: 'Horas de ejemplo',
+    google: 'Es lo primero que ve quien busca CrossFit en Logroño. Así la dejaríamos.',
+    reservar: 'Reservar prueba gratuita',
+    paraReservar: 'reservar la prueba gratuita',
+    elige: 'día y hora',
+    pasoHora: 'Elige la hora',
+    cartel: ['Prueba gratuita.', 'Entra y pregunta.']
+  }
+};
+</script>
+<script src="../regalo.js?v=3"></script>
+</body>
+</html>

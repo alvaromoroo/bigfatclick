@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu regalo | Fat Click</title>
+<meta name="theme-color" content="#2B3BFF">
+<link rel="icon" href="../../assets/img/favicon.png?v=2" type="image/png">
+<link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/estilos.css?v=25">
+<link rel="stylesheet" href="../regalo.css?v=3">
+
+<!-- ====== MARCA DEL NEGOCIO: los colores de su logotipo (mirados el 31/12/2026) ====== -->
+<style>
+:root{
+  --marca-1:#101012; /* el negro de las letras de su logotipo */
+  --marca-2:#DC1F1C; /* el rojo de su logotipo */
+  --marca-3:#F6CBCA; /* rojo suave */
+  --marca-4:#FBF6F5; /* claro, de fondo */
+  --marca-letra:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --marca-texto:Figtree,system-ui,sans-serif;
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Para ver tu regalo hace falta tener JavaScript activado en el navegador.</p></noscript>
+<div id="regalo"></div>
+
+<!-- ====== DATOS DEL NEGOCIO ====== -->
+<!-- Negocio real. Comprobado el 31/12/2026 en su web (texto e imágenes) y en su ficha de Google.
+     Fuentes: captacion-40/fichas/07-fit-and-fit-gym.md
+     Ojo: su web publica dos horarios distintos. Aquí va el escrito en la página de Tarifas. -->
+<script>
+const NEGOCIO = {
+  marcaPropia: true,                // ya tiene su marca: no se le propone otra
+  tipo: 'gimnasio',
+
+  nombre: 'FIT&FIT Gym',
+  nombreCorto: 'FIT&FIT',
+  oficio: 'Gym and Nutrition',
+  ciudad: 'Pamplona',
+  rotuloAntes: 'FIT&FIT GYM',
+  direccion: 'Avenida de Sancho el Fuerte, 16 (trasera), Pamplona',
+  calle: 'Sancho el Fuerte',
+  numero: '16',
+  telefono: '664 627 197',
+  horario: 'De lunes a sábado',
+  horarioDias: [
+    ['Lunes a viernes', '8:00 a 15:00 y 17:00 a 22:00'],
+    ['Sábado', '9:00 a 14:00'],
+    ['Domingo', 'Cerrado']
+  ],
+  dominio: 'fitandfitpamplona.com',
+
+  colores: [
+    {nombre: 'Negro', uso: 'Fondos y texto'},
+    {nombre: 'Rojo FIT&FIT', uso: 'El logotipo y los detalles'},
+    {nombre: 'Rojo suave', uso: 'Fondos suaves'},
+    {nombre: 'Blanco roto', uso: 'El papel y las letras sobre negro'}
+  ],
+  letras: [
+    {nombre: 'Barlow Condensed', uso: 'Para los títulos y las frases cortas.',
+     archivo: '../letras/barlow-condensed.woff2', cursiva: '../letras/barlow-condensed-cursiva.woff2', pesos: '400 900'},
+    {nombre: 'Figtree', uso: 'Para el horario, los datos y los textos largos.'}
+  ],
+  simboloSVG: '<path fill="currentColor" fill-rule="evenodd" d="M31.2 61.2L31.3 61.3L37.1 61.4Q43 61.4 43.1 61.3L43.3 61.2L42.9 60.6Q42.5 60 39.8 57.3L37.1 54.5L36.8 54.6Q36.6 54.7 33.8 57.9L31 61.1L31.2 61.2ZM47.7 51.2Q51.9 55.6 54.1 58.3Q56.3 60.9 56.6 61.1Q56.9 61.3 58.3 61.3Q59.7 61.3 60.6 60.7Q61.4 60 69.9 50.8Q78.3 41.6 78.6 41.1L78.9 40.6L63.9 40.6L49 40.5L48.1 41.3Q47.2 42.2 45.4 44.5L43.6 46.9L47.7 51.2ZM16.2 37.9L16 38L12 50.5Q8.1 62.9 8.1 63.3Q8 63.7 6.7 67.7Q5.4 71.6 2.8 80.3Q0.2 89 0.1 89.7L0.1 90.5L0.3 90.4Q0.4 90.4 2.9 88.1Q5.3 85.9 18 73.6Q30.8 61.2 31.9 58.2Q33.1 55.2 33.7 53.9L34.4 52.6L34.3 52.2Q34.2 51.9 31.7 49.7Q29.3 47.4 25.8 44.7Q22.4 41.9 19.4 39.8L16.5 37.8L16.2 37.9ZM19.6 27.9Q19.8 28.2 24 31Q28.2 33.8 32.9 37.7Q37.7 41.6 38.1 41.7L38.5 41.8L38.7 41.6Q38.9 41.4 41.1 36.2Q43.3 31.1 43.5 30.8L43.7 30.5L64.3 30.4Q84.9 30.4 85.3 30.1Q85.8 29.8 87.3 28.3Q88.8 26.9 90.2 25.1Q91.7 23.3 94.7 18.7Q97.8 14.1 98.9 11.9L100 9.7L99.9 9.6Q99.8 9.5 62.4 9.5L25.1 9.5L24.9 9.6Q24.8 9.8 24.2 11.4Q23.7 13.1 21.6 20.4L19.5 27.6L19.6 27.9Z"/>',
+
+  // Instagram: el usuario es el que escriben en su cartel de tarifas
+  usuario: 'fitandfitgympamplona',
+  categoria: 'Gimnasio',
+  bio: [
+    'Gimnasio en Pamplona, en Sancho el Fuerte, 16.',
+    'Monitores de sala y entrenadores personales.',
+    'Pide tu visita en el 664 627 197.'
+  ],
+  destacadas: [
+    {nombre: 'Visita', dibujo: 'calendario'},
+    {nombre: 'Equipo', dibujo: 'grupo'},
+    {nombre: 'Horario', dibujo: 'reloj'},
+    {nombre: 'Tarifas', dibujo: 'agenda'},
+    {nombre: 'Dónde', dibujo: 'pin'}
+  ],
+  historia: {
+    lineas: ['Mañana,', 'en la sala'],
+    filas: [['Mañana', '8:00 a 15:00'], ['Tarde', '17:00 a 22:00']],
+    boton: 'Reservar visita',
+    pie: 'Una historia con el horario del día siguiente.'
+  },
+  reel: {
+    lineas: ['Las máquinas,', 'una a una'],
+    pie: 'Un repaso a las máquinas de la sala, para quien empieza.'
+  },
+
+  // Ficha de Google
+  google: {
+    busqueda: 'gimnasio en Pamplona',
+    categoria: 'Gimnasio en Pamplona',
+    estado: ['Abierto', 'Cierra a las 22:00'],
+    descripcion: 'Gimnasio en Pamplona, en la avenida de Sancho el Fuerte, 16, con acceso por Vuelta del Castillo. Monitores de sala de musculación y entrenadores personales, plan personalizado, seguimiento de tu progresión y máquinas MATRIX. Matrícula gratis y cuota anual desde 55 € al mes.',
+    servicios: [
+      ['Entrenamiento individualizado', 'Con monitores de sala y entrenadores personales.'],
+      ['Seguimiento personal', 'De tu progresión, incluido en las tarifas.'],
+      ['Tarifas', 'Cuota anual, desde 55 € al mes. Semestral, desde 60 €. Trimestral, desde 65 €.']
+    ],
+    cambios: [
+      'El botón «Reservar», para pedir una visita desde la propia ficha.',
+      'Las tarifas, escritas con su precio en el apartado de servicios.',
+      'Una descripción pensada para quien busca gimnasio en Pamplona y todavía no te conoce.',
+      'El horario correcto, día por día.',
+      'Una publicación cada semana.'
+    ]
+  },
+
+  // Web
+  web: {
+    titular: ['Gimnasio en Pamplona,', 'con plan personal'],
+    sub: 'Monitores de sala y entrenadores personales en Sancho el Fuerte, 16.',
+    tituloServicios: 'Tarifas',
+    servicios: [
+      ['Anual', 'Desde 55 € al mes.'],
+      ['Semestral', 'Desde 60 € al mes.'],
+      ['Trimestral', 'Desde 65 € al mes.']
+    ]
+  },
+  // Horas que caen dentro de los dos horarios que publica, de lunes a viernes
+  reserva: {
+    servicio: 'Visita para conocer el gimnasio',
+    dias: [['lun', '18'], ['mar', '19'], ['mié', '20'], ['jue', '21'], ['vie', '22']],
+    diasLargos: ['Lunes 18', 'Martes 19', 'Miércoles 20', 'Jueves 21', 'Viernes 22'],
+    dia: 1,
+    horas: ['9:00', '10:00', '11:00', '12:00', '18:00', '19:00', '20:00', '21:00'],
+    ocupadas: ['18:00'],
+    hora: '19:00'
+  },
+
+  // Los 3 mensajes automáticos
+  mensajes: [
+    {titulo: 'Fuera de horario',
+     sale: 'Sale cuando te escriben y no hay nadie para contestar.',
+     cuando: 'Domingo', hora: '20:15',
+     cliente: 'Hola, ¿puedo pasar esta semana a ver el gimnasio?',
+     respuesta: 'Hola, gracias por escribir a FIT&FIT. Hoy es domingo y está cerrado; mañana, lunes, abrimos. Dime qué día y a qué hora te viene bien y si has entrenado antes, y te esperamos para enseñarte la sala.'},
+    {titulo: 'Recordatorio de la visita',
+     sale: 'Sale el día antes, a la hora que tú elijas.',
+     cuando: 'Lunes', hora: '18:00',
+     respuesta: 'Hola, Marcos. Te recordamos tu visita de mañana, martes, a las 19:00, en Sancho el Fuerte, 16, en la trasera, con acceso por Vuelta del Castillo. Si no puedes venir, contesta a este mensaje y te buscamos otro día.'},
+    {titulo: 'Te echamos de menos',
+     sale: 'Sale cuando un socio lleva dos semanas sin reservar entrenamiento.',
+     cuando: 'Jueves', hora: '11:00', icono: 'corazon',
+     respuesta: 'Hola, Marcos. Hace dos semanas que no te vemos por el gimnasio. Si te ha cambiado el horario o te cuesta retomar, dinos qué hora te viene mejor ahora y repasamos tu plan contigo.'}
+  ],
+  fraseMensajes: 'Tres mensajes que salen solos. Se escriben una vez, con tu forma de hablar, y tú sigues en la sala.',
+
+  mes: {nombre: 'Febrero', numero: 2, anio: 2027, desde: 2},
+
+  // 8 publicaciones: todo lo que dicen sale de su web (texto y carteles)
+  publicaciones: [
+    {pieza: {tipo: 'titular', fondo: 1, lineas: ['Tu plan', 'personal'], sub: 'Gimnasio en Pamplona'},
+     texto: 'En FIT&FIT entrenas con un plan personalizado. Nuestros monitores de sala y entrenadores personales te ayudan a llegar a tu objetivo. Escríbenos o llama al 664 627 197 y ven a conocer la sala.'},
+    {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Quién te', 'ayuda con', 'las máquinas?']},
+     texto: '¿Quién te ayuda con las máquinas? Los monitores de sala y los entrenadores personales. Las tarifas incluyen entrenadores personales en horario completo.'},
+    {pieza: {tipo: 'dato', fondo: 2, numero: '6', unidad: 'sesiones', lineas: ['a la semana, con', 'la tarifa amplia']},
+     texto: 'Puedes elegir entre hasta 4 o hasta 6 sesiones a la semana. Piensa cuántos días vas a venir de verdad y escoge la que encaja contigo.'},
+    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«No sé', 'qué hacer»'], remate: ['Entrenas con', 'un plan propio', 'y seguimiento.']},
+     texto: '«No sé qué hacer en el gimnasio.» Las tarifas incluyen entrenamientos individualizados y seguimiento de tu progresión. Pregunta por tu plan.'},
+    {pieza: {tipo: 'simbolo', fondo: 1, lineas: ['Máquinas', 'MATRIX'], sub: 'En nuestra sala'},
+     texto: 'En la sala de musculación trabajamos con máquinas MATRIX. Si no las has usado nunca, pide a un monitor que te enseñe.'},
+    {pieza: {tipo: 'lista', fondo: 3, lineas: ['Con tu', 'tarifa tienes'], pasos: ['Entrenamiento a medida', 'Entrenadores personales', 'Seguimiento personal', 'Reserva por la app']},
+     texto: 'Esto va incluido en las tarifas: entrenamientos individualizados, entrenadores personales en horario completo, seguimiento de tu progresión y reserva de entrenamientos.'},
+    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['Plan anual,', 'al mes'], filas: [['Hasta 4', '55 €'], ['Hasta 6', '65 €']]},
+     texto: 'Plan anual con matrícula gratis. Hasta 4 sesiones a la semana, 55 € al mes (660 € en total). Hasta 6 sesiones, 65 € al mes (780 € en total). También hay plan semestral y trimestral.'},
+    {pieza: {tipo: 'arco', fondo: 2, lineas: ['Sábados', 'también'], sub: ['Abrimos', 'por la mañana']},
+     texto: 'Los sábados por la mañana también abrimos. Si entre semana no llegas, ese es tu rato. Los domingos cerramos.'}
+  ],
+
+  // Por dónde empezaríamos
+  mejoras: [
+    ['La visita, con día y hora', 'Un botón en tu web para pedirla a cualquier hora, sin llamar. Enlazado desde Google y desde Instagram.'],
+    ['Un solo horario, en todas partes', 'El mismo en la portada, en Tarifas y en la ficha de Google.'],
+    ['La web, con candado y tarifas en texto', 'Que cargue por https y que los precios se puedan leer y buscar, además de verse en el cartel.'],
+    ['Instagram con el nombre del gimnasio', 'Tu cartel de tarifas nombra @fitandfitgympamplona y la página de contacto enlaza otras dos cuentas. Enlazaríamos la del gimnasio, con publicaciones cada semana.'],
+    ['Los tres mensajes automáticos', 'Los dejamos puestos en tu móvil, escritos con tu forma de hablar.']
+  ],
+
+  // Lo que hemos visto: solo hechos comprobados el 31/12/2026.
+  // Su Instagram no se ha mirado: por eso «donde» nombra solo la web y Google.
+  visto: {
+    fecha: '31 de diciembre de 2026',
+    donde: 'tu web y tu ficha de Google',
+    intro: 'Hemos mirado tu web y tu ficha de Google como lo haría alguien que busca gimnasio en Pamplona y todavía no te conoce.',
+    bien: [
+      'Publicas tus precios, con matrícula gratis y la cuota de cada plan.',
+      'Explicas qué va incluido en las tarifas, con entrenadores personales en horario completo.',
+      'La página de contacto dice cómo entrar, por Vuelta del Castillo.',
+      'La dirección, el teléfono y la web de tu ficha de Google coinciden con los de tu página.'
+    ],
+    escapa: [
+      {titulo: 'Tu web enseña dos horarios distintos',
+       hecho: 'El cartel de la portada dice que de lunes a viernes abres de 7:30 a 14:00 y de 15:30 a 22:00. La página de Tarifas dice de 8:00 a 15:00 y de 17:00 a 22:00. El sábado tampoco coincide. Quien lee los dos no sabe si a las 16:00 puede ir.',
+       arreglo: 'Nos dices cuál vale y lo dejamos igual en todas partes. En esta propuesta va el de Tarifas.'},
+      {titulo: 'La web carga sin candado',
+       hecho: 'El 31 de diciembre de 2026 tu web se abre con http. Si alguien la escribe con https, le sale un aviso de que el certificado no corresponde a tu dirección.',
+       arreglo: 'Un certificado a tu nombre, para que la web abra siempre con candado.'},
+      {titulo: 'Para pedir información hay que llamar o escribir',
+       hecho: 'En las cinco páginas de tu web no hay botón ni formulario para apuntarse o pedir una visita. Quien entra de noche no puede dejar elegidos el día y la hora.',
+       arreglo: 'Un botón para elegir día y hora de visita, a cualquier hora.'}
+    ]
+  },
+
+  // Las cuentas: con el horario de su página de Tarifas y el precio de su cartel
+  cuentas: {
+    intro: 'Dos cuentas hechas con lo que publicas en tu web: el horario de la página de Tarifas y el plan anual.',
+    tarjetas: [
+      {titulo: 'Horas',
+       filas: [['La semana tiene', '168 h'], ['Abierto según Tarifas', '65 h', '−']],
+       total: ['Con la puerta cerrada', '103 h'],
+       nota: 'El botón para pedir visita funciona las 168.'},
+      {titulo: 'Dinero',
+       filas: [['Plan anual, al mes', '55 €'], ['Meses de un año', '12', '×']],
+       total: ['Un socio que se queda un año', '660 €'],
+       nota: 'Con el de hasta 6 sesiones son 780 €. Cuánto se queda un socio lo sabes tú: cambia el 12 por tu número.'}
+    ],
+    aviso: 'Son cuentas hechas con el horario y los precios de tu web. No prometen ingresos.'
+  },
+
+  // Nuestra propuesta
+  propuesta: {
+    titulo: ['Te lo llevamos', 'todo nosotros.'],
+    texto: 'Lo que has visto en esta página, puesto en marcha y al día todos los meses: la web con la visita, la ficha de Google y las publicaciones. Tú te dedicas a la sala.',
+    pack: 'Pro',
+    cuota: '299 €/mes',
+    alta: '790 €',
+    altaAntes: '1.100 €',
+    hasta: '31 de enero',
+    incluye: [
+      'Web de hasta 6 páginas, con reservas',
+      'Ficha de Google y posicionamiento en tu zona',
+      '12 publicaciones al mes en 2 redes, 4 de ellas vídeos',
+      'Reservas 24 h',
+      'Panel de citas, clientes y solicitudes',
+      'Estrategia e informe mensual'
+    ],
+    garantias: ['Sin permanencia', 'Todo queda a tu nombre', 'Lo ves antes de pagar'],
+    boton: {texto: 'Quiero que me lo llevéis', enlace: '../../contacto.html'},
+    boton2: {texto: 'Ver packs y precios', enlace: '../../precios.html'}
+  },
+
+  textos: {
+    pasoHoraSub: 'Horas de ejemplo',
+    google: 'Es lo primero que ve quien busca gimnasio en Pamplona. Así la dejaríamos.',
+    reservar: 'Reservar visita',
+    paraReservar: 'pedir una visita',
+    elige: 'día y hora',
+    pasoHora: 'Elige la hora',
+    cartel: ['Ven a verlo.', 'Entra y pregunta.']
+  }
+};
+</script>
+<script src="../regalo.js?v=3"></script>
+</body>
+</html>

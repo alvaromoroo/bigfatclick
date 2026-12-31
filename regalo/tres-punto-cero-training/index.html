@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu regalo | Fat Click</title>
+<meta name="theme-color" content="#2B3BFF">
+<link rel="icon" href="../../assets/img/favicon.png?v=2" type="image/png">
+<link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/estilos.css?v=25">
+<link rel="stylesheet" href="../regalo.css?v=3">
+
+<!-- ====== MARCA DEL NEGOCIO: los colores de su web y de su logotipo (mirados el 31/12/2026) ====== -->
+<style>
+:root{
+  --marca-1:#313131; /* el gris oscuro de su web */
+  --marca-2:#FF5951; /* el coral de su logotipo */
+  --marca-3:#FFD3D0; /* coral suave */
+  --marca-4:#FBF7F6; /* claro, de fondo */
+  --marca-letra:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --marca-texto:Figtree,system-ui,sans-serif;
+}
+.rp-dias{grid-template-columns:repeat(4,1fr)} /* cuatro días: de lunes a jueves */
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Para ver tu regalo hace falta tener JavaScript activado en el navegador.</p></noscript>
+<div id="regalo"></div>
+
+<!-- ====== DATOS DEL NEGOCIO ====== -->
+<!-- Negocio real. Todo lo que se afirma está comprobado el 31/12/2026 en su web, su ficha de Google y su Instagram.
+     Fuentes y capturas de datos: captacion-40/fichas/11-tres-punto-cero-training.md -->
+<script>
+const NEGOCIO = {
+  marcaPropia: true,                // ya tiene su marca: no se le propone otra
+  tipo: 'gimnasio',
+
+  nombre: '3.0 Training',
+  nombreCorto: 'Training',
+  oficio: 'Pamplona',
+  ciudad: 'Pamplona',
+  rotuloAntes: '3.0 TRAINING',
+  direccion: 'C/ Vicente Luis Garcera López, 16 bajo, Pamplona',
+  calle: 'Garcera López',
+  numero: '16',
+  telefono: '679 75 07 15',
+  horario: 'Entrenamiento personal, en Pamplona',
+  horarioDias: [
+    ['Entrenamientos', 'Con reserva']
+  ],
+  dominio: 'trespuntocerotraining.com',
+
+  colores: [
+    {nombre: 'Gris oscuro', uso: 'Fondos y texto'},
+    {nombre: 'Coral 3.0', uso: 'El logotipo y los detalles'},
+    {nombre: 'Coral claro', uso: 'Fondos suaves'},
+    {nombre: 'Blanco roto', uso: 'El papel y las letras sobre gris'}
+  ],
+  letras: [
+    {nombre: 'Barlow Condensed', uso: 'Para los títulos y las frases cortas.',
+     archivo: '../letras/barlow-condensed.woff2', cursiva: '../letras/barlow-condensed-cursiva.woff2', pesos: '400 900'},
+    {nombre: 'Figtree', uso: 'Para el horario, los datos y los textos largos.'}
+  ],
+  // Fotos reales, de su propia web (origen de cada una en la ficha del negocio)
+  fotos: {local: 'fotos/08.jpg', web: 'fotos/10.jpg', sala: 'fotos/07.jpg', p1: 'fotos/08.jpg', p2: 'fotos/16.jpg', reel: 'fotos/17.jpg'},
+  simboloSVG: '<path fill="currentColor" fill-rule="evenodd" d="M72.7 18.1Q72.4 18.2 71.8 18.1Q71.1 18.1 69.4 18.5Q67.7 18.9 66.9 19.2Q66.2 19.5 64.9 20.3Q63.6 21.2 62.5 22.3Q61.3 23.4 60.9 24.1Q60.5 24.8 60 25.8Q59.5 26.8 59 28.4Q58.6 30.1 58.5 31Q58.4 32 58.4 55.4Q58.4 78.8 58.5 79Q58.7 79.3 59.4 79.8Q60.1 80.3 60.9 81.1Q61.7 81.9 62.4 82.9Q63.1 83.8 63.6 85Q64.1 86.2 64.4 87.7Q64.7 89.2 64.7 90Q64.7 90.8 64.4 92.4Q64.1 94 63.6 95Q63.2 95.9 63.2 96.2L63.3 96.5L64.4 97.3Q65.6 98 67 98.6Q68.5 99.2 69.5 99.5Q70.5 99.7 72.7 99.9Q75 100 76.3 99.9Q77.7 99.9 79.7 99.5Q81.6 99.1 83 98.5Q84.5 97.9 85.4 97.3Q86.3 96.7 87.3 95.6Q88.3 94.6 88.8 93.9Q89.3 93.2 89.9 91.7Q90.6 90.2 91.1 88.6Q91.6 87 91.6 59Q91.6 31.1 91.1 29.5Q90.7 27.9 90 26.4Q89.4 24.9 88.4 23.6Q87.4 22.3 86.5 21.5Q85.6 20.8 84.4 20.1Q83.2 19.3 81.7 18.9Q80.2 18.5 78.3 18.2Q76.5 17.9 74.8 17.9Q73.1 17.9 72.7 18.1ZM74.8 29.8Q76 29.8 76.8 30.1Q77.7 30.4 78.3 31Q78.9 31.6 79.2 32.4Q79.5 33.2 79.5 58.9Q79.5 84.6 79.3 85.3Q79.1 85.9 78.5 86.7Q77.9 87.5 77.3 87.8Q76.7 88.1 76.1 88.1Q75.5 88.2 74.3 88.1Q73.1 88.1 72.5 87.8Q72 87.5 71.3 86.7Q70.7 85.9 70.4 85Q70.2 84.1 70.2 59Q70.2 33.8 70.4 33Q70.6 32.3 71 31.6Q71.4 30.9 71.7 30.7Q72 30.4 72.9 30.1Q73.7 29.8 74.8 29.8ZM23.1 0.2Q22.7 0.5 20.8 0.9Q19 1.3 16.9 2.5Q14.8 3.8 13.8 4.7Q12.8 5.7 12.2 6.5Q11.6 7.2 10.8 8.7Q10 10.2 9.2 13.4Q8.4 16.6 8.4 25L8.4 33.3L8.6 33.4Q8.9 33.6 15.8 33.5L22.7 33.5L22.8 33.4Q22.9 33.2 22.9 26Q22.9 18.7 23.4 17.4Q23.9 16 24.6 15.4Q25.4 14.7 25.9 14.5Q26.5 14.3 28.2 14.2Q29.9 14.1 30.9 14.5Q31.9 14.8 32.7 15.5Q33.5 16.3 33.8 17Q34.1 17.7 34.2 18.6Q34.3 19.6 34.3 27.5Q34.3 35.3 34.2 36.6Q34 38 33.8 38.7Q33.6 39.4 33.1 40.2Q32.6 41 31.9 41.6Q31.3 42.2 30.7 42.5Q30.1 42.8 29.2 43Q28.3 43.3 25.8 43.2Q23.4 43.2 23.2 43.3L23 43.4L23 50.2Q22.9 57 23.1 57.2L23.2 57.4L25.6 57.5Q28 57.5 29.2 57.9Q30.4 58.3 31.3 59.1Q32.3 59.8 32.9 60.8Q33.6 61.9 33.9 63Q34.2 64.2 34.2 65Q34.3 65.8 34.2 73.7Q34.2 81.5 33.8 82.5Q33.5 83.5 33.1 83.9Q32.7 84.4 32.1 84.8Q31.4 85.2 30.5 85.5Q29.6 85.7 28.6 85.7Q27.6 85.7 26.5 85.4Q25.4 85.1 24.7 84.6Q24.1 84 23.6 83.2Q23.2 82.5 23 81.7Q22.9 81 22.9 78.2L22.9 75.4L22.6 75.2L22.3 75L15.6 78.6Q8.9 82.2 8.7 82.5L8.4 82.7L8.4 83Q8.4 83.2 8.5 83.4Q8.7 83.7 8.7 84.4Q8.7 85.1 9.3 87.3Q10 89.5 10.6 90.7Q11.1 91.9 12.1 93.1Q13 94.4 14.3 95.5Q15.6 96.6 16.9 97.3Q18.2 98.1 20.9 98.9Q23.6 99.7 24.7 99.8Q25.8 99.9 28.6 99.9Q31.4 99.9 33.6 99.5Q35.8 99.2 37.5 98.6Q39.2 98 40.1 97.5L41.1 96.9L41.1 96.7Q41.1 96.5 40.6 95.6Q40.1 94.7 39.7 93.1Q39.2 91.6 39.2 90.1Q39.2 88.6 39.6 87Q40 85.5 41 83.9Q41.9 82.2 42.8 81.3Q43.6 80.4 44.7 79.7Q45.8 78.9 46.7 78.4Q47.5 78 48.1 77.9L48.6 77.8L48.7 77.6Q48.9 77.3 48.8 70.2Q48.8 63.1 48.6 62.8Q48.4 62.4 48.2 60.8Q47.9 59.3 47.3 57.9Q46.7 56.4 45.7 55Q44.7 53.6 43.9 52.9Q43 52.1 42 51.4L40.9 50.7L41 50.4Q41.1 50.2 42.3 49.4Q43.6 48.6 44.5 47.7Q45.4 46.7 46.4 45Q47.4 43.3 47.8 42Q48.2 40.6 48.6 38.2Q48.9 35.8 48.8 26Q48.8 16.2 48.1 13.4Q47.4 10.6 46.7 9.1Q45.9 7.6 44.7 6.1Q43.5 4.7 42.2 3.7Q41 2.8 39.6 2Q38.1 1.3 36.3 0.9Q34.4 0.4 34.1 0.2Q33.8 0 28.6 0Q23.5 0 23.1 0.2Z"/>',
+
+  // Instagram
+  usuario: '3.0training',
+  categoria: 'Centro de entrenamiento personal',
+  bio: [
+    'Entrenamiento personal de fuerza en Pamplona.',
+    'Sesiones de 30 minutos, en Soto Lezkairu.',
+    'Prueba gratis 1 día: 679 75 07 15.'
+  ],
+  destacadas: [
+    {nombre: 'Prueba', dibujo: 'calendario'},
+    {nombre: 'Sesiones', dibujo: 'grupo'},
+    {nombre: '30 min', dibujo: 'reloj'},
+    {nombre: 'Bonos', dibujo: 'agenda'},
+    {nombre: 'Dónde', dibujo: 'pin'}
+  ],
+  historia: {
+    lineas: ['Prueba', 'un día'],
+    filas: [['Sesión', '30 minutos'], ['Barrio', 'Soto Lezkairu']],
+    boton: 'Reservar prueba',
+    pie: 'Una historia para pedir el día de prueba.'
+  },
+  reel: {
+    foto: 'reel',
+    lineas: ['Fuerza,', 'sin prisas'],
+    pie: 'Por qué aquí los ejercicios se hacen de forma lenta y controlada.'
+  },
+
+  // Ficha de Google
+  google: {
+    busqueda: 'entrenador personal en Pamplona',
+    categoria: 'Centro de entrenamiento personal en Pamplona',
+    estado: ['Abierto', 'Cierra a las 21:00'],
+    descripcion: 'Centro de entrenamiento personal en Pamplona, en el barrio Soto Lezkairu. Entrenamiento de fuerza de alta intensidad en sesiones de 30 minutos, de forma individual. Se empieza con una entrevista y una valoración con escáner 3D y dinamómetro. Puedes probar 1 día gratis. Bonos desde 200 €.',
+    servicios: [
+      ['Entrenamiento personal', 'Fuerza de alta intensidad, en sesiones de 30 minutos.'],
+      ['Prueba gratis 1 día', 'Ven a vivir la experiencia 3.0 antes de decidir.'],
+      ['Bonos', '5 sesiones, 200 €. 10 sesiones, 360 €. 20 sesiones, 660 €.']
+    ],
+    cambios: [
+      'El botón «Reservar», para pedir el día de prueba desde la propia ficha.',
+      'Los tres bonos, con su precio, en el apartado de servicios.',
+      'Una descripción escrita para quien busca entrenador personal en Pamplona y todavía no te conoce.',
+      'El horario, día por día.',
+      'Una publicación cada semana.'
+    ]
+  },
+
+  // Web
+  web: {
+    titular: ['Entrenamiento personal', 'en Pamplona'],
+    sub: 'Sesiones de fuerza de 30 minutos. Puedes probar 1 día gratis.',
+    tituloServicios: 'Bonos',
+    servicios: [
+      ['5 sesiones', '200 €. Caduca a los 2 meses.'],
+      ['10 sesiones', '360 €. Caduca a los 4 meses.'],
+      ['20 sesiones', '660 €. Caduca a los 6 meses.']
+    ]
+  },
+  // Horas sueltas de la tarde, antes del cierre de las 21:00
+  reserva: {
+    servicio: 'Prueba gratis de 1 día',
+    dias: [['lun', '18'], ['mar', '19'], ['mié', '20'], ['jue', '21']],
+    diasLargos: ['Lunes 18', 'Martes 19', 'Miércoles 20', 'Jueves 21'],
+    dia: 1,
+    horas: ['17:00', '18:00', '19:00', '20:00'],
+    ocupadas: ['18:00'],
+    hora: '19:00'
+  },
+
+  // Los 3 mensajes automáticos
+  mensajes: [
+    {titulo: 'Fuera de horario',
+     sale: 'Sale cuando te escriben y no hay nadie para contestar.',
+     cuando: 'Domingo', hora: '20:15',
+     cliente: 'Hola, ¿puedo ir a probar un entrenamiento esta semana?',
+     respuesta: 'Hola, gracias por escribir a 3.0 Training. Puedes probar 1 día gratis: dime qué día y a qué hora te viene bien y si tienes alguna lesión o molestia que debamos saber, y te contestamos para confirmarlo.'},
+    {titulo: 'Recordatorio de la prueba',
+     sale: 'Sale el día antes, a la hora que tú elijas.',
+     cuando: 'Lunes', hora: '18:00',
+     respuesta: 'Hola, Marcos. Te recordamos tu día de prueba de mañana, martes, a las 19:00, en C/ Vicente Luis Garcera López, 16 bajo. Trae ropa cómoda y agua. Si no puedes venir, contesta a este mensaje y te buscamos otro día.'},
+    {titulo: 'Te echamos de menos',
+     sale: 'Sale cuando un cliente lleva dos semanas sin reservar sesión.',
+     cuando: 'Jueves', hora: '11:00', icono: 'corazon',
+     respuesta: 'Hola, Marcos. Hace dos semanas que no te vemos por el centro. Si te ha cambiado el horario, dinos cuál te viene mejor ahora. Son sesiones de 30 minutos y te buscamos hueco.'}
+  ],
+  fraseMensajes: 'Tres mensajes que salen solos. Se escriben una vez, con tu forma de hablar, y tú sigues con el entrenamiento.',
+
+  mes: {nombre: 'Febrero', numero: 2, anio: 2027, desde: 2},
+
+  // 8 publicaciones: todo lo que dicen sale de su web (método, bonos, valoración, blog, dónde está)
+  publicaciones: [
+    {pieza: {tipo: 'foto', foto: 'p1', fondo: 1, lineas: ['Prueba', '1 día gratis'], sub: 'En Soto Lezkairu'},
+     texto: 'Puedes probar 1 día gratis en 3.0 Training. Escríbenos o llama al 679 75 07 15 y dinos qué día te viene bien. Ven a ver cómo se entrena aquí antes de decidir nada.'},
+    {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Cuántos días', 'hay que entrenar', 'a la semana?']},
+     texto: '¿Cuántos días hay que entrenar a la semana? Con nuestro sistema bastan 1 o 2 sesiones semanales de 30 minutos para trabajar los objetivos que marquemos contigo.'},
+    {pieza: {tipo: 'dato', fondo: 2, numero: '30', unidad: 'minutos', lineas: ['dura cada sesión', 'de entrenamiento']},
+     texto: 'Sesiones de 30 minutos, breves e intensas. Los ejercicios se hacen de manera lenta y controlada, y cada uno se adapta a tus características y necesidades.'},
+    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«No tengo', 'tiempo»'], remate: ['Una o dos sesiones', 'a la semana,', 'de 30 minutos.']},
+     texto: '«No tengo tiempo.» Aquí la sesión dura 30 minutos y se viene 1 o 2 veces por semana. Si es lo que te frena, ven un día y compruébalo.'},
+    {pieza: {tipo: 'foto', foto: 'p2', fondo: 1, lineas: ['El músculo,', 'protagonista'], sub: 'De cada entrenamiento'},
+     texto: 'Se discute mucho sobre qué ejercicio o qué sistema es mejor y se olvida al protagonista: el músculo. Genera y tolera tensión para que te muevas y para proteger tus articulaciones. Lo contamos en el blog.'},
+    {pieza: {tipo: 'lista', fondo: 3, lineas: ['Así se empieza,', 'en 4 pasos'], pasos: ['Entrevista inicial', 'Escáner y dinamómetro', 'Plan a tu medida', 'Seguimiento continuo']},
+     texto: 'Antes de entrenar nos sentamos contigo. Entrevista inicial, valoración con escáner 3D y dinamómetro, un plan de entrenamiento pensado para ti y un seguimiento individual para ir adaptando cada ejercicio.'},
+    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['Bonos de', 'entrenamiento'], filas: [['5 sesiones', '200 €'], ['10 sesiones', '360 €'], ['20 sesiones', '660 €']]},
+     texto: 'Tres bonos de entrenamiento personal. 5 sesiones, 200 €, con 2 meses para usarlas. 10 sesiones, 360 €, con 4 meses. 20 sesiones, 660 €, con 6 meses. Todos incluyen entrevista inicial y valoración.'},
+    {pieza: {tipo: 'arco', fondo: 2, lineas: ['Soto', 'Lezkairu'], sub: ['Garcera López,', '16 bajo']},
+     texto: 'Estamos en C/ Vicente Luis Garcera López, 16 bajo, en el barrio Soto Lezkairu. Puedes venir andando desde el centro, en las líneas L06 y L09 o en coche, sin zona azul.'}
+  ],
+
+  // Por dónde empezaríamos
+  mejoras: [
+    ['Instagram, otra vez en marcha', 'Biografía con el día de prueba, destacadas con los bonos y dónde estás, y dos publicaciones por semana, muchas sacadas de tu blog.'],
+    ['La reserva, con día y hora', 'Tu botón «Reserva online», con día y hora para elegir, enlazado desde Google y desde Instagram.'],
+    ['El día gratis, a la vista', 'Que la palabra «gratis» se lea en la portada y en las tarifas, no solo en la página de reservas.'],
+    ['La ficha de Google', 'El botón de reserva, los tres bonos, la descripción y una publicación cada semana.'],
+    ['Los tres mensajes automáticos', 'Los dejamos puestos en tu móvil, escritos con tu forma de hablar.']
+  ],
+
+  // Lo que hemos visto: solo hechos comprobados el 31/12/2026
+  visto: {
+    fecha: '31 de diciembre de 2026',
+    intro: 'Hemos mirado tu web, tu ficha de Google y tu Instagram como lo haría alguien que busca entrenador personal en Pamplona y todavía no te conoce.',
+    bien: [
+      'En la web están los tres bonos con su precio y su caducidad, y también el escáner, el dinamómetro y la taquilla.',
+      'Ya tienes el botón «Reserva online» a la vista y ofreces 1 día de prueba gratis.',
+      'El blog está al día: cuatro artículos entre el 2 de noviembre y el 14 de diciembre de 2026.',
+      'Si tras dos entrenamientos alguien no queda satisfecho, le devuelves el dinero, y lo dices en las tarifas.'
+    ],
+    escapa: [
+      {titulo: 'Instagram lleva parado desde febrero',
+       hecho: 'Tu última publicación es del 16 de febrero de 2026, hace más de diez meses. Arriba del perfil siguen fijadas dos publicaciones de 2023. Te siguen 660 personas.',
+       arreglo: 'Dos publicaciones por semana, ya escritas, con tus colores y con lo que ya cuentas en el blog.'},
+      {titulo: '«Reserva online» no deja elegir hora',
+       hecho: 'El botón lleva a un formulario con nombre, correo y teléfono. Quien lo rellena no elige día ni hora y se queda esperando a que le contesten.',
+       arreglo: 'El mismo botón, con día y hora para elegir, a cualquier hora.'},
+      {titulo: 'Que la prueba es gratis se lee en una página',
+       hecho: 'La palabra «gratis» aparece en la página de reservas. En la portada y en las tarifas se lee «prueba 1 día», sin decir que no cuesta nada.',
+       arreglo: 'El día de prueba gratis, dicho así en la portada, en las tarifas y en la ficha de Google.'}
+    ]
+  },
+
+  // Las cuentas: solo con los precios que publica (no publica el horario de la semana)
+  cuentas: {
+    intro: 'Una cuenta hecha con los bonos que publicas en tu web.',
+    tarjetas: [
+      {titulo: 'Dinero',
+       filas: [['Bono de 10 sesiones', '360 €'], ['Bonos en un año', '5', '×']],
+       total: ['Un cliente que entrena un año', '1.800 €'],
+       nota: 'Cinco bonos son 50 sesiones, cerca de una por semana. Con dos por semana y el bono de 20, serían 3.300 €. Cuánto se queda un cliente lo sabes tú: cambia el 5 por tu número.'}
+    ],
+    aviso: 'Son cuentas hechas con los precios de tu web. No prometen ingresos.'
+  },
+
+  // Nuestra propuesta
+  propuesta: {
+    titulo: ['Te lo llevamos', 'todo nosotros.'],
+    texto: 'Lo que has visto en esta página, puesto en marcha y al día todos los meses: la reserva del día de prueba, la ficha de Google y las publicaciones. Tú te dedicas a entrenar.',
+    pack: 'Pro',
+    cuota: '299 €/mes',
+    alta: '790 €',
+    altaAntes: '1.100 €',
+    hasta: '31 de enero',
+    incluye: [
+      'Web de hasta 6 páginas, con reservas',
+      'Ficha de Google y posicionamiento en tu zona',
+      '12 publicaciones al mes en 2 redes, 4 de ellas vídeos',
+      'Reservas 24 h',
+      'Panel de citas, clientes y solicitudes',
+      'Estrategia e informe mensual'
+    ],
+    garantias: ['Sin permanencia', 'Todo queda a tu nombre', 'Lo ves antes de pagar'],
+    boton: {texto: 'Quiero que me lo llevéis', enlace: '../../contacto.html'},
+    boton2: {texto: 'Ver packs y precios', enlace: '../../precios.html'}
+  },
+
+  textos: {
+    pasoHoraSub: 'Horas de ejemplo',
+    google: 'Es lo primero que ve quien busca entrenador personal en Pamplona. Así la dejaríamos.',
+    reservar: 'Reservar día de prueba',
+    paraReservar: 'reservar el día de prueba',
+    elige: 'día y hora',
+    pasoHora: 'Elige la hora',
+    cartel: ['Prueba 1 día gratis.', 'Entra y pregunta.']
+  }
+};
+</script>
+<script src="../regalo.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu regalo | Fat Click</title>
+<meta name="theme-color" content="#2B3BFF">
+<link rel="icon" href="../../assets/img/favicon.png?v=2" type="image/png">
+<link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/estilos.css?v=25">
+<link rel="stylesheet" href="../regalo.css?v=3">
+
+<!-- ====== MARCA DEL NEGOCIO: los colores de su web y de su logotipo (mirados el 31/12/2026) ====== -->
+<style>
+:root{
+  --marca-1:#231F20; /* el negro de los textos de su web */
+  --marca-2:#0C71C3; /* el azul con el que su web destaca palabras */
+  --marca-3:#C3DEF2; /* azul suave */
+  --marca-4:#F5F8FA; /* claro, de fondo */
+  --marca-letra:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --marca-texto:Figtree,system-ui,sans-serif;
+}
+/* la marca, más grande en la foto de perfil */
+.rg-av svg{width:80%;height:80%}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Para ver tu regalo hace falta tener JavaScript activado en el navegador.</p></noscript>
+<div id="regalo"></div>
+
+<!-- ====== DATOS DEL NEGOCIO ====== -->
+<!-- Negocio real. Todo lo que se afirma está comprobado el 31/12/2026 en su web, su ficha de Google y su Instagram.
+     Fuentes y datos: captacion-40/fichas/13-zep-zaragoza.md -->
+<script>
+const NEGOCIO = {
+  marcaPropia: true,                // ya tiene su marca: no se le propone otra
+  tipo: 'gimnasio',
+
+  nombre: 'ZEP Zaragoza',
+  nombreCorto: 'Entrenamiento personal',
+  oficio: 'Zaragoza',
+  ciudad: 'Zaragoza',
+  rotuloAntes: 'ZEP ZARAGOZA',
+  direccion: 'Av. de Goya, 59, Zaragoza',
+  calle: 'Avenida de Goya',
+  numero: '59',
+  telefono: '976 95 78 98',
+  horario: 'De lunes a viernes',
+  horarioDias: [
+    ['Lunes a viernes', '7:00 a 22:00']
+  ],
+  dominio: 'zepzaragoza.es',
+
+  colores: [
+    {nombre: 'Negro', uso: 'El logotipo, los fondos y el texto'},
+    {nombre: 'Azul ZEP', uso: 'Las palabras destacadas y los detalles'},
+    {nombre: 'Azul claro', uso: 'Fondos suaves'},
+    {nombre: 'Blanco roto', uso: 'El papel y las letras sobre negro'}
+  ],
+  letras: [
+    {nombre: 'Barlow Condensed', uso: 'Para los títulos y las frases cortas.',
+     archivo: '../letras/barlow-condensed.woff2', cursiva: '../letras/barlow-condensed-cursiva.woff2', pesos: '400 900'},
+    {nombre: 'Figtree', uso: 'Para el horario, los datos y los textos largos.'}
+  ],
+  // Fotos reales, de su propia web (origen de cada una en la ficha del negocio)
+  fotos: {local: 'fotos/05.jpg', web: 'fotos/12.jpg', sala: 'fotos/14.jpg', p1: 'fotos/12.jpg', p2: 'fotos/01.jpg', reel: 'fotos/14.jpg'},
+  simboloSVG: '<path fill="currentColor" fill-rule="evenodd" d="M99.6 46.9Q99.2 46.2 98.8 45.8Q98.4 45.4 97.1 45Q95.8 44.6 81.8 44.6L67.9 44.7L67.8 56.3L67.8 68L67.6 68.3L67.3 68.6L35.7 68.6L4.1 68.6L3.9 68.7L3.8 68.9L4.3 70.1Q4.9 71.4 6.1 73.7Q7.4 76.1 8.6 77.8Q9.7 79.6 11.3 81.5Q12.9 83.5 14.4 85.1Q16 86.6 17.8 88.2Q19.6 89.7 21.7 91.2Q23.7 92.6 25.3 93.5Q26.9 94.4 28.9 95.4Q30.9 96.3 33.5 97.2Q36.1 98.1 38.2 98.7Q40.4 99.2 42.7 99.6Q45.1 99.9 50 100Q54.9 100 58.2 99.4Q61.6 98.9 64.7 97.9Q67.9 97 70.9 95.6Q73.9 94.2 76.8 92.5Q79.7 90.7 82.3 88.4Q85 86.2 86.2 84.9Q87.5 83.7 89.1 81.8Q90.6 79.8 92.3 77.2Q94 74.6 95.5 71.5Q97 68.3 98.1 64.8Q99.2 61.3 99.5 59.6Q99.9 57.8 99.8 57.5L99.7 57.2L97.6 57.5Q95.5 57.9 86.8 57.9L78.1 57.9L78 58L77.9 58.2L77.9 63.3L77.8 68.3L77.6 68.5Q77.5 68.6 75 68.6Q72.6 68.6 72.4 68.5L72.2 68.3L72.1 68.1Q72.1 67.8 72.1 60.4L72.2 52.9L72.4 52.8L72.5 52.6L84.6 52.6Q96.6 52.5 97.5 52.2Q98.4 51.9 98.8 51.5Q99.2 51.1 99.6 50.3Q100 49.5 99.9 48.5Q99.9 47.6 99.6 46.9ZM1.4 59.6Q1.8 59.4 10.6 52.3Q19.4 45.1 19.5 44.9L19.7 44.6L10.1 44.6L0.5 44.7L0.3 46.1Q0.1 47.6 0.1 49.3Q0 51.1 0.2 53.2Q0.3 55.3 0.7 57.5L1.1 59.7L1.4 59.6ZM97.4 32.8Q96.7 30.8 95.7 28.6Q94.7 26.5 92.5 23.1Q90.3 19.7 89 18.1Q87.7 16.5 86.1 14.9Q84.5 13.2 82.7 11.7Q80.9 10.1 79.2 9Q77.5 7.8 75.7 6.7Q73.9 5.6 71.9 4.7Q70 3.8 67.8 3Q65.7 2.2 63.8 1.6Q61.9 1.1 58.8 0.6Q55.7 0 50.3 0Q44.9 0 41 0.7Q37.1 1.5 35.3 2Q33.5 2.6 31.6 3.4Q29.7 4.1 26.7 5.8Q23.6 7.4 21.7 8.8Q19.8 10.1 18.1 11.5Q16.4 12.9 13.9 15.6Q11.4 18.2 10.2 19.8Q8.9 21.5 7.8 23.2Q6.7 25 5 28.5Q3.4 32 2.8 33.7Q2.2 35.4 1.8 37.2L1.3 39L1.5 39.2L1.7 39.3L14.7 39.3Q27.7 39.3 27.9 39.3L28.1 39.3L28.3 39.6Q28.5 39.9 28.5 42Q28.5 44.2 28.4 44.4Q28.2 44.7 16.9 53.9L5.7 63L5.7 63.1L5.7 63.3L33.7 63.3L61.6 63.3L61.8 63.2L61.9 63.1L61.9 59.6L61.9 56.2L61.8 56.1L61.6 56L47.3 56L33 56L32.8 55.8L32.6 55.6L32.6 53.4L32.6 51.1L32.8 50.9L33.1 50.7L47.4 50.7L61.7 50.7L61.8 50.6L61.9 50.5L61.9 47.6L61.9 44.8L61.8 44.7L61.8 44.6L47.6 44.6L33.4 44.5L33.2 44.3L33.1 44.2L33.1 41.9L33.1 39.6L33.4 39.4Q33.7 39.3 65.3 39.3Q96.9 39.3 98 39.5L99.1 39.7L99.2 39.4Q99.3 39.1 98.7 37Q98.2 34.9 97.4 32.8Z"/>',
+
+  // Instagram
+  usuario: 'zepzaragoza',
+  categoria: 'Entrenador personal',
+  bio: [
+    'Entrenamiento personal en Zaragoza, Av. de Goya, 59.',
+    'Sesiones de 12 a 20 minutos, de lunes a viernes.',
+    'Sesión de prueba gratis: 976 95 78 98.'
+  ],
+  destacadas: [
+    {nombre: 'Prueba', dibujo: 'calendario'},
+    {nombre: 'Método', dibujo: 'pulso'},
+    {nombre: 'Horario', dibujo: 'reloj'},
+    {nombre: 'Preguntas', dibujo: 'grupo'},
+    {nombre: 'Dónde', dibujo: 'pin'}
+  ],
+  historia: {
+    lineas: ['Horas', 'de mañana'],
+    filas: [['Mañana', '7:00 y 9:00'], ['Tarde', 'desde las 17:00']],
+    boton: 'Reservar prueba',
+    pie: 'Una historia con las horas libres del día siguiente.'
+  },
+  reel: {
+    foto: 'reel',
+    lineas: ['Entrenar lento,', 'así se hace'],
+    pie: 'Una repetición a velocidad lenta, explicada por el entrenador.'
+  },
+
+  // Ficha de Google
+  google: {
+    busqueda: 'entrenador personal en Zaragoza',
+    categoria: 'Entrenador personal en Zaragoza',
+    estado: ['Abierto', 'Cierra a las 22:00'],
+    descripcion: 'Centro de entrenamiento personal en Zaragoza, en la Avenida de Goya, 59. Entrenamiento de fuerza de alta intensidad (HIST) con entrenador, en sesiones de 12 a 20 minutos, una o dos veces por semana. Entrenamientos de lunes a viernes, de 7:00 a 22:00. La sesión de prueba es gratis y sin compromiso.',
+    servicios: [
+      ['Entrenamiento personal', 'Método HIST, en sesiones de 12 a 20 minutos.'],
+      ['Sesión de prueba', 'Gratis y sin compromiso.'],
+      ['Análisis corporal', 'Con InBody 230, una vez al mes.']
+    ],
+    cambios: [
+      'El botón «Reservar», para pedir la sesión de prueba desde la propia ficha.',
+      'Los servicios, explicados uno a uno.',
+      'Una descripción escrita para quien busca entrenador personal en Zaragoza y todavía no te conoce.',
+      'El horario de entrenamientos, día por día.',
+      'Una publicación cada semana.'
+    ]
+  },
+
+  // Web
+  web: {
+    titular: ['Entrenamiento personal', 'en Zaragoza'],
+    sub: 'Sesiones de 12 a 20 minutos. La sesión de prueba es gratis.',
+    tituloServicios: 'Qué incluye',
+    servicios: [
+      ['Entrenador personal', 'Método HIST, de fuerza y alta intensidad.'],
+      ['Análisis corporal', 'Con InBody 230, una vez al mes.'],
+      ['Nutrición', 'Un plan de comidas adaptado a tus gustos.']
+    ]
+  },
+  // Horas dentro del horario de entrenamientos que publica (lunes a viernes, 7:00 a 22:00)
+  reserva: {
+    servicio: 'Sesión gratuita',
+    dias: [['lun', '18'], ['mar', '19'], ['mié', '20'], ['jue', '21'], ['vie', '22']],
+    diasLargos: ['Lunes 18', 'Martes 19', 'Miércoles 20', 'Jueves 21', 'Viernes 22'],
+    dia: 1,
+    horas: ['7:00', '9:00', '13:00', '17:00', '19:00', '20:00'],
+    ocupadas: ['17:00'],
+    hora: '19:00'
+  },
+
+  // Los 3 mensajes automáticos
+  mensajes: [
+    {titulo: 'Fuera de horario',
+     sale: 'Sale cuando te escriben y no hay nadie para contestar.',
+     cuando: 'Domingo', hora: '20:15',
+     cliente: 'Hola, ¿puedo ir a probar esta semana?',
+     respuesta: 'Hola, gracias por escribir a ZEP Zaragoza. La sesión de prueba es gratis y sin compromiso. Mañana, lunes, entrenamos de 7:00 a 22:00: dime qué día y a qué hora te viene bien y te guardamos sitio.'},
+    {titulo: 'Recordatorio de la prueba',
+     sale: 'Sale el día antes, a la hora que tú elijas.',
+     cuando: 'Lunes', hora: '18:00',
+     respuesta: 'Hola. Te recordamos tu sesión de prueba de mañana, martes, a las 19:00, en la Avenida de Goya, 59. Ven con ropa cómoda. Si no puedes venir, contesta a este mensaje y te buscamos otro día.'},
+    {titulo: 'Te echamos de menos',
+     sale: 'Sale cuando un cliente lleva dos semanas sin reservar sesión.',
+     cuando: 'Jueves', hora: '11:00', icono: 'corazon',
+     respuesta: 'Hola. Hace dos semanas que no te vemos por ZEP. Si te ha cambiado el horario, dinos cuál te viene mejor ahora: de lunes a viernes entrenamos de 7:00 a 22:00 y la sesión dura de 12 a 20 minutos.'}
+  ],
+  fraseMensajes: 'Tres mensajes que salen solos. Se escriben una vez, con tu forma de hablar, y tú sigues con el entrenamiento.',
+
+  mes: {nombre: 'Febrero', numero: 2, anio: 2027, desde: 2},
+
+  // 8 publicaciones: todo lo que dicen sale de su web
+  publicaciones: [
+    {pieza: {tipo: 'foto', foto: 'p1', fondo: 1, lineas: ['Prueba', 'gratis'], sub: 'Sin compromiso'},
+     texto: 'En ZEP puedes probar el sistema de entrenamiento gratis y sin compromiso. Escríbenos o llama al 976 95 78 98 y dinos cuándo te viene bien. Estamos en la Avenida de Goya, 59.'},
+    {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Con un día', 'a la semana', 'es suficiente?']},
+     texto: '¿Con un día a la semana es suficiente? Se puede entrenar muchas veces o muy intenso, pero las dos cosas a la vez no. En ZEP elegimos entrenar con poca frecuencia y muy intenso: una o dos veces por semana.'},
+    {pieza: {tipo: 'dato', fondo: 2, numero: '20', unidad: 'minutos', lineas: ['por semana,', 'con entrenador']},
+     texto: 'Tus objetivos en 20 minutos por semana. Cada sesión dura de 12 a 20 minutos y la controla un entrenador personal.'},
+    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«Me siento', 'muy mayor»'], remate: ['En el centro', 'entrenan desde jóvenes', 'hasta los 82 años.']},
+     texto: '«Me siento muy mayor.» En nuestro centro entrenan desde jóvenes de 15 años hasta personas mayores de 82. La sesión de prueba es gratis: ven y pregunta lo que quieras.'},
+    {pieza: {tipo: 'foto', foto: 'p2', fondo: 1, lineas: ['Despacio', 'y con control'], sub: 'Con tu entrenador'},
+     texto: 'Aquí intenso quiere decir exigente, sin movimientos bruscos. En ZEP el ejercicio se hace a una velocidad muy lenta y siempre controlado por un entrenador.'},
+    {pieza: {tipo: 'lista', fondo: 3, lineas: ['Cómo se', 'empieza en ZEP'], pasos: ['Entrevista personal', 'Valoración inicial', 'Primera sesión', 'Análisis corporal']},
+     texto: 'Primero, una entrevista para conocer tus objetivos. Si aparece algún problema postural, te valora nuestro osteópata. Después, la primera sesión con tu entrenador, y el análisis corporal, que se repite cada mes. También tienes plan de nutrición.'},
+    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['De lunes', 'a viernes'], filas: [['Desde las', '7:00'], ['Hasta las', '22:00']]},
+     texto: 'Los entrenamientos personales son de lunes a viernes, de 7:00 a 22:00. Con sesiones de 12 a 20 minutos, caben antes de trabajar, a mediodía o al salir.'},
+    {pieza: {tipo: 'arco', fondo: 2, lineas: ['Análisis', 'cada mes'], sub: ['Composición corporal', 'con InBody 230']},
+     texto: 'Una vez al mes medimos tu composición corporal con InBody 230: masa magra y grasa en brazos, tronco y piernas. Así ves tu avance con datos.'}
+  ],
+
+  // Por dónde empezaríamos
+  mejoras: [
+    ['La sesión de prueba, con día y hora', 'Un botón en tu web para elegir día y hora, sin escribir un mensaje y a cualquier hora. Enlazado desde Google y desde Instagram.'],
+    ['Instagram, con ritmo fijo', 'Biografía con la sesión de prueba, destacadas con el método y el horario, y dos publicaciones por semana.'],
+    ['La ficha de Google', 'El botón de reserva, los servicios, la descripción y una publicación cada semana.'],
+    ['Los tres mensajes automáticos', 'Los dejamos puestos en tu móvil, escritos con tu forma de hablar.'],
+    ['Lo del blog, a las redes', 'Tus respuestas sobre fuerza, edad y salud, convertidas en publicaciones cada semana.']
+  ],
+
+  // Lo que hemos visto: solo hechos comprobados el 31/12/2026
+  visto: {
+    fecha: '31 de diciembre de 2026',
+    intro: 'Hemos mirado tu web, tu ficha de Google y tu Instagram como lo haría alguien que busca entrenador personal en Zaragoza y todavía no te conoce.',
+    bien: [
+      'La sesión de prueba gratis está anunciada arriba del todo en tu web.',
+      'Tu página de preguntas contesta dudas reales: cuánto dura, a qué edad y con qué intensidad.',
+      'Explicas paso a paso cómo se empieza, de la entrevista al análisis corporal.',
+      'La dirección, el teléfono y la web de tu ficha de Google coinciden con los de tu página.'
+    ],
+    escapa: [
+      {titulo: 'Instagram estuvo más de tres meses parado',
+       hecho: 'Entre el 3 de septiembre y el 13 de diciembre de 2026 no hay ninguna publicación. En junio, julio y agosto publicabas casi cada semana. Te siguen 908 personas.',
+       arreglo: 'Dos publicaciones por semana, ya escritas y con tus colores.'},
+      {titulo: 'La sesión gratis se pide con un mensaje',
+       hecho: 'El botón «Apúntate» lleva al formulario de contacto: nombre, apellidos, correo, teléfono, mensaje y cómo os han conocido. Quien lo rellena no elige día ni hora y se queda esperando a que le contesten.',
+       arreglo: 'Un botón para elegir día y hora de la sesión, a cualquier hora.'},
+      {titulo: 'El blog no tiene artículos desde 2023',
+       hecho: 'El último artículo de tu web es del 22 de agosto de 2023. La portada invita a leer el blog y quien entra encuentra textos de hace más de tres años.',
+       arreglo: 'Lo que ya contestas en tu web, convertido en publicaciones cada semana.'}
+    ]
+  },
+
+  // Nuestra propuesta
+  propuesta: {
+    titulo: ['Te lo llevamos', 'todo nosotros.'],
+    texto: 'Lo que has visto en esta página, puesto en marcha y al día todos los meses: la reserva de la sesión de prueba, la ficha de Google y las publicaciones. Tú te dedicas a entrenar.',
+    pack: 'Pro',
+    cuota: '299 €/mes',
+    alta: '790 €',
+    altaAntes: '1.100 €',
+    hasta: '31 de enero',
+    incluye: [
+      'Web de hasta 6 páginas, con reservas',
+      'Ficha de Google y posicionamiento en tu zona',
+      '12 publicaciones al mes en 2 redes, 4 de ellas vídeos',
+      'Reservas 24 h',
+      'Panel de citas, clientes y solicitudes',
+      'Estrategia e informe mensual'
+    ],
+    garantias: ['Sin permanencia', 'Todo queda a tu nombre', 'Lo ves antes de pagar'],
+    boton: {texto: 'Quiero que me lo llevéis', enlace: '../../contacto.html'},
+    boton2: {texto: 'Ver packs y precios', enlace: '../../precios.html'}
+  },
+
+  textos: {
+    google: 'Es lo primero que ve quien busca entrenador personal en Zaragoza. Así la dejaríamos.',
+    reservar: 'Reservar sesión gratuita',
+    paraReservar: 'reservar la sesión gratuita',
+    elige: 'día y hora',
+    pasoHora: 'Elige la hora',
+    pasoHoraSub: 'Horas de ejemplo',
+    cartel: ['Sesión gratis.', 'Entra y pregunta.']
+  }
+};
+</script>
+<script src="../regalo.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu regalo | Fat Click</title>
+<meta name="theme-color" content="#2B3BFF">
+<link rel="icon" href="../../assets/img/favicon.png?v=2" type="image/png">
+<link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/estilos.css?v=25">
+<link rel="stylesheet" href="../regalo.css?v=3">
+
+<!-- ====== MARCA DEL NEGOCIO: los colores de su web, su logotipo y su horario (mirados el 31/12/2026) ====== -->
+<style>
+:root{
+  --marca-1:#292929; /* el gris casi negro de su web y su logotipo */
+  --marca-2:#848F30; /* el verde de su horario de actividades, un punto más oscuro para que se lea */
+  --marca-3:#DDE1B9; /* verde suave */
+  --marca-4:#F7F7F2; /* claro, de fondo */
+  --marca-letra:'Playfair Display',Didot,Georgia,serif;
+  --marca-texto:Figtree,system-ui,sans-serif;
+}
+/* la marca, más grande en la foto de perfil */
+.rg-av svg{width:80%;height:80%}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Para ver tu regalo hace falta tener JavaScript activado en el navegador.</p></noscript>
+<div id="regalo"></div>
+
+<!-- ====== DATOS DEL NEGOCIO ====== -->
+<!-- Negocio real. Todo lo que se afirma está comprobado el 31/12/2026 en su web, su ficha de Google y su Instagram.
+     Fuentes y capturas de datos: captacion-40/fichas/12-white-gym.md -->
+<script>
+const NEGOCIO = {
+  marcaPropia: true,                // ya tiene su marca: no se le propone otra
+  tipo: 'gimnasio',
+
+  nombre: 'White Gym',
+  nombreCorto: 'White Gym',
+  oficio: 'Cross Fitness & Fight',
+  ciudad: 'Zaragoza',
+  rotuloAntes: 'WHITE GYM',
+  direccion: 'Camino Almotilla, 1, Zaragoza',
+  calle: 'Camino Almotilla',
+  numero: '1',
+  telefono: '976 557 371',
+  horario: 'Abierto de lunes a sábado',
+  horarioDias: [
+    ['Lunes a viernes', '7:30 a 22:00'],
+    ['Sábado', '9:00 a 15:00']
+  ],
+  dominio: 'whitegym.es',
+
+  colores: [
+    {nombre: 'Gris White', uso: 'Fondos y texto'},
+    {nombre: 'Verde horario', uso: 'Los detalles y los botones'},
+    {nombre: 'Verde claro', uso: 'Fondos suaves'},
+    {nombre: 'Blanco roto', uso: 'El papel y las letras sobre gris'}
+  ],
+  letras: [
+    {nombre: 'Playfair Display', uso: 'Para el rótulo, los títulos y las frases cortas.',
+     archivo: '../letras/playfair.woff2', cursiva: '../letras/playfair-cursiva.woff2', pesos: '400 900'},
+    {nombre: 'Figtree', uso: 'Para el horario, los datos y los textos largos.'}
+  ],
+  // Fotos reales, de su propia web (origen de cada una en la ficha del negocio)
+  fotos: {local: 'fotos/24.jpg', web: 'fotos/23.jpg', sala: 'fotos/21.jpg', p1: 'fotos/24.jpg', p2: 'fotos/16.jpg', reel: 'fotos/17.jpg'},
+  simboloSVG: '<path fill="currentColor" fill-rule="evenodd" d="M37.8 71.8L36.8 71.9L37 72.3Q37.3 72.8 37.3 73.9Q37.3 75 36.8 75.6Q36.3 76.3 35.9 76.4L35.5 76.5L36.3 76.5Q37.2 76.5 37.9 76.2L38.6 75.9L38.6 74.4Q38.7 72.9 38.9 72.4L39.1 72L39 71.9L38.9 71.7L37.8 71.8ZM51.8 64.5L50.6 64.5L50.9 64.9Q51.1 65.3 51.2 66L51.4 66.6L52.2 65.6L53 64.5L51.8 64.5ZM43.8 64.5L43.7 64.6L44.4 65.6Q45.1 66.6 46.5 69.2Q47.9 71.7 47.9 73.4Q47.9 75.2 47.6 75.8L47.3 76.4L48.4 76.5L49.5 76.6L49.6 76.4L49.6 76.2L49.4 75.7Q49.1 75.3 49.2 72.9L49.3 70.5L48.9 70.2Q48.5 70 47.6 68.4Q46.6 66.7 46.3 66.1Q46 65.4 46 64.9L46.1 64.5L45 64.4Q43.9 64.4 43.8 64.5ZM31.8 64.7Q31 65.1 30.2 65.9Q29.5 66.7 29 67.9Q28.6 69.1 28.6 70.4Q28.6 71.6 29 72.9Q29.4 74.1 29.7 74.6Q30 75 30.5 75.5Q31 75.9 32 76.3L33 76.6L33.2 76.5L33.3 76.4L32.9 76.3Q32.4 76.1 31.8 75.3Q31.2 74.5 30.9 73.5Q30.5 72.4 30.6 70Q30.7 67.6 31.1 66.8Q31.5 66 32.2 65.3L33 64.6L32.8 64.5L32.6 64.4L31.8 64.7ZM69.5 64.4L68.6 64.5L68.3 65L68 65.6L68.3 66.5Q68.5 67.4 68.5 71.1Q68.5 74.9 68.4 75.2Q68.3 75.6 68 76L67.7 76.3L67.8 76.5L67.9 76.6L69.2 76.6L70.5 76.5L70.2 75.8Q69.9 75 69.9 70.4Q69.9 65.8 70.2 65.3L70.5 64.8L70.4 64.6L70.3 64.4L69.5 64.4ZM58.7 65.2Q59.2 65.9 59.3 69.8Q59.3 73.8 59 74.5Q58.8 75.3 58.3 75.9L57.8 76.5L59.3 76.6L60.8 76.6L60.9 76.5L61 76.4L60.5 75.9Q59.9 75.3 59.8 74.6Q59.6 73.9 59.6 71.2Q59.6 68.5 59.8 68.2L59.9 68L60.2 68.2Q60.5 68.4 62.2 72.3L64 76.3L64.3 76.3L64.6 76.3L64.9 75.7Q65.1 75.1 65.2 74.5L65.2 73.9L64.9 73.7Q64.5 73.4 62.6 69.3Q60.7 65.1 60.5 64.8Q60.2 64.5 60 64.4Q59.8 64.3 59 64.4L58.2 64.5L58.7 65.2ZM36.1 64.7Q36.5 64.9 36.9 65.3Q37.3 65.7 37.8 66.6L38.3 67.6L38.4 67.3Q38.5 67.1 38.5 66.1L38.5 65.2L37.7 64.8Q36.8 64.4 36.2 64.4L35.6 64.5L36.1 64.7ZM22.6 23.9L22.7 24.1L23.5 24.4Q24.3 24.6 25.1 25.2Q25.9 25.9 26.6 27.2Q27.3 28.5 33.3 43.6Q39.3 58.7 39.8 59.3L40.2 59.9L40.4 59.9L40.6 59.9L40.8 59.6Q41.1 59.3 44.7 49Q48.4 38.6 48.6 38.3L48.8 38.1L49 38.2Q49.2 38.3 53.2 48.5Q57.3 58.7 57.6 59.2L57.8 59.8L58.2 59.8L58.5 59.9L58.8 59.6Q59 59.3 63.4 47.6Q67.8 35.9 69.2 32.9Q70.5 30 71.2 28.9Q71.9 27.8 72.8 26.7Q73.7 25.6 74.6 25.1Q75.6 24.5 76.3 24.4Q77.1 24.3 77.3 24.1L77.5 24L77.4 23.7L77.3 23.4L70.4 23.4L63.6 23.4L63.4 23.5L63.3 23.7L63.4 23.9L63.4 24.1L64.6 24.4Q65.9 24.7 66.6 25.3Q67.2 25.8 67.6 26.5Q68 27.2 68.1 28.4Q68.3 29.5 68 31.4Q67.6 33.2 67 35.1Q66.4 37.1 64.1 43.4Q61.7 49.8 61.5 50L61.2 50.1L61 49.9Q60.8 49.7 57 39.2Q53.1 28.6 53 28Q52.9 27.5 53 26.7Q53.1 25.9 53.7 25.2Q54.4 24.6 55 24.4L55.7 24.2L55.8 24.1L55.9 23.9L55.8 23.7L55.7 23.5L48.5 23.4Q41.3 23.4 41.1 23.5L40.9 23.7L41 23.9L41 24.1L41.7 24.3Q42.3 24.4 42.9 24.7Q43.4 25 44.2 26.1Q45.1 27.1 46.7 31.4Q48.3 35.7 48.3 36Q48.3 36.3 46.3 42Q44.3 47.7 43.8 48.8L43.3 49.8L43.2 49.8L43 49.8L42.8 49.5Q42.6 49.3 38.6 38.9Q34.7 28.5 34.6 27.7Q34.5 26.9 34.7 26.3Q34.9 25.6 35.6 25.1Q36.2 24.5 36.8 24.3L37.4 24.1L37.5 23.9L37.5 23.7L37.3 23.5Q37.1 23.4 30 23.4Q22.9 23.4 22.7 23.5L22.6 23.7L22.6 23.9ZM45.6 0.2Q42.8 0.5 40.9 0.9Q38.9 1.2 36.6 1.9Q34.2 2.6 31.7 3.6Q29.3 4.6 26.8 5.9Q24.4 7.2 22.9 8.3Q21.3 9.3 19.3 11Q17.3 12.6 15.4 14.5Q13.5 16.3 12.2 18Q10.8 19.7 9.2 22Q7.6 24.4 6.6 26.4Q5.5 28.4 4.5 30.7Q3.6 33 2.9 35.4Q2.2 37.7 1.8 39.5Q1.4 41.2 1.1 44.1Q0.7 47 0.7 50.1Q0.7 53.3 1.1 56.1Q1.4 58.8 1.8 60.7Q2.2 62.5 2.8 64.7Q3.5 66.9 4.5 69.4Q5.6 71.9 6.6 73.7Q7.6 75.6 8.9 77.6Q10.2 79.7 11.6 81.4Q12.9 83.2 14.6 84.9Q16.3 86.7 18.6 88.6Q20.8 90.5 22.9 91.9Q25.1 93.3 26.9 94.3Q28.7 95.3 31 96.2Q33.2 97.2 35.5 97.9Q37.8 98.6 41.1 99.2Q44.5 99.8 49.1 99.9Q53.8 100 56.6 99.6Q59.3 99.3 61.1 98.8Q62.8 98.4 65.5 97.5Q68.2 96.6 70.4 95.6Q72.5 94.6 75.8 92.6Q79 90.5 80.6 89.2Q82.2 87.9 84.5 85.6Q86.8 83.3 88.5 81.2Q90.2 79 91.5 77Q92.8 74.9 93.5 73.6Q94.2 72.3 95.2 69.9Q96.2 67.6 96.8 65.5Q97.5 63.4 98.1 60.3Q98.8 57.3 99 54.4Q99.3 51.5 99.3 50Q99.3 48.5 99 46Q98.8 43.4 98.5 41.4Q98.2 39.4 97.5 36.9Q96.8 34.4 95.9 31.9Q94.9 29.3 94.1 27.8Q93.4 26.4 92 24.1Q90.6 21.7 89.3 20Q88 18.2 86 16Q84.1 13.9 81.8 12Q79.6 10 77.6 8.7Q75.6 7.3 73.9 6.3Q72.1 5.3 69.9 4.3Q67.7 3.3 65.6 2.6Q63.6 1.9 60.9 1.3Q58.3 0.7 56.2 0.4Q54.2 0.2 51.2 0.1Q48.3 0 45.6 0.2ZM50 2.4Q52.1 2.4 55.3 2.8Q58.5 3.2 62.2 4.2Q65.9 5.2 68.1 6.2Q70.4 7.1 72.1 8.1Q73.8 9 75.7 10.3Q77.6 11.6 79.3 13Q81 14.4 82.7 16.2Q84.5 17.9 85.8 19.5Q87.1 21 88.7 23.4Q90.3 25.8 91.3 27.7Q92.3 29.5 93.2 31.9Q94.2 34.2 94.9 36.6Q95.6 39.1 96 41Q96.3 43 96.6 45.6Q96.8 48.1 96.8 50.1Q96.8 52.1 96.6 54.9Q96.3 57.8 95.9 59.6Q95.5 61.4 94.6 64.4Q93.6 67.5 92.9 69.1Q92.2 70.8 90.9 73.2Q89.5 75.5 88.2 77.4Q86.9 79.3 85.3 81.2Q83.7 83.2 82.7 84.1Q81.7 85.1 79.5 86.9Q77.4 88.6 75.4 90Q73.4 91.3 71.5 92.3Q69.5 93.4 67.3 94.3Q65.1 95.2 62.4 95.9Q59.8 96.7 57.7 97.1Q55.5 97.4 53.2 97.6Q50.9 97.8 47.1 97.5Q43.3 97.3 40.4 96.6Q37.4 96 35.4 95.4Q33.4 94.7 30 93Q26.5 91.3 24.6 90Q22.7 88.8 21 87.4Q19.3 86.1 17.3 84Q15.2 81.9 14 80.5Q12.8 79 11.8 77.6Q10.8 76.2 9.4 73.8Q8 71.5 7.1 69.1Q6.1 66.8 5.4 64.9Q4.8 62.9 4.1 59.8Q3.5 56.6 3.3 54.8Q3.2 53 3.2 50.2Q3.2 47.3 3.3 45.5Q3.5 43.7 3.8 41.9Q4.1 40.2 5.1 36.7Q6.1 33.3 6.8 31.6Q7.5 30 8.8 27.6Q10 25.1 12.4 22Q14.7 18.8 17 16.4Q19.3 14 20.6 13Q21.9 12 23.9 10.6Q25.9 9.2 28.5 7.8Q31 6.5 32.6 5.8Q34.2 5.1 36.6 4.4Q38.9 3.7 40.5 3.4Q42 3.1 44.9 2.7Q47.9 2.4 50 2.4Z"/>',
+
+  // Instagram
+  usuario: 'whitegym.es',
+  categoria: 'Centro deportivo',
+  bio: [
+    'Centro deportivo en Zaragoza, en Camino Almotilla, 1.',
+    'De lunes a viernes, de 7:30 a 22:00. Sábados, de 9:00 a 15:00.',
+    'Prueba un día gratis: 976 557 371.'
+  ],
+  destacadas: [
+    {nombre: 'Prueba', dibujo: 'calendario'},
+    {nombre: 'Clases', dibujo: 'grupo'},
+    {nombre: 'Horario', dibujo: 'reloj'},
+    {nombre: 'Cuotas', dibujo: 'agenda'},
+    {nombre: 'Dónde', dibujo: 'pin'}
+  ],
+  historia: {
+    lineas: ['Clases', 'del martes'],
+    filas: [['Mañana', 'Pump Heavy 9:30'], ['Tarde', 'Boxeo y ciclo 19:00']],
+    boton: 'Probar un día',
+    pie: 'Una historia con las clases del día siguiente.'
+  },
+  reel: {
+    foto: 'reel',
+    lineas: ['White Box,', 'por dentro'],
+    pie: 'Cómo es una sesión de White Box, para quien no la ha probado.'
+  },
+
+  // Ficha de Google
+  google: {
+    busqueda: 'gimnasio en Zaragoza',
+    categoria: 'Centro deportivo en Zaragoza',
+    estado: ['Abierto', 'Cierra a las 22:00'],
+    descripcion: 'Centro deportivo en Zaragoza, en Camino Almotilla, 1. Sala fitness, actividades dirigidas, ciclo, White Box, boxeo, kick boxing, pádel y fisioterapia, con parking gratuito y zona infantil. Abierto de lunes a viernes de 7:30 a 22:00 y los sábados de 9:00 a 15:00. Puedes probar un día gratis, sin compromiso.',
+    servicios: [
+      ['Día de prueba gratis', 'Ven a probar un día, sin compromiso.'],
+      ['Cuota Fit anual', '45 € al mes, con sala y actividades dirigidas.'],
+      ['Boxeo con sala fitness', '55 € al mes, en cuota anual.']
+    ],
+    cambios: [
+      'El botón «Reservar», para pedir el día de prueba desde la propia ficha.',
+      'Tus cuotas, con su precio, en el apartado de servicios.',
+      'Una descripción escrita para quien busca gimnasio en Zaragoza y todavía no te conoce.',
+      'El horario de apertura y el de actividades.',
+      'Una publicación cada semana.'
+    ]
+  },
+
+  // Web
+  web: {
+    titular: ['Ven un día,', 'gratis'],
+    sub: 'Gimnasio en Zaragoza con sala, clases, boxeo y pádel.',
+    tituloServicios: 'Cuotas',
+    servicios: [
+      ['Fit anual', 'Sala y actividades dirigidas, 45 € al mes.'],
+      ['Fit joven', 'Hasta 20 años, sin actividades, 35 € al mes.'],
+      ['Boxeo con sala', 'Cuota anual, 55 € al mes.']
+    ]
+  },
+  // Horas sueltas dentro de su horario de apertura de lunes a viernes
+  reserva: {
+    servicio: 'Día de prueba gratis',
+    dias: [['lun', '18'], ['mar', '19'], ['mié', '20'], ['jue', '21'], ['vie', '22']],
+    diasLargos: ['Lunes 18', 'Martes 19', 'Miércoles 20', 'Jueves 21', 'Viernes 22'],
+    dia: 1,
+    horas: ['8:00', '10:00', '12:00', '17:00', '19:00', '20:00'],
+    ocupadas: ['17:00'],
+    hora: '19:00'
+  },
+
+  // Los 3 mensajes automáticos
+  mensajes: [
+    {titulo: 'Fuera de horario',
+     sale: 'Sale cuando te escriben y no hay nadie para contestar.',
+     cuando: 'Domingo', hora: '20:15',
+     cliente: 'Hola, ¿puedo ir a probar el gimnasio esta semana?',
+     respuesta: 'Hola, gracias por escribir a White Gym. Puedes probar un día gratis, sin compromiso. Abrimos de lunes a viernes de 7:30 a 22:00 y los sábados de 9:00 a 15:00. Dime qué día y a qué hora te viene bien y qué te gustaría probar.'},
+    {titulo: 'Recordatorio de la prueba',
+     sale: 'Sale el día antes, a la hora que tú elijas.',
+     cuando: 'Lunes', hora: '18:00',
+     respuesta: 'Hola, Marcos. Te recordamos tu día de prueba de mañana, martes, a las 19:00, en Camino Almotilla, 1. Trae ropa cómoda, agua y una toalla. Si no puedes venir, contesta a este mensaje y te buscamos otro día.'},
+    {titulo: 'Te echamos de menos',
+     sale: 'Sale cuando un socio lleva dos semanas sin venir.',
+     cuando: 'Jueves', hora: '11:00', icono: 'corazon',
+     respuesta: 'Hola, Marcos. Hace dos semanas que no te vemos por el gimnasio. Si te ha cambiado el horario, dinos cuál te viene mejor ahora: de lunes a viernes abrimos de 7:30 a 22:00.'}
+  ],
+  fraseMensajes: 'Tres mensajes que salen solos. Se escriben una vez, con tu forma de hablar, y tú sigues con el gimnasio.',
+
+  mes: {nombre: 'Febrero', numero: 2, anio: 2027, desde: 2},
+
+  // 8 publicaciones: todo lo que dicen sale de su web (horario, cuotas, actividades e instalaciones)
+  publicaciones: [
+    {pieza: {tipo: 'foto', foto: 'p1', fondo: 1, lineas: ['Prueba', 'un día gratis'], sub: 'Sin compromiso'},
+     texto: 'En White Gym puedes probar un día gratis, sin compromiso. Llama al 976 557 371 o escríbenos, dinos qué te gustaría probar y ven con ropa cómoda.'},
+    {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Y dónde', 'dejo el coche', 'para entrenar?']},
+     texto: '¿Y dónde dejo el coche para entrenar? En nuestro parking, que es gratuito y tiene 300 plazas. Estamos en Camino Almotilla, 1.'},
+    {pieza: {tipo: 'dato', fondo: 2, numero: '3.000', unidad: 'm²', lineas: ['de instalaciones', 'para entrenar']},
+     texto: 'Más de 3.000 metros cuadrados: zona de cardio, de tonificación, de peso libre, salas de actividades, sala de ciclo, aula de artes marciales y pista de pádel.'},
+    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«No tengo', 'tiempo»'], remate: ['Abrimos a las 7:30', 'y cerramos', 'a las 22:00.']},
+     texto: '«No tengo tiempo.» De lunes a viernes abrimos de 7:30 a 22:00 y los sábados, de 9:00 a 15:00. Elige el rato que menos te cueste.'},
+    {pieza: {tipo: 'foto', foto: 'p2', fondo: 1, lineas: ['Boxeo', 'con sala'], sub: 'Una sola cuota'},
+     texto: 'La cuota anual de boxeo incluye la sala fitness: 55 € al mes. Plazas limitadas, consulta condiciones en recepción.'},
+    {pieza: {tipo: 'lista', fondo: 3, lineas: ['White Box,', 'qué trabajas'], pasos: ['Resistencia', 'Fuerza', 'Flexibilidad', 'Coordinación']},
+     texto: 'White Box es entrenamiento funcional, variado e intenso, guiado por un coach durante toda la sesión. La intensidad la marca cada persona y se adapta a todas las edades, niños desde los 5 años incluidos.'},
+    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['Cuotas', 'al mes'], filas: [['Fit anual', '45 €'], ['Fit joven', '35 €'], ['Boxeo', '55 €']]},
+     texto: 'Fit anual, con sala y actividades dirigidas y matrícula gratis: 45 € al mes. Fit joven, hasta 20 años y sin actividades: 35 €. Boxeo con sala fitness, en cuota anual: 55 €. Consulta condiciones.'},
+    {pieza: {tipo: 'arco', fondo: 2, lineas: ['Sábados', 'también'], sub: ['Abierto de', '9:00 a 15:00']},
+     texto: 'Los sábados abrimos de 9:00 a 15:00, con clases virtuales de ciclo, pump y balance desde las 9:00.'}
+  ],
+
+  // Por dónde empezaríamos
+  mejoras: [
+    ['Una web limpia y con candado', 'Sin textos ni enlaces ajenos, y que cargue siempre con la conexión segura.'],
+    ['El día de prueba, con día y hora', 'Un botón para elegir cuándo venir, a cualquier hora. En la portada, en Google y en Instagram.'],
+    ['Las cuotas, en una sola página', 'Las que estén en vigor, juntas y sin ofertas caducadas al lado.'],
+    ['Google e Instagram, cada semana', 'La ficha con las cuotas y el botón de reserva, y publicaciones ya escritas con tus colores.'],
+    ['Los tres mensajes automáticos', 'Los dejamos puestos en tu móvil, escritos con tu forma de hablar.']
+  ],
+
+  // Lo que hemos visto: solo hechos comprobados el 31/12/2026
+  visto: {
+    fecha: '31 de diciembre de 2026',
+    intro: 'Hemos mirado tu web, tu ficha de Google y tu Instagram como lo haría alguien que busca gimnasio en Zaragoza y todavía no te conoce.',
+    bien: [
+      'En septiembre publicaste el horario de actividades, con cada clase por día y hora.',
+      'Tus cuotas están en la web, con su precio.',
+      'Ofreces probar un día gratis y sin compromiso.',
+      'En Instagram te siguen 1.509 personas y tu última publicación es del 31 de diciembre.'
+    ],
+    escapa: [
+      {titulo: 'En tu web hay textos que no son tuyos',
+       hecho: 'En la página de White Box, dentro del título, se lee «Brackley Town – Morecambe», y en la de entrenamiento personal, «Atalanta vs Parma». Son partidos de fútbol que no tienen que ver contigo. Hay más enlaces ajenos que no se ven a simple vista: te pasamos la lista por correo.',
+       arreglo: 'Quitarlos, cambiar las contraseñas y averiguar cómo han llegado ahí.'},
+      {titulo: 'El día gratis se anuncia, pero no se puede pulsar',
+       hecho: 'La portada lo anuncia en una imagen que no se puede pulsar. El botón «Solicita una prueba gratuita» está en la página de White Box y lleva a un formulario de contacto, sin elegir día ni hora.',
+       arreglo: 'Un botón para elegir día y hora, visible nada más entrar.'},
+      {titulo: 'Las cuotas conviven con ofertas de 2023',
+       hecho: 'En «Noticias», junto a las cuotas de 2026, siguen «Febrero totalmente gratis», de 2023, y una cuota de 36 € válida hasta el 31 de enero de 2023.',
+       arreglo: 'Una sola página de cuotas, con las que estén en vigor.'}
+    ]
+  },
+
+  // Las cuentas: con el horario y las cuotas que publica en su web
+  cuentas: {
+    intro: 'Dos cuentas hechas con lo que publicas en tu web: el horario de apertura y las cuotas.',
+    tarjetas: [
+      {titulo: 'Horas',
+       filas: [['La semana tiene', '168 h'], ['Tu horario de apertura', '78,5 h', '−']],
+       total: ['Fuera de tu horario', '89,5 h'],
+       nota: 'El botón para pedir el día de prueba funciona las 168.'},
+      {titulo: 'Dinero',
+       filas: [['Cuota Fit anual, al mes', '45 €'], ['Meses de un año', '12', '×']],
+       total: ['Un socio que se queda un año', '540 €'],
+       nota: 'Con la de boxeo y sala son 660 €. Cuánto se queda un socio lo sabes tú: cambia el 12 por tu número.'}
+    ],
+    aviso: 'Son cuentas hechas con el horario y los precios de tu web. No prometen ingresos.'
+  },
+
+  // Nuestra propuesta
+  propuesta: {
+    titulo: ['Te lo llevamos', 'todo nosotros.'],
+    texto: 'Lo que has visto en esta página, puesto en marcha y al día todos los meses: la web, la reserva del día de prueba, la ficha de Google y las publicaciones. Tú te dedicas al gimnasio.',
+    pack: 'Pro',
+    cuota: '299 €/mes',
+    alta: '790 €',
+    altaAntes: '1.100 €',
+    hasta: '31 de enero',
+    incluye: [
+      'Web de hasta 6 páginas, con reservas',
+      'Ficha de Google y posicionamiento en tu zona',
+      '12 publicaciones al mes en 2 redes, 4 de ellas vídeos',
+      'Reservas 24 h',
+      'Panel de citas, clientes y solicitudes',
+      'Estrategia e informe mensual'
+    ],
+    garantias: ['Sin permanencia', 'Todo queda a tu nombre', 'Lo ves antes de pagar'],
+    boton: {texto: 'Quiero que me lo llevéis', enlace: '../../contacto.html'},
+    boton2: {texto: 'Ver packs y precios', enlace: '../../precios.html'}
+  },
+
+  textos: {
+    pasoHoraSub: 'Horas de ejemplo',
+    google: 'Es lo primero que ve quien busca gimnasio en Zaragoza. Así la dejaríamos.',
+    reservar: 'Probar un día gratis',
+    paraReservar: 'reservar el día de prueba',
+    elige: 'día y hora',
+    pasoHora: 'Elige la hora',
+    cartel: ['Prueba un día gratis.', 'Entra y pregunta.']
+  }
+};
+</script>
+<script src="../regalo.js?v=3"></script>
+</body>
+</html>

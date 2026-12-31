@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu regalo | Fat Click</title>
+<meta name="theme-color" content="#2B3BFF">
+<link rel="icon" href="../../assets/img/favicon.png?v=2" type="image/png">
+<link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/estilos.css?v=25">
+<link rel="stylesheet" href="../regalo.css?v=3">
+
+<!-- ====== MARCA DEL NEGOCIO: los colores de su web y de su logotipo (mirados el 31/12/2026) ====== -->
+<style>
+:root{
+  --marca-1:#111111; /* el negro de su web y de su logotipo */
+  --marca-2:#6C8731; /* el verde de su web */
+  --marca-3:#DCE5C4; /* verde suave */
+  --marca-4:#F7F8F2; /* claro, de fondo */
+  --marca-letra:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --marca-texto:Figtree,system-ui,sans-serif;
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Para ver tu regalo hace falta tener JavaScript activado en el navegador.</p></noscript>
+<div id="regalo"></div>
+
+<!-- ====== DATOS DEL NEGOCIO ====== -->
+<!-- Negocio real. Todo lo que se afirma está comprobado el 31/12/2026 en su web y su ficha de Google.
+     Fuentes: captacion-40/fichas/15-crossfit-bajo-gallego.md -->
+<script>
+const NEGOCIO = {
+  marcaPropia: true,                // ya tiene su marca: no se le propone otra
+  tipo: 'gimnasio',
+
+  nombre: 'CrossFit Bajo Gállego',
+  nombreCorto: 'CrossFit',
+  oficio: 'Bajo Gállego',
+  ciudad: 'Villanueva de Gállego',
+  rotuloAntes: 'CROSSFIT BAJO GÁLLEGO',
+  direccion: 'Calle Marte, 12, Villanueva de Gállego',
+  calle: 'Calle Marte',
+  numero: '12',
+  telefono: '613 293 602',
+  horario: 'De lunes a sábado',
+  horarioDias: [
+    ['Lunes a viernes', '7:00 a 21:00'],
+    ['Sábado', '10:00 a 12:00']
+  ],
+  dominio: 'crossfitbajogallego.com',
+
+  colores: [
+    {nombre: 'Negro', uso: 'Fondos y texto'},
+    {nombre: 'Verde BG', uso: 'Los detalles'},
+    {nombre: 'Verde claro', uso: 'Fondos suaves'},
+    {nombre: 'Blanco roto', uso: 'El papel y las letras sobre negro'}
+  ],
+  letras: [
+    {nombre: 'Barlow Condensed', uso: 'Para los títulos y las frases cortas.',
+     archivo: '../letras/barlow-condensed.woff2', cursiva: '../letras/barlow-condensed-cursiva.woff2', pesos: '400 900'},
+    {nombre: 'Figtree', uso: 'Para el horario, los datos y los textos largos.'}
+  ],
+  // Fotos reales, de su propia web (origen de cada una en la ficha del negocio)
+  fotos: {local: 'fotos/22.jpg', web: 'fotos/23.jpg', sala: 'fotos/05.jpg', p1: 'fotos/22.jpg', reel: 'fotos/02.jpg'},
+  simboloSVG: '<path fill="currentColor" fill-rule="evenodd" d="M4.6 28.3L4.6 56.5L23.4 78.2L42.3 99.8L23.4 99.9L4.6 100L50 100L95.4 100L70.8 99.9L46.1 99.9L65 78.2L83.9 56.6L83.9 43.5L83.9 30.3L72.1 30.3L60.4 30.2L60.4 35.1L60.4 39.9L66.5 40L72.7 40.1L72.7 46.5L72.7 53L64.9 61.5L57.2 70L57.2 40.3L57.2 10.6L64.9 10.5L72.6 10.5L72.6 18.7L72.7 26.9L78.2 26.9L83.8 27L83.8 13.5L83.9 0L65 0L46.1 0L46.1 50L46.1 99.9L44.3 99.9L42.5 100L42.4 65.1L42.4 30.3L37.9 30.2L33.4 30.2L37.9 27.5L42.4 24.7L42.4 12.4L42.4 0L23.5 0L4.6 0L4.6 28.3ZM23.5 40L31.2 40.1L31.2 55.1L31.2 70.2L23.5 61.6L15.8 53L15.8 46.5L15.9 40L23.5 40ZM15.8 18.7L15.8 10.6L23.4 10.5L31.1 10.5L31.2 14.5L31.2 18.6L23.5 22.7L15.8 26.8L15.8 18.7Z"/>',
+
+  // Instagram (el usuario que enlaza su web)
+  usuario: 'crossfit_bajo_gallego',
+  categoria: 'Box de CrossFit',
+  bio: [
+    'CrossFit en Villanueva de Gállego, en Calle Marte, 12.',
+    'De lunes a viernes, de 7:00 a 21:00. Sábados, de 10:00 a 12:00.',
+    'Primera sesión gratis: pídela en el 613 293 602.'
+  ],
+  destacadas: [
+    {nombre: 'Prueba', dibujo: 'calendario'},
+    {nombre: 'WOD', dibujo: 'grupo'},
+    {nombre: 'Horario', dibujo: 'reloj'},
+    {nombre: 'Tarifas', dibujo: 'agenda'},
+    {nombre: 'Dónde', dibujo: 'pin'}
+  ],
+  historia: {
+    lineas: ['Entrena', 'esta semana'],
+    filas: [['Lunes a viernes', '7:00 a 21:00'], ['Sábado', '10:00 a 12:00']],
+    boton: 'Reservar prueba',
+    pie: 'Una historia con el horario de la semana.'
+  },
+  reel: {
+    foto: 'reel',
+    lineas: ['El box,', 'por dentro'],
+    pie: 'Un recorrido por las instalaciones interiores y exteriores.'
+  },
+
+  // Ficha de Google
+  google: {
+    busqueda: 'crossfit en Villanueva de Gállego',
+    categoria: 'Box de CrossFit en Villanueva de Gállego',
+    estado: ['Abierto', 'Cierra a las 21:00'],
+    descripcion: 'Box de CrossFit en Villanueva de Gállego, en Calle Marte, 12, a 5 minutos a pie de la Universidad San Jorge. Entrenamientos en grupo dirigidos por un coach con título CF-L1, 350 m² de instalaciones interiores y exteriores y vestuarios con taquillas. La primera sesión es gratis.',
+    servicios: [
+      ['WOD', 'El entrenamiento del día, en grupo y con coach.'],
+      ['Primera sesión gratis', 'Ven a probar tu primer entrenamiento.'],
+      ['Sin abono', 'Sesión suelta, 10 €. Bono de 10 sesiones, 80 €.']
+    ],
+    cambios: [
+      'Un botón para pedir la primera sesión desde la propia ficha.',
+      'Los planes y el precio de la sesión suelta en el apartado de servicios.',
+      'Una descripción escrita para quien busca CrossFit cerca de Zaragoza y todavía no te conoce.',
+      'El horario, día por día.',
+      'Una publicación cada semana.'
+    ]
+  },
+
+  // Web
+  web: {
+    titular: ['CrossFit en Villanueva,', 'ven a probarlo'],
+    sub: 'Entrenamientos en grupo con coach. La primera sesión es gratis.',
+    tituloServicios: 'Planes',
+    servicios: [
+      ['3 WOD semanales', '177 € al trimestre, con 1 Open Box por semana.'],
+      ['WOD ilimitado', '204 € al trimestre, con Open Box ilimitado.'],
+      ['Sesión suelta', 'Un día en el box, 10 €.']
+    ]
+  },
+  // Horas dentro del horario que publica; los cinco días comparten horario
+  reserva: {
+    servicio: 'Primera sesión gratis',
+    dias: [['lun', '18'], ['mar', '19'], ['mié', '20'], ['jue', '21'], ['vie', '22']],
+    diasLargos: ['Lunes 18', 'Martes 19', 'Miércoles 20', 'Jueves 21', 'Viernes 22'],
+    dia: 1,
+    horas: ['7:00', '8:00', '9:00', '17:00', '18:00', '19:00', '20:00'],
+    ocupadas: ['18:00'],
+    hora: '19:00'
+  },
+
+  // Los 3 mensajes automáticos
+  mensajes: [
+    {titulo: 'Fuera de horario',
+     sale: 'Sale cuando te escriben y no hay nadie para contestar.',
+     cuando: 'Domingo', hora: '20:15',
+     cliente: 'Hola, ¿puedo ir a probar esta semana?',
+     respuesta: 'Hola, gracias por escribir a CrossFit Bajo Gállego. La primera sesión es gratis y mañana, lunes, estamos desde las 7:00. Dime qué día y a qué hora te viene bien y si has hecho CrossFit antes, y te guardamos sitio.'},
+    {titulo: 'Recordatorio de la prueba',
+     sale: 'Sale el día antes, a la hora que tú elijas.',
+     cuando: 'Lunes', hora: '18:00',
+     respuesta: 'Hola, Marcos. Te recordamos tu primera sesión de mañana, martes, a las 19:00, en Calle Marte, 12. Trae ropa cómoda, agua y una toalla. Si no puedes venir, contesta a este mensaje y te buscamos otro día.'},
+    {titulo: 'Te echamos de menos',
+     sale: 'Sale cuando un socio lleva dos semanas sin apuntarse a un WOD.',
+     cuando: 'Jueves', hora: '11:00', icono: 'corazon',
+     respuesta: 'Hola, Marcos. Hace dos semanas que no te vemos por el box. Si te ha cambiado el horario, dinos cuál te viene mejor ahora: de lunes a viernes estamos de 7:00 a 21:00 y los sábados, de 10:00 a 12:00.'}
+  ],
+  fraseMensajes: 'Tres mensajes que salen solos. Se escriben una vez, con tu forma de hablar, y tú sigues con la clase.',
+
+  mes: {nombre: 'Febrero', numero: 2, anio: 2027, desde: 2},
+
+  // 8 publicaciones: todo lo que dicen sale de su web
+  publicaciones: [
+    {pieza: {tipo: 'foto', foto: 'p1', fondo: 1, lineas: ['Primera sesión', 'gratis'], sub: 'En Villanueva de Gállego'},
+     texto: 'Tu primera sesión en CrossFit Bajo Gállego es gratis. Escríbenos o llama al 613 293 602 y ven a probar tu primer entrenamiento en Calle Marte, 12.'},
+    {pieza: {tipo: 'pregunta', fondo: 2, lineas: ['¿Cuántos días', 'quieres entrenar', 'cada semana?']},
+     texto: '¿Cuántos días quieres entrenar? Hay plan de 2 WOD semanales, de 3 WOD con un acceso a Open Box y de WOD ilimitado. Si dudas, pregúntanos y lo vemos contigo.'},
+    {pieza: {tipo: 'dato', fondo: 3, numero: '350', unidad: 'metros cuadrados', lineas: ['de instalaciones,', 'dentro y fuera']},
+     texto: '350 m² de instalaciones interiores y exteriores en Villanueva de Gállego, con vestuarios masculinos y femeninos y taquillas.'},
+    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«No tengo', 'tiempo»'], remate: ['De lunes a viernes,', 'desde las 7:00', 'hasta las 21:00.']},
+     texto: '«No tengo tiempo.» De lunes a viernes estamos de 7:00 a 21:00 y los sábados, de 10:00 a 12:00. El horario puede variar según la demanda: pregunta por el de este mes.'},
+    {pieza: {tipo: 'simbolo', fondo: 1, lineas: ['Antes del WOD,', 'un café'], sub: 'En la zona social'},
+     texto: 'Antes de tu WOD puedes pasar por la zona social y tomarte un café o un té con el resto de la gente del box.'},
+    {pieza: {tipo: 'lista', fondo: 2, lineas: ['Para empezar,', '4 pasos'], pasos: ['Prueba gratis', 'Elige tu abono', 'Inscríbete online', 'Rellena el PARQ']},
+     texto: 'Primero vienes a probar gratis. Si te quedas, eliges abono, te inscribes online y rellenas el cuestionario PARQ de salud desde casa. La matrícula del primer año es gratis.'},
+    {pieza: {tipo: 'tabla', fondo: 3, lineas: ['Sin abono', 'mensual'], filas: [['Sesión suelta', '10 €'], ['10 sesiones', '80 €']]},
+     texto: 'Si no quieres abono mensual, puedes venir con una sesión suelta, por 10 €, o con el bono de 10 sesiones, por 80 €.'},
+    {pieza: {tipo: 'arco', fondo: 4, lineas: ['Sábados', 'también'], sub: ['De 10:00', 'a 12:00']},
+     texto: 'Los sábados también puedes entrenar, de 10:00 a 12:00, en Calle Marte, 12.'}
+  ],
+
+  // Por dónde empezaríamos
+  mejoras: [
+    ['El WhatsApp de contacto', 'Quitar el prefijo repetido y hacer que la dirección abra el mapa.'],
+    ['Un solo precio por plan', 'Las mismas cuotas en la portada y en la página de tarifas.'],
+    ['La primera sesión, con día y hora', 'Un botón en tu web para elegirlos a cualquier hora, enlazado desde Google y desde Instagram.'],
+    ['El horario de clases, en tu web', 'El del mes, visible sin salir de la página, y el mismo en la ficha de Google.'],
+    ['Los tres mensajes automáticos', 'Los dejamos puestos en tu móvil, escritos con tu forma de hablar.']
+  ],
+
+  // Lo que hemos visto: solo hechos comprobados el 31/12/2026
+  visto: {
+    fecha: '31 de diciembre de 2026',
+    donde: 'tu web y tu ficha de Google',
+    intro: 'Hemos mirado tu web y tu ficha de Google como lo haría alguien que busca dónde hacer CrossFit cerca de Villanueva de Gállego y todavía no te conoce.',
+    bien: [
+      'Publicas tus tarifas, con la sesión suelta y los bonos.',
+      'Ofreces la primera sesión gratis, con su botón en la portada.',
+      'La portada dice tu horario, de lunes a sábado.',
+      'La dirección, el teléfono y la web de tu ficha de Google coinciden con los de tu página.'
+    ],
+    escapa: [
+      {titulo: 'El enlace de WhatsApp lleva el prefijo dos veces',
+       hecho: 'En la página de contacto, el enlace de «613 293 602 (whatsapp)» lleva el prefijo 34 dos veces, así que quien lo pulsa no llega a tu número. En esa misma página, pulsar la dirección abre un WhatsApp a un número distinto en vez del mapa.',
+       arreglo: 'El enlace con un solo prefijo, y la dirección llevando al mapa.'},
+      {titulo: 'Tus cuotas no coinciden',
+       hecho: 'El 31 de diciembre de 2026 la portada ponía 52, 62 y 72 € al mes para 2 WOD, 3 WOD e ilimitado. La página de tarifas ponía 55, 65 y 75 €.',
+       arreglo: 'Un precio por plan, igual en las dos páginas.'},
+      {titulo: 'La primera sesión se queda sin fecha',
+       hecho: 'Para pedirla, la web te manda al teléfono, sin elegir día ni hora. Y para ver el horario del mes, las páginas de contacto y de tarifas remiten a Instagram.',
+       arreglo: 'Un botón para elegir día y hora, y el horario de clases en la propia web.'}
+    ]
+  },
+
+  // Las cuentas: con el horario y las tarifas que publica en su web
+  cuentas: {
+    intro: 'Dos cuentas hechas con lo que publicas en tu web: el horario y las tarifas.',
+    tarjetas: [
+      {titulo: 'Horas',
+       filas: [['La semana tiene', '168 h'], ['Abierto según tu web', '72 h', '−']],
+       total: ['Fuera de ese horario', '96 h'],
+       nota: 'La reserva de la primera sesión funciona las 168 horas, también cuando el box está cerrado.'},
+      {titulo: 'Dinero',
+       filas: [['2 WOD semanales, al mes', '52 €'], ['Meses de un año', '12', '×']],
+       total: ['Un socio que se queda un año', '624 €'],
+       nota: 'Es el precio de tu portada. Con los 55 € de la página de tarifas son 660 €. Cuánto se queda un socio lo sabes tú: cambia el 12 por tu número.'}
+    ],
+    aviso: 'Son cuentas hechas con el horario y los precios de tu web. No prometen ingresos.'
+  },
+
+  // Nuestra propuesta
+  propuesta: {
+    titulo: ['Te lo llevamos', 'todo nosotros.'],
+    texto: 'Lo que has visto en esta página, puesto en marcha y al día todos los meses: la reserva de la primera sesión, la ficha de Google y las publicaciones. Tú te dedicas a las clases.',
+    pack: 'Pro',
+    cuota: '299 €/mes',
+    alta: '790 €',
+    altaAntes: '1.100 €',
+    hasta: '31 de enero',
+    incluye: [
+      'Web de hasta 6 páginas, con reservas',
+      'Ficha de Google y posicionamiento en tu zona',
+      '12 publicaciones al mes en 2 redes, 4 de ellas vídeos',
+      'Reservas 24 h',
+      'Panel de citas, clientes y solicitudes',
+      'Estrategia e informe mensual'
+    ],
+    garantias: ['Sin permanencia', 'Todo queda a tu nombre', 'Lo ves antes de pagar'],
+    boton: {texto: 'Quiero que me lo llevéis', enlace: '../../contacto.html'},
+    boton2: {texto: 'Ver packs y precios', enlace: '../../precios.html'}
+  },
+
+  textos: {
+    google: 'Es lo primero que ve quien busca CrossFit en Villanueva de Gállego. Así la dejaríamos.',
+    reservar: 'Reservar sesión gratis',
+    paraReservar: 'reservar la primera sesión',
+    elige: 'día y hora',
+    pasoHora: 'Elige la hora',
+    pasoHoraSub: 'Horas de ejemplo',
+    cartel: ['Primera sesión gratis.', 'Entra y pregunta.']
+  }
+};
+</script>
+<script src="../regalo.js?v=3"></script>
+</body>
+</html>
