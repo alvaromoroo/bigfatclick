@@ -103,7 +103,8 @@ body{overflow-x:clip}
 
 /* ---------- logotipo del negocio ---------- */
 .rg-lg{display:inline-flex;flex-direction:column;align-items:center;line-height:1;white-space:nowrap}
-.rg-lg svg{width:.62em;height:.62em;margin-bottom:.14em;color:var(--marca-2)}
+.rg-lg svg{width:.62em;height:.62em;margin-bottom:.14em;color:var(--marca-2c,var(--marca-2))}
+.v2 .rg-lg svg,.rg-tj-a .rg-lg svg{color:var(--marca-2)}
 .rg-lg .t{display:flex;flex-direction:column;align-items:center}
 .rg-lg b{font-family:var(--marca-letra);font-weight:500;font-size:1em;letter-spacing:-.01em}
 .rg-lg small{font-family:var(--marca-texto);font-size:.165em;font-weight:600;letter-spacing:.34em;text-transform:uppercase;margin-top:1em;padding-left:.34em}
@@ -254,7 +255,7 @@ body{overflow-x:clip}
 .rg-citas{position:relative;width:min(250px,66%);aspect-ratio:55/85;container-type:inline-size}
 .rg-cita{position:absolute;inset:0;background:var(--marca-4);color:var(--marca-1);border-radius:4cqw;padding:10cqw 9cqw 9cqw;display:flex;flex-direction:column;transform:rotate(-4deg);font-family:var(--marca-texto);box-shadow:0 1px 1px rgba(0,0,0,.25),0 14px 22px -10px rgba(0,0,0,.5),0 34px 44px -28px rgba(0,0,0,.55)}
 .rg-cita.atras{background:var(--marca-3);transform:rotate(8deg) translate(8cqw,3cqw)}
-.rg-cita svg{width:14cqw;height:14cqw;color:var(--marca-2)}
+.rg-cita svg{width:14cqw;height:14cqw;color:var(--marca-2c,var(--marca-2))}
 .rg-cita>b{font-family:var(--marca-letra);font-style:italic;font-weight:500;font-size:12cqw;line-height:1.05;margin:6cqw 0 8cqw}
 .rg-cita dl{margin:0;display:grid;gap:5cqw}
 .rg-cita dl div{display:flex;align-items:baseline;gap:3cqw;border-bottom:1px dashed currentColor;padding-bottom:1.5cqw}
@@ -382,7 +383,10 @@ body{overflow-x:clip}
 .rg-g .aviso-demo{text-align:center}
 @media(min-width:900px){
   .rg-g{align-items:start;gap:50px}
+  /* la maqueta se queda en su sitio y el texto de al lado la acompaña al bajar */
+  .rg-g>.txt{position:sticky;top:calc(var(--rg-tope,76px) + 20px)}
   .rg-g-m{display:block;width:180px;margin:22px 0 0 auto}
+  @media(max-height:819px){.rg-g-m{display:none}}
 }
 
 /* ---------- la web del negocio ---------- */
@@ -655,9 +659,14 @@ body{overflow-x:clip}
 .rg-gar{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
 .rg-gar li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16.5px;line-height:1.25}
 .rg-gar .rg-ic{width:28px;height:28px;padding:6px;border-radius:50%;background:var(--amarillo);color:var(--tinta)}
-.rg-pack-c{position:relative;margin-top:64px}
+.rg-packs{display:grid;gap:18px}
+.rg-pack-c{position:relative;display:flex;flex-direction:column}
+.rg-pack-c.rec{margin-top:64px}
+.rg-prop.tres .rg-pack-c.rec{order:-1}
 .rg-pack-m{position:absolute;right:22px;top:-88px;width:118px;height:auto}
-.rg-pack{position:relative;z-index:1;color:var(--tinta);border-color:#fff;box-shadow:0 34px 60px -34px rgba(8,10,40,.75);padding:24px 20px 20px}
+.rg-pack{position:relative;z-index:1;flex:1;color:var(--tinta);border-color:#fff;box-shadow:0 34px 60px -34px rgba(8,10,40,.75);padding:24px 20px 20px}
+.rg-pack.rec{border-color:var(--amarillo);border-width:3px}
+.rg-pack .rec{top:-15px;left:20px}
 .rg-pack h3{margin:0 0 8px;font-size:1.5rem}
 .rg-pack .precio{font-size:3.1rem}
 .rg-pack .precio small{font-size:1.1rem}
@@ -670,16 +679,41 @@ body{overflow-x:clip}
 .rg-pack .acciones{display:grid;gap:10px;margin:0}
 .rg-pack .acciones .btn{width:100%;justify-content:center;text-align:center}
 .rg-prop .rg-ej{margin:0}
+.rg-prop-mas{margin:0;display:flex;justify-content:center}
+.rg-pack .porque{margin:0 0 6px;font-size:14px;line-height:1.45}
+.rg-alta-q{color:var(--tinta);border-color:#fff;border-radius:26px;padding:24px 20px 20px;display:grid;gap:6px;box-shadow:0 34px 60px -34px rgba(8,10,40,.75)}
+.rg-alta-q>*{min-width:0}
+#regalo .rg-alta-q h3{font-size:1.55rem;line-height:1.1;margin:0 0 .5em;color:var(--tinta)}
+.rg-alta-q p{margin:0 0 .8em;font-size:16px;line-height:1.5;color:var(--tinta)}
+.rg-alta-q .lista{margin:0 0 .6em}
+.rg-alta-q .vale{margin:.2em 0 .6em;font-size:15px}
+.rg-alta-q .nota{font-size:13.5px;color:var(--gris)}
+.rg-alta-q .rg-alta-r{margin:0 0 1em;padding:14px 16px;border-radius:16px;background:var(--amarillo)}
+.rg-alta-q .nota{margin:0}
 @media(min-width:720px){
   #regalo #propuesta h2{font-size:clamp(2.8rem,5.4vw,4rem)}
   .rg-pack-c{width:min(460px,100%)}
   .rg-pack{padding:30px 30px 26px}
+  .rg-prop-mas{justify-content:flex-start}
 }
 @media(min-width:900px){
-  .rg-prop .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:50px}
-  .rg-pack-c{justify-self:end;margin-top:76px}
+  /* una sola oferta: texto a la izquierda y el pack a la derecha */
+  .rg-prop:not(.tres) .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:50px}
+  .rg-prop:not(.tres) .rg-pack-c{justify-self:end;margin-top:76px}
+  .rg-prop:not(.tres) .rg-ej{grid-column:1/-1}
+  /* los tres packs: el texto arriba, en dos columnas, y debajo las tres tarjetas */
+  .rg-prop.tres .wrap{grid-template-columns:minmax(0,1fr);gap:30px}
+  .rg-prop.tres .rg-prop-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:end}
+  .rg-prop.tres .rg-prop-t .sub{margin-top:0}
+  .rg-prop.tres .rg-packs{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:84px}
+  .rg-prop.tres .rg-pack-c{width:auto;margin-top:0}
+  .rg-prop.tres .rg-pack-c.rec{order:0}
+  .rg-prop.tres .rg-pack{padding:28px 24px 24px}
+  .rg-prop.tres .rg-pack .precio{font-size:2.8rem}
+  .rg-prop.tres .rg-prop-mas{justify-content:center}
+  .rg-alta-q{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:46px;padding:36px 38px 32px;align-items:start}
+  #regalo .rg-alta-q h3{font-size:2rem}
   .rg-pack-m{width:140px;top:-104px}
-  .rg-prop .rg-ej{grid-column:1/-1}
 }
 
 @media(prefers-reduced-motion:reduce){

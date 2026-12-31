@@ -76,6 +76,10 @@ var FT = (cs.getPropertyValue('--marca-texto').trim() || 'Figtree, sans-serif').
 function rgb(h){ h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); return [0, 2, 4].map(function(i){ return parseInt(h.substr(i, 2), 16); }); }
 function mix(a, b, t){ var A = rgb(a), B = rgb(b); return '#' + A.map(function(v, i){ return ('0' + Math.round(v + (B[i] - v) * t).toString(16)).slice(-2); }).join(''); }
 function lum(h){ var c = rgb(h).map(function(v){ v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+// Con los colores suavizados, el acento no puede perderse sobre un fondo claro: se oscurece hacia --marca-1 hasta que se lee (contraste 3)
+function contraste(a, b){ var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+function legible(c, bg){ if (!N.coloresSuavizados) return c; for (var t = 0; t < 1; t += .1){ var k = mix(c, C[1], t); if (contraste(k, bg) >= 3) return k; } return C[1]; }
+if (N.coloresSuavizados) document.documentElement.style.setProperty('--marca-2c', legible(C[2], C[4]));
 var NEGRO = '#000000', BLANCO = '#ffffff';
 
 // La letra del negocio, si viene en archivo, se declara aquí (y luego viaja dentro de los PNG)
@@ -174,8 +178,8 @@ function dib(n){ return '<svg viewBox="0 0 100 100" aria-hidden="true">' + (D[n]
 function esq(f){
   if (f === 1) return {bg: C[1], fg: C[4], ac: C[2], su: C[3]};
   if (f === 2) return {bg: C[2], fg: C[1], ac: C[4], su: C[1]};
-  if (f === 3) return {bg: C[3], fg: C[1], ac: mix(C[2], C[1], .38), su: C[1]};
-  return {bg: C[4], fg: C[1], ac: C[2], su: C[1]};
+  if (f === 3) return {bg: C[3], fg: C[1], ac: legible(mix(C[2], C[1], .38), C[3]), su: C[1]};
+  return {bg: C[4], fg: C[1], ac: legible(C[2], C[4]), su: C[1]};
 }
 function piePieza(e){
   return '<path d="M80 1212H1000" stroke="' + e.fg + '" stroke-width="2" opacity=".3"/>' + sim(80, 1236, 58, e.ac) +
@@ -686,7 +690,7 @@ var perfil = '<div class="fono rg-fono"><span class="fono-isla"></span><div clas
   '<div class="ig-rej">' + orden.map(function(i){ return i === 'p' ? '<span>' + pieza(PORTADA) + '</span>' : '<a href="#pub-' + (i + 1) + '" data-pub="' + i + '" aria-label="Ver la publicación ' + (i + 1) + '">' + pieza(P[i].pieza) + '</a>'; }).join('') + '</div>' +
   '<div class="ig-nav">' + ic('casa') + ic('lupa') + ic('plus') + ic('reels') + '<span class="rg-av">' + simSVG() + '</span></div></div></div>';
 H += '<section id="instagram" class="rg-am" data-bloque="instagram"><div class="wrap"><div class="rg-cab2"><h2>' + L('Tu Instagram,', 'tal como quedaría.') + '</h2>' +
-  '<p class="intro">Quien entra al perfil ve de un vistazo qué haces, dónde estás y cómo ' + esc(tx('paraReservar')) + '. ' + (MP ? 'Las nueve publicaciones llevan tus colores y hablan de lo tuyo: tus horarios, tus precios y cómo trabajas.' : 'Las nueve publicaciones llevan tus colores y tu letra, y se nota que son tuyas sin leer el nombre.') + '</p></div>' +
+  '<p class="intro">Quien entra al perfil ve de un vistazo qué haces, dónde estás y cómo ' + esc(tx('paraReservar')) + '. ' + (MP ? 'Las nueve publicaciones llevan tu marca y hablan de lo tuyo: tus horarios, tus precios y cómo trabajas.' + (N.coloresSuavizados ? ' Hemos suavizado tus colores; si prefieres los de siempre, se quedan los de siempre.' : '') : 'Las nueve publicaciones llevan tus colores y tu letra, y se nota que son tuyas sin leer el nombre.') + '</p></div>' +
   '<div class="tabs rg-tabs" role="tablist" aria-label="Qué ver de Instagram">' + [['perfil', 'El perfil'], ['historia', 'Una historia'], ['reel', 'Un reel']].map(function(t, i){
     return '<button type="button" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" data-ig="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
   '<div class="rg-igs" data-ver="perfil"><figure class="rg-igv" data-v="historia">' + MAQ + '<div class="fono rg-fono ch"><div class="fono-pant">' + historia() + '</div></div><figcaption>' + esc(N.historia.pie || tx('historiaPie')) + '</figcaption></figure>' +
@@ -729,7 +733,7 @@ var pasos = '<ol class="rg-rps">' +
     var hh = [].concat(h), oc = (R.ocupadas || []).indexOf(hh[0]) > -1;
     return '<button type="button" data-hora="' + hh[0] + '"' + (hh[1] ? ' data-clase="' + esc(hh[1]) + '"' : '') + (oc ? ' disabled' : '') + ' aria-pressed="' + (hh[0] === R.hora && (!R.clase || hh[1] === R.clase)) + '">' + (hh[1] ? '<b>' + hh[0] + '</b><small>' + esc(hh[1]) + '</small>' : hh[0]) + '</button>';
   }).join('') + '</div></div></li>' +
-  '<li class="rg-rp" id="rg-rp3"><div class="rg-rp-c"><b class="n">3</b><h3>Confirmado</h3></div><div class="rg-rp-ui fin"><span class="rp-ok">' + ic('check') + '</span><p class="rp-t" id="rg-res" aria-live="polite"></p><p class="rp-s">' + esc(R.servicio) + ', en ' + esc(N.nombre) + '</p><p class="rp-n">Te llega un recordatorio el día antes.</p></div></li></ol>';
+  '<li class="rg-rp" id="rg-rp3"><div class="rg-rp-c"><b class="n">3</b><h3>Confirmado</h3></div><div class="rg-rp-ui fin"><span class="rp-ok">' + ic('check') + '</span><p class="rp-t" id="rg-res" aria-live="polite"></p><p class="rp-s">' + esc(R.servicio) + ', en ' + esc(N.nombre) + '</p></div></li></ol>';
 H += '<section id="web" class="rg-azul" data-bloque="web"><div class="wrap rg-web"><div class="rg-web-t"><h2>' + L('Tu web,', 'en una pantalla.') + '</h2>' +
   '<p class="intro">Una sola página, hecha para el móvil. Arriba, qué haces y dónde estás. Y un botón para ' + esc(tx('paraReservar')) + ' que funciona a cualquier hora, también con el local cerrado.</p>' +
   '<p class="rg-prueba">Pruébalo: toca «' + esc(tx('reservar')) + '» y elige <span class="nw">' + esc(tx('elige')) + '.</span></p>' + masc('amarilla-movil-contorno', '', 'rg-web-m') + '</div>' + (MAQ ? '<div class="rg-web-f">' + MAQ + webInicio + '</div>' : webInicio) + pasos + '</div></section>';
@@ -782,16 +786,53 @@ H += '<section id="plan" data-bloque="plan"><div class="wrap"><h2>' + L('Por dó
 var PR = N.propuesta;
 function boton(b, cls){ return b && b.texto ? '<a class="btn ' + cls + '" href="' + esc(b.enlace || W + 'contacto.html') + '">' + esc(b.texto) + '</a>' : ''; }
 if (PR){
-  var cuota = String(PR.cuota || '').split('/');
-  H += '<section id="propuesta" class="hero rg-cierre rg-prop" data-bloque="propuesta"><div class="wrap"><div><h2>' + (Array.isArray(PR.titulo) ? L.apply(null, PR.titulo.map(esc)) : esc(PR.titulo || 'Nuestra propuesta')) + '</h2>' +
-    (PR.texto ? '<p class="sub">' + esc(PR.texto) + '</p>' : '') +
-    ((PR.garantias || []).length ? '<ul class="rg-gar">' + PR.garantias.map(function(g){ return '<li>' + ic('check') + esc(g) + '</li>'; }).join('') + '</ul>' : '') + '</div>' +
-    '<div class="rg-pack-c"><img class="rg-pack-m" src="' + IMG + 'amarilla-saluda-contorno.webp" width="900" height="883" alt="" aria-hidden="true" loading="lazy">' +
-    '<div class="pack rg-pack">' + (PR.pack ? '<h3>Pack ' + esc(PR.pack) + '</h3>' : '') +
-    (PR.cuota ? '<div class="precio">' + esc(cuota[0].trim()) + (cuota[1] ? ' <small>/' + esc(cuota[1].trim()) + '</small>' : '') + '</div>' : '') +
-    (PR.alta ? '<p class="alta2"><b>Alta ' + esc(PR.alta) + '</b>' + (PR.altaAntes ? ' <s>' + esc(PR.altaAntes) + '</s>' : '') + (PR.hasta ? ' <span>hasta el ' + esc(PR.hasta) + '</span>' : '') + '</p><p class="rg-iva">Precios sin IVA.</p>' : '') +
-    ((PR.incluye || []).length ? '<ul>' + PR.incluye.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
-    '<div class="acciones">' + boton(PR.boton, 'am') + boton(PR.boton2, 'lin') + '</div></div></div>' + NOTA + '</div></section></main>';
+  // Los tres packs, tal como están en precios.html (sin lo que aún está en preparación).
+  // El que se propone al negocio (PR.pack) usa sus propios datos y sale destacado. PR.packs: false deja solo ese.
+  var PACKS = PR.packs === false ? [] : (PR.packs || [
+    {nombre: 'Básico', cuota: '149 €/mes', alta: '490 €', altaAntes: '700 €', porque: 'Una web a medida suele costar unos 1.000 €. Aquí va dentro del alta, con tu ficha de Google al día. Se paga una vez y todo es tuyo.', incluye: ['Web de hasta 3 páginas, pensada para el móvil', 'Ficha de Google al día', '4 publicaciones al mes en 1 red', 'Informe mensual']},
+    {nombre: 'Pro', cuota: '299 €/mes', alta: '790 €', altaAntes: '1.100 €', porque: 'Una web a medida suele costar unos 1.000 €. Aquí va dentro del alta, con las reservas. Se paga una vez y todo es tuyo.', incluye: ['Web de hasta 6 páginas, con reservas', 'Ficha de Google y posicionamiento en tu zona', '12 publicaciones al mes en 2 redes, 4 de ellas vídeos', 'Reservas 24 h', 'Panel de citas, clientes y solicitudes', 'Estrategia e informe mensual']},
+    {nombre: 'Premium', cuota: '499 €/mes', alta: '1.190 €', altaAntes: '1.700 €', porque: 'Una web a medida suele costar unos 1.000 €. Aquí va dentro del alta, con las reservas y tu secretaria virtual ya probada. Se paga una vez y todo es tuyo.', incluye: ['Web de hasta 10 páginas, con reservas', 'Posicionamiento completo: una página por servicio', '20 publicaciones al mes en 2 o 3 redes, 8 de ellas vídeos', 'Todo lo del Pro', 'Secretaria virtual 24 h incluida', 'Aviso para que vuelvan tus clientes', 'Estrategia, informe y reunión mensual']}
+  ]);
+  var deSerie = PACKS.filter(function(p){ return p.nombre === PR.pack; })[0] || {};
+  var propio = {nombre: PR.pack, cuota: PR.cuota, alta: PR.alta, altaAntes: PR.altaAntes, incluye: PR.incluye, porque: PR.porque || deSerie.porque};
+  if (!PACKS.some(function(p){ return p.nombre === PR.pack; }) || !PR.alta) PACKS = [propio];
+  var VARIOS = PACKS.length > 1;
+  // Por qué hay un alta y qué se paga con ella: los mismos textos y cifras que precios.html
+  var altaQue = function(){
+    var filas = PR.altaFilas || [
+      ['Tu web a medida', 'Pensada para el móvil, con tus fotos, tus servicios y tus precios. De 3 a 10 páginas, según el pack.', 'de 500 a 2.000 €'],
+      ['Tu ficha de Google al día', 'Horarios, servicios, fotos y categorías, para que te encuentren en tu zona.', 'de 99 a 600 €'],
+      ['Reservas por la web', 'Conectadas a tu agenda. En el Pro y el Premium.', 'desde 2.000 € la web con reservas'],
+      ['Tu secretaria virtual', 'Preparada con tus horarios y tus servicios, y probada con llamadas antes de ponerla en marcha. En el Premium, o añadida al Pro por 149 € de alta y 99 €/mes más.', 'hasta 1.250 € de instalación'],
+      ['El análisis de tu negocio', 'Cómo te ve un cliente nuevo en Google, en tu web y en tus redes, con capturas.', 'incluido'],
+      ['Tus redes arregladas', 'El perfil en orden y las primeras publicaciones listas.', 'incluido'],
+      ['Todo funcionando', 'Lo dejamos montado y probado. Tú no instalas ni aprendes nada.', 'incluido']
+    ];
+    var altas = PACKS.map(function(p){ return p.nombre === PR.pack ? PR.alta : p.alta; }), fin = altas.pop();
+    return '<div class="card rg-alta-q" id="por-que-alta"><div><h3>' + L('Por qué hay un alta', 'y qué pagas con ella') + '</h3>' +
+      '<p>Casi todo el trabajo está al principio. El primer mes montamos todo lo de la tabla y lo cobramos una sola vez. Después solo pagas el trabajo de cada mes, y por eso la cuota es baja.</p>' +
+      '<p class="rg-alta-r"><strong>Solo la web y la ficha de Google, encargadas por separado, ya cuestan entre 600 y 2.600 €.</strong> Una web a medida suele rondar los 1.000 €: con eso ya has recuperado el alta del Básico o del Pro.</p>' +
+      '<ul class="lista corta"><li>Se paga una sola vez. No vuelve a aparecer en ningún recibo.</li><li>Todo lo que montamos es tuyo: la web, el dominio, la ficha de Google y las redes. Si un día te vas, te lo llevas.</li>' +
+      '<li>No hay permanencia. Si no te convence, te das de baja avisando con 30 días.</li><li>Si te viene mejor, la pagas en tres meses.</li></ul></div>' +
+      '<div><table class="vale"><thead><tr><th>Lo que hacemos el primer mes</th><th>Si lo encargas suelto</th></tr></thead><tbody>' +
+      filas.map(function(x){ return '<tr><td><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</td><td>' + esc(x[2]).replace(/ €/g, '&nbsp;€') + '</td></tr>'; }).join('') +
+      '</tbody><tfoot><tr><td><b>Tu alta, con todo lo de tu pack</b>' + (PR.hasta ? 'Hasta el ' + esc(PR.hasta) + '.' : '') + '</td><td>' + esc(altas.join(', ') + ' o ' + fin).replace(/ €/g, '&nbsp;€') + '</td></tr></tfoot></table>' +
+      '<p class="nota">Lo de la derecha son precios orientativos publicados en guías y tarifas de España, consultados en diciembre de 2026.</p></div></div>';
+  };
+  var tarjeta = function(p){
+    var rec = p.nombre === PR.pack, d = rec ? propio : p, cuota = String(d.cuota || '').split('/');
+    return '<div class="rg-pack-c' + (rec ? ' rec' : '') + '">' + (rec ? '<img class="rg-pack-m" src="' + IMG + 'amarilla-saluda-contorno.webp" width="900" height="883" alt="" aria-hidden="true" loading="lazy">' : '') +
+      '<div class="pack rg-pack' + (rec && VARIOS ? ' rec' : '') + '">' + (rec && VARIOS ? '<span class="rec">El que te proponemos</span>' : '') + (d.nombre ? '<h3>Pack ' + esc(d.nombre) + '</h3>' : '') +
+      (d.cuota ? '<div class="precio">' + esc(cuota[0].trim()) + (cuota[1] ? ' <small>/' + esc(cuota[1].trim()) + '</small>' : '') + '</div>' : '') +
+      (d.alta ? '<p class="alta2"><b>Alta ' + esc(d.alta) + '</b>' + (d.altaAntes ? ' <s>' + esc(d.altaAntes) + '</s>' : '') + (PR.hasta ? ' <span>hasta el ' + esc(PR.hasta) + '</span>' : '') + '</p>' + (d.porque ? '<p class="porque">' + esc(d.porque) + '</p>' : '') + '<p class="rg-iva">Precios sin IVA.</p>' : '') +
+      ((d.incluye || []).length ? '<ul>' + d.incluye.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      '<div class="acciones">' + (rec ? boton(PR.boton, 'am') + (VARIOS ? '' : boton(PR.boton2, 'lin')) : boton({texto: 'Quiero el ' + d.nombre, enlace: (PR.boton || {}).enlace}, 'lin')) + '</div></div></div>';
+  };
+  H += '<section id="propuesta" class="hero rg-cierre rg-prop' + (VARIOS ? ' tres' : '') + '" data-bloque="propuesta"><div class="wrap"><div class="rg-prop-t"><h2>' + (Array.isArray(PR.titulo) ? L.apply(null, PR.titulo.map(esc)) : esc(PR.titulo || 'Nuestra propuesta')) + '</h2>' +
+    '<div>' + (PR.texto ? '<p class="sub">' + esc(PR.texto) + '</p>' : '') +
+    ((PR.garantias || []).length ? '<ul class="rg-gar">' + PR.garantias.map(function(g){ return '<li>' + ic('check') + esc(g) + '</li>'; }).join('') + '</ul>' : '') + '</div></div>' +
+    '<div class="rg-packs">' + PACKS.map(tarjeta).join('') + '</div>' +
+    (VARIOS ? altaQue() : '') + NOTA + '</div></section></main>';
 } else {
 H += '<section id="cierre" class="hero rg-cierre" data-bloque="cierre"><div class="wrap"><div><h2>' + L('¿Te gusta', 'cómo queda?') + '</h2>' +
   '<p class="sub">Esto es la muestra de un mes. Si quieres, lo hacemos nosotros todos los meses y tú te dedicas a tu negocio.</p>' +
