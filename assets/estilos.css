@@ -489,3 +489,6 @@ details p{margin:10px 0 0;color:var(--gris)}
 .card .ico.marca img,.pagos img,.con-grupos img{filter:drop-shadow(0 4px 6px rgba(17,20,58,.28))}
 
 .porque{font-size:13.5px;line-height:1.4;color:var(--gris);margin:0 0 10px}.porque a{color:inherit;text-decoration:underline;white-space:nowrap}.packs.v2 .pack.pro .porque{color:#dfe1ff}#alta{scroll-margin-top:90px}
+
+.alta2{font-size:15.5px;padding:9px 12px;gap:2px 10px}.alta2 b{font-size:1.32rem}.alta2 s{font-size:1.12rem;font-family:Gabarito;font-weight:700;opacity:1;color:rgba(26,26,46,.5);text-decoration-color:#FF6F61;text-decoration-thickness:2px}
+.alta{font-size:1.02rem}.alta strong{font-size:1.3rem;font-family:Gabarito;color:var(--tinta)}.alta s{font-size:1.1rem;opacity:.75;text-decoration-color:#FF6F61;text-decoration-thickness:2px}.card.azul .alta strong{color:#fff}
