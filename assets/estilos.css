@@ -437,3 +437,10 @@ details p{margin:10px 0 0;color:var(--gris)}
 .card .ico{width:60px;height:60px;border-radius:18px}
 .card .ico svg{width:32px;height:32px;fill:none;stroke:var(--tinta);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .card .ico.marca img{height:34px!important}
+.card .icos{display:flex;gap:10px}
+.card .ico.marca.ancha{width:auto;padding:0 16px}
+.card .ico.marca.ancha img{height:26px!important}
+.card .ico.marca{box-shadow:0 6px 16px rgba(17,20,58,.08);border-color:#e6e8f5}
+.pagos{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pagos span{height:40px;min-width:62px;padding:0 12px;display:grid;place-items:center;background:#fff;border:1px solid #e6e8f5;border-radius:10px;box-shadow:0 4px 12px rgba(17,20,58,.07)}
+.pagos img{display:block}
