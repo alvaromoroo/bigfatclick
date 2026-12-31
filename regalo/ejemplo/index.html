@@ -1,12 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Tu regalo | Fat Click</title>
-<link rel="icon" href="../../assets/img/favicon.png">
-<link rel="stylesheet" href="../regalo.css">
+<meta name="theme-color" content="#2B3BFF">
+<link rel="icon" href="../../assets/img/favicon.png?v=2" type="image/png">
+<link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/estilos.css?v=25">
+<link rel="stylesheet" href="../regalo.css?v=2">
 
 <!-- ====== MARCA DEL NEGOCIO (cambiar en cada regalo) ====== -->
 <style>
@@ -15,118 +19,51 @@
   --marca-2:#C39B4E; /* acento */
   --marca-3:#EBCDC3; /* suave */
   --marca-4:#FAF5EC; /* claro, de fondo */
-  --marca-letra:Didot,'Bodoni 72','Bodoni MT','Hoefler Text',Georgia,'Times New Roman',serif;
+  --marca-letra:'Playfair Display',Didot,'Bodoni 72',Georgia,'Times New Roman',serif; /* rótulo y títulos */
+  --marca-texto:Figtree,system-ui,sans-serif;                                        /* datos y textos largos */
 }
 </style>
 </head>
 <body>
-
-<div class="barra"><div class="wrap">
-  <a href="https://bigfatclick.com/"><img src="../../assets/img/fatclick-blanco-y-amarillo.webp" width="800" height="280" alt="Fat Click"></a>
-  <p>Es un ejemplo con un negocio inventado.</p>
-</div></div>
-
-<header class="cab"><div class="wrap">
-  <div>
-    <h1><span>Tu regalo,</span> <span data-n="nombre">tu negocio</span></h1>
-    <p>Esto es lo que haría un equipo que te lo lleva todo. Es gratis y es tuyo: puedes usarlo aunque no nos contrates.</p>
-  </div>
-  <div class="muestra" id="muestra" aria-hidden="true"></div>
-</div></header>
-
-<main>
-
-<section class="sec"><div class="wrap">
-  <h2>Tu marca, renovada</h2>
-  <p class="intro">El nombre es el mismo. Lo que cambia es que el rótulo, la tarjeta y el perfil se reconocen como del mismo sitio.</p>
-
-  <div class="cambio">
-    <figure><figcaption>Antes</figcaption><div class="rot antes" data-n="rotuloAntes"></div></figure>
-    <figure><figcaption>Después</figcaption>
-      <div class="rot despues"><div class="logo-n"><span data-simbolo></span><b data-n="nombreCorto"></b><small data-n="oficio"></small></div></div>
-    </figure>
-  </div>
-
-  <ul class="paleta" id="paleta" aria-label="Los cuatro colores de la marca"></ul>
-
-  <div class="usos">
-    <figure>
-      <div class="tarjeta">
-        <div class="n"><span data-n="nombreCorto"></span><small data-n="oficio"></small></div>
-        <p><span data-n="direccion"></span><br><span data-n="telefono"></span><br><span data-n="horario"></span></p>
-      </div>
-      <figcaption>En la tarjeta que das en mano.</figcaption>
-    </figure>
-    <figure>
-      <div class="perfil"><div class="avatar" data-simbolo></div><div class="avatar mini" data-simbolo></div></div>
-      <figcaption>En la foto de perfil. Se distingue también en pequeño, que es como se ve casi siempre.</figcaption>
-    </figure>
-  </div>
-</div></section>
-
-<section class="sec tinte"><div class="wrap dos">
-  <div>
-    <h2><span>Tu Instagram,</span> <span>tal como quedaría</span></h2>
-    <p class="intro">Quien entra al perfil ve de un vistazo qué haces, dónde estás y cómo pedir cita. Las nueve publicaciones usan tus colores y tu letra, así que se nota que son tuyas sin leer el nombre.</p>
-  </div>
-  <div class="movil-m" role="group" aria-label="Maqueta del perfil de Instagram">
-    <div class="arriba" data-n="usuario"></div>
-    <div class="quien"><div class="avatar" data-simbolo></div><div><b data-n="nombre"></b><span data-n="categoria"></span></div></div>
-    <p class="bio" id="bio"></p>
-    <div class="bots" aria-hidden="true"><span>Seguir</span><span>Mensaje</span><span>Pedir cita</span></div>
-    <ul class="dest" id="dest" aria-label="Historias destacadas"></ul>
-    <div class="rej" id="rej"></div>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap dos inv">
-  <div>
-    <h2><span>Cómo contestarías</span> <span>sin estar pendiente</span> <span>del móvil</span></h2>
-    <p class="intro">Tres mensajes que salen solos. Se escriben una vez, con tu forma de hablar, y tú sigues con las tijeras en la mano.</p>
-    <p class="frase"><span><i>Si trabajas solo,</i> <i>es como tener a alguien</i> <i>que contesta por ti.</i></span><span><i>Si sois varios,</i> <i>todos contestáis igual.</i></span></p>
-  </div>
-  <div class="chat" role="group" aria-label="Maqueta de una conversación con mensajes automáticos">
-    <header><div class="avatar" data-simbolo></div><div><b data-n="nombre"></b><small>Mensajes automáticos</small></div></header>
-    <div class="hilo" id="hilo"></div>
-  </div>
-</div></section>
-
-<section class="sec tinte"><div class="wrap">
-  <h2><span>Ocho publicaciones</span> <span>para un mes</span></h2>
-  <p class="intro">Dos por semana, martes y viernes. El texto está listo: lo copias, lo pegas con su imagen y publicas.</p>
-  <div class="semanas" id="semanas"></div>
-  <p class="oculto" id="aviso" role="status" aria-live="polite"></p>
-</div></section>
-
-</main>
-
-<section class="cierre"><div class="wrap">
-  <h2>¿Te gusta cómo queda?</h2>
-  <p>Esto es una muestra de un mes. Si quieres, lo hacemos nosotros todos los meses y tú te dedicas a tu negocio.</p>
-  <div class="acciones">
-    <a class="btn am" href="https://bigfatclick.com/contacto.html">Quiero que me lo llevéis</a>
-    <a class="btn blanco" href="https://bigfatclick.com/precios.html">Ver packs y precios</a>
-  </div>
-</div></section>
-
-<footer class="pie"><div class="wrap">
-  <img src="../../assets/img/fatclick-blanco-y-amarillo.webp" width="800" height="280" alt="Fat Click" loading="lazy">
-  <a href="mailto:info@bigfatclick.com">info@bigfatclick.com</a>
-</div></footer>
+<noscript><p style="padding:24px;font-family:sans-serif">Para ver tu regalo hace falta tener JavaScript activado en el navegador.</p></noscript>
+<div id="regalo"></div>
 
 <!-- ====== DATOS DEL NEGOCIO (cambiar en cada regalo) ====== -->
 <script>
 const NEGOCIO = {
+  esEjemplo: true,                  // muestra la línea «Es un ejemplo con un negocio inventado.»
+
   nombre: 'Peluquería Aldaba',
   nombreCorto: 'Aldaba',            // lo que va en grande en el logotipo
   oficio: 'peluquería',             // lo que va en pequeño debajo
+  ciudad: 'Logroño',
   rotuloAntes: 'PELUQUERIA',        // cómo se ve hoy el rótulo
-  direccion: 'Calle Mayor, 12 · Logroño',
+  direccion: 'Calle Mayor, 12, Logroño',
+  calle: 'Calle Mayor',             // placa de la calle en el dibujo de la fachada
+  numero: '12',
   telefono: '941 00 00 00',
   horario: 'Martes a sábado, con cita',
+  horarioDias: [
+    ['Martes a viernes', '9:30 a 19:30'],
+    ['Sábado', '9:30 a 14:00'],
+    ['Domingo y lunes', 'Cerrado']
+  ],
+  dominio: 'peluqueriaaldaba.es',
 
   // Nombres de los 4 colores, en el orden de --marca-1 a --marca-4 (los códigos salen del CSS de arriba)
-  colores: ['Verde botella', 'Latón', 'Rosa empolvado', 'Marfil'],
+  colores: [
+    {nombre: 'Verde botella', uso: 'Rótulo, fondos y texto'},
+    {nombre: 'Latón', uso: 'El símbolo y los detalles'},
+    {nombre: 'Rosa empolvado', uso: 'Fondos suaves'},
+    {nombre: 'Marfil', uso: 'El papel y las letras sobre verde'}
+  ],
+
+  // Las dos letras. Si la primera lleva archivo, se carga desde ahí y viaja dentro de las imágenes que se descargan.
+  letras: [
+    {nombre: 'Playfair Display', uso: 'Para el rótulo, los títulos y las frases cortas.',
+     archivo: '../letras/playfair.woff2', cursiva: '../letras/playfair-cursiva.woff2', pesos: '400 900'},
+    {nombre: 'Figtree', uso: 'Para el horario, los datos y los textos largos.'}
+  ],
 
   // Símbolo de la marca: contenido de un SVG de 100 × 100 que usa currentColor
   simboloSVG: '<circle cx="50" cy="20" r="9" fill="currentColor"/><circle cx="50" cy="58" r="27" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="85" r="7" fill="currentColor"/>',
@@ -139,53 +76,124 @@ const NEGOCIO = {
     'De martes a sábado, siempre con cita.',
     'Pide la tuya por mensaje o en el 941 00 00 00.'
   ],
-  // dibujos disponibles: simbolo, peine, ondas, gota, espejo, agenda, foto, aire
+  // dibujos disponibles: simbolo, peine, gota, agenda, reloj, pin
   destacadas: [
     {nombre: 'Cita', dibujo: 'agenda'},
     {nombre: 'Color', dibujo: 'gota'},
-    {nombre: 'Cortes', dibujo: 'peine'}
+    {nombre: 'Cortes', dibujo: 'peine'},
+    {nombre: 'Horario', dibujo: 'reloj'},
+    {nombre: 'Dónde', dibujo: 'pin'}
   ],
+  historia: {
+    lineas: ['Huecos', 'esta semana'],
+    filas: [['Miércoles', 'por la tarde'], ['Jueves', 'por la mañana']],
+    boton: 'Pedir cita'
+  },
+  reel: {
+    lineas: ['Secado', 'en casa,', 'en 4 pasos'],
+    pie: 'Cómo secarte el pelo en casa sin que se encrespe.'
+  },
+
+  // Ficha de Google
+  google: {
+    busqueda: 'peluquería en Logroño',
+    categoria: 'Peluquería en Logroño',
+    estado: ['Abierto', 'Cierra a las 19:30'],
+    descripcion: 'Peluquería en el centro de Logroño, en la calle Mayor. Hacemos corte, color y peinado, siempre con cita para que no esperes. Antes de un cambio de color nos sentamos contigo y miramos qué mantenimiento vas a poder llevar. Abrimos de martes a sábado.',
+    servicios: [
+      ['Corte', 'A tijera o a máquina, con lavado y secado.'],
+      ['Color', 'Tinte, mechas y baños de color. Primero, hablamos.'],
+      ['Peinado', 'Para un día normal o para una boda.']
+    ],
+    cambios: [
+      'La categoría «Peluquería», que es como te buscan.',
+      'El horario real, día por día.',
+      'Tres botones a la vista: llamar, cómo llegar y reservar.',
+      'Una descripción escrita para quien todavía no te conoce.',
+      'Fotos del local con el rótulo nuevo y una publicación cada semana.'
+    ]
+  },
+
+  // Web
+  web: {
+    titular: ['Corte, color', 'y peinado,', 'en el centro', 'de Logroño'],
+    sub: 'De martes a sábado, siempre con cita.',
+    servicios: [
+      ['Corte', 'A tijera o a máquina, con lavado y secado.'],
+      ['Color', 'Tinte, mechas y baños de color.'],
+      ['Peinado', 'Para un día normal o para una boda.']
+    ]
+  },
+  // Pasos de la reserva. El día y la hora marcados son los que salen elegidos al abrir.
+  reserva: {
+    servicio: 'Corte y color',
+    dias: [['mar', '12'], ['mié', '13'], ['jue', '14'], ['vie', '15'], ['sáb', '16']],
+    diasLargos: ['Martes 12', 'Miércoles 13', 'Jueves 14', 'Viernes 15', 'Sábado 16'],
+    dia: 2,
+    horas: ['10:00', '11:30', '12:30', '16:00', '17:00', '18:30'],
+    ocupadas: ['11:30', '16:00'],
+    hora: '17:00'
+  },
 
   // Los 3 mensajes automáticos
   mensajes: [
-    {cuando: 'Sábado, 21:40. Fuera de horario',
+    {titulo: 'Fuera de horario',
+     sale: 'Sale cuando te escriben con el local cerrado.',
+     cuando: 'Sábado', hora: '21:40',
      cliente: 'Hola, ¿tenéis hueco esta semana para cortar y peinar?',
      respuesta: 'Hola, gracias por escribir a Peluquería Aldaba. Ahora está cerrado y abrimos el martes a las 9:30. Dime qué día te viene bien y qué quieres hacerte, y en cuanto abramos te confirmo la hora.'},
-    {cuando: 'Miércoles, 10:00. El día antes de la cita',
+    {titulo: 'Recordatorio de cita',
+     sale: 'Sale el día antes, a la hora que tú elijas.',
+     cuando: 'Miércoles', hora: '10:00',
      respuesta: 'Hola, Lucía. Te recordamos tu cita de mañana, jueves, a las 17:00, para corte y color. Si no puedes venir, contesta a este mensaje y te buscamos otro hueco.'},
-    {cuando: 'Jueves, 19:30. Después de la visita',
+    {titulo: 'Opinión en Google',
+     sale: 'Sale después de la visita, con el enlace a tu ficha.',
+     cuando: 'Jueves', hora: '19:30',
      respuesta: 'Gracias por venir hoy, Lucía. Si has salido contenta, ¿nos dejas una opinión en Google? Es un minuto y así nos encuentra más gente del barrio. Te dejo aquí el enlace.'}
   ],
+  fraseMensajes: 'Tres mensajes que salen solos. Se escriben una vez, con tu forma de hablar, y tú sigues con las tijeras en la mano.',
 
-  // 8 publicaciones: dos por semana. pieza.fondo = 1 a 4 (color de la marca); lineas = titular, una línea por elemento (máx. 12 letras)
+  // Mes del calendario. Las 8 publicaciones se colocan en los martes y viernes a partir del día «desde».
+  mes: {nombre: 'Enero', numero: 1, anio: 2027, desde: 5},
+
+  // 8 publicaciones: dos por semana. Cada pieza elige plantilla (tipo) y color de fondo (1 a 4).
+  // Tipos: titular, pregunta, dato, cita, simbolo, lista, tabla, arco. Cada línea, máximo unas 14 letras.
   publicaciones: [
-    {dia: 'Martes',
-     pieza: {fondo: 1, dibujo: 'agenda', lineas: ['Con cita,', 'sin esperas']},
+    {pieza: {tipo: 'titular', fondo: 1, lineas: ['Con cita,', 'sin esperas'], sub: 'De martes a sábado'},
      texto: 'Abrimos de martes a sábado y trabajamos con cita, para que no tengas que esperar. Pide la tuya por mensaje o en el 941 00 00 00. Dinos qué quieres hacerte y te decimos cuánto tiempo reservar.'},
-    {dia: 'Viernes',
-     pieza: {fondo: 3, dibujo: 'peine', lineas: ['¿Cada cuánto', 'se cortan', 'las puntas?']},
+    {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Cada cuánto', 'se cortan', 'las puntas?']},
      texto: '¿Cada cuánto hay que cortar las puntas? Con melena, cada diez o doce semanas suele bastar. Con un corte corto o con flequillo, mejor cada cinco o seis, para que no pierda la forma.'},
-    {dia: 'Martes',
-     pieza: {fondo: 2, dibujo: 'gota', lineas: ['Primero,', 'hablamos']},
+    {pieza: {tipo: 'dato', fondo: 2, numero: '10', unidad: 'minutos', lineas: ['para hablar', 'antes del color']},
      texto: 'Antes de cambiarte el color nos sentamos contigo diez minutos. Miramos tu base, lo que llevas ahora y el mantenimiento que quieres hacer. Si el tono de la foto que traes no va a quedar igual en tu pelo, te lo decimos antes de empezar.'},
-    {dia: 'Viernes',
-     pieza: {fondo: 4, dibujo: 'foto', lineas: ['Trae', 'una foto']},
+    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«Por los', 'hombros»'], remate: ['no significa lo mismo', 'para todo el mundo.', 'Trae una foto.']},
      texto: 'Trae una foto. «Por los hombros» no significa lo mismo para todo el mundo, y con una imagen nos entendemos a la primera. Si tienes otra de un corte que no te gustó, tráela también.'},
-    {dia: 'Martes',
-     pieza: {fondo: 1, dibujo: 'simbolo', lineas: ['Llama', 'a la puerta']},
+    {pieza: {tipo: 'simbolo', fondo: 1, lineas: ['Llama', 'a la puerta'], sub: 'Por qué nos llamamos Aldaba'},
      texto: 'Nos llamamos Aldaba por el llamador de la puerta del local, que lleva ahí más tiempo que nosotras. Si pasas por la calle Mayor y está abierto, entra a saludar aunque no tengas cita.'},
-    {dia: 'Viernes',
-     pieza: {fondo: 3, dibujo: 'aire', lineas: ['Secado', 'en casa,', 'en 4 pasos']},
+    {pieza: {tipo: 'lista', fondo: 3, lineas: ['Secado en casa,', 'en 4 pasos'], pasos: ['Toalla, sin frotar', 'Protector de calor', 'Aire hacia abajo', 'Un minuto de aire frío']},
      texto: 'Para secarte el pelo en casa sin que se encrespe: quita el agua con la toalla, sin frotar. Ponte protector de calor. Seca con el aire hacia abajo, de la raíz a la punta. Y el último minuto, con aire frío.'},
-    {dia: 'Martes',
-     pieza: {fondo: 4, dibujo: 'agenda', lineas: ['Huecos', 'esta semana']},
+    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['Huecos', 'esta semana'], filas: [['Miércoles', 'por la tarde'], ['Jueves', 'por la mañana']], sub: 'Escríbenos hoy y te lo guardamos'},
      texto: 'Esta semana nos quedan huecos el miércoles por la tarde y el jueves por la mañana. Si alguno te viene bien, escríbenos hoy y te lo guardamos.'},
-    {dia: 'Viernes',
-     pieza: {fondo: 2, dibujo: 'espejo', lineas: ['Tu primera', 'visita']},
+    {pieza: {tipo: 'arco', fondo: 2, lineas: ['Tu primera', 'visita'], sub: ['Cuéntanos cómo', 'te peinas en casa']},
      texto: 'Si vienes por primera vez, cuéntanos cómo te arreglas el pelo en casa: cada cuánto lo lavas, si usas plancha y cuánto tiempo tienes por las mañanas. Con eso te proponemos un corte que puedas peinar sin ayuda.'}
-  ]
+  ],
+
+  // Por dónde empezaríamos: cinco mejoras, en orden
+  mejoras: [
+    ['La ficha de Google', 'Corregimos la categoría y el horario, escribimos la descripción y subimos fotos del local.'],
+    ['El rótulo y la tarjeta', 'Te damos los archivos del logotipo y los colores, con las medidas que piden la imprenta y el rotulista.'],
+    ['El perfil de Instagram', 'Cambiamos la foto, la biografía y las destacadas, y dejamos publicadas las nueve primeras piezas.'],
+    ['Los tres mensajes automáticos', 'Los dejamos puestos en tu móvil, escritos con tu forma de hablar.'],
+    ['La página para pedir cita', 'Una pantalla con tu marca y un botón para reservar día y hora, enlazada desde Google e Instagram.']
+  ],
+
+  // Textos que cambian con el oficio (los demás son comunes y están en regalo.js)
+  textos: {
+    google: 'Es lo primero que ve quien busca una peluquería en Logroño. Así la dejaríamos.',
+    cartel: ['Hoy hay hueco.', 'Entra y pregunta.'],
+    vale: 'Vale por una visita'
+  }
 };
 </script>
-<script src="../regalo.js"></script>
+<script src="../regalo.js?v=2"></script>
 </body>
 </html>

@@ -28,7 +28,7 @@ p{margin:0 0 1em}
 .btn.bl{background:#fff;border-color:#fff;color:var(--azul)}
 .btn.lin{background:transparent;color:var(--azul);border-color:var(--azul)}
 .btn.sm{padding:9px 16px;font-size:15px}
-.hamb{display:inline-flex;background:none;border:0;padding:8px;cursor:pointer}
+.hamb{display:inline-flex;flex-direction:column;background:none;border:0;padding:8px;cursor:pointer}
 .hamb span{display:block;width:26px;height:3px;background:var(--tinta);margin:5px 0;border-radius:2px}
 .movil{display:none;border-top:1px solid var(--linea);background:#fff;padding:8px 18px 18px}
 .movil.abierto{display:block}
