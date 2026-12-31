@@ -476,3 +476,8 @@ details p{margin:10px 0 0;color:var(--gris)}
 .con-grupos li{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-width:0!important;height:auto!important}
 .con-grupos ul{gap:14px 26px;align-items:center}
 .card .ico.marca img[alt="WhatsApp"]{height:48px!important;margin-left:-4px}
+/* Iconos dibujados también sin caja */
+.card .ico:has(svg){background:none;width:auto;height:48px;border-radius:0;justify-items:start;margin-bottom:12px}
+.card .ico:has(svg) svg{width:44px;height:44px;stroke:var(--azul,#2B3BFF);stroke-width:1.9}
+.card.azul .ico:has(svg) svg{stroke:#FFE34D}
+.card .ico.marca{height:48px;margin-bottom:12px;align-items:center}
