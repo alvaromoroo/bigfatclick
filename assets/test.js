@@ -3,7 +3,7 @@
   var caja=document.getElementById('test-caja'); if(!caja) return;
   var ENVIO='https://9377781d.sibforms.com/serve/MUIFALwVhAr4zq2SpiDml331RdiYzdaJenUJbW0k9XtUlqqJNbIg2sSjtYwxBtk4tYsyJb74f3VIBMqcdLO_RrYqJsGnQZ8k2zTjzU40p8mNKMI5pGymbz2ddivcAO3XXw2iDzyGNxFCNSNCKJDdWQcLMI60aw_XfjLZkC4uwEHJoiu86gHh1OnS7Ina96N0r5_bYh4Vkeh4Mv70Tw=='; // formulario «Test de la web» de Brevo
   var P=[
-    {k:'negocio',q:'¿Qué negocio tienes?',o:[['Peluquería o estética'],['Clínica o fisio'],['Taller'],['Bar o restaurante'],['Tienda'],['Otro']]},
+    {k:'negocio',q:'¿Qué negocio tienes?',o:[['Gimnasio o centro deportivo'],['Yoga, pilates o entrenador'],['Peluquería o estética'],['Clínica o fisio'],['Taller'],['Bar o restaurante'],['Tienda'],['Otro']]},
     {k:'llamadas',q:'Te llaman y no puedes coger. ¿Qué pasa?',o:[['Se pierde la llamada',0],['Salta el contestador',1],['La devuelvo cuando puedo',2],['Siempre contesta alguien',3]],
      m:'Las llamadas que no coges no vuelven a llamar: van al siguiente de la lista. Que alguien conteste siempre, también con el local cerrado.'},
     {k:'citas',q:'¿Cómo te piden cita o reserva?',o:[['Solo por teléfono',0],['Por WhatsApp, a mano',1],['Por la web, a cualquier hora',3]],
