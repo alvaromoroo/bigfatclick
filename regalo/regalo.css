@@ -329,6 +329,7 @@ body{overflow-x:clip}
   .rg-igv[data-v=historia] .fono{transform:rotate(-4deg)}
   .rg-igv[data-v=reel] .fono{transform:rotate(4deg)}
   .rg-igv[data-v=historia] figcaption,.rg-igv[data-v=reel] figcaption{margin-top:26px}
+  .rg-igv[data-v=perfil] figcaption{max-width:384px;margin-left:auto;margin-right:auto}
 }
 
 /* ---------- ficha de Google ---------- */

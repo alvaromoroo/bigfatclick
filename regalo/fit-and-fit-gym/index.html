@@ -10,7 +10,7 @@
 <link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/estilos.css?v=25">
-<link rel="stylesheet" href="../regalo.css?v=4">
+<link rel="stylesheet" href="../regalo.css?v=5">
 
 <!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (31/12/2026) ====== -->
 <style>
@@ -36,6 +36,8 @@
 const NEGOCIO = {
   marcaPropia: true,                // ya tiene su marca: no se le propone otra
   coloresSuavizados: true,   // la forma del logotipo es la suya; el color, suavizado por Fat Click
+  acabado: 2,
+  rotulo: 'Gimnasio',
   tipo: 'gimnasio',
 
   nombre: 'FIT&FIT Gym',
@@ -143,7 +145,7 @@ const NEGOCIO = {
      cuando: 'Domingo', hora: '20:15',
      cliente: 'Hola, ¿puedo pasar esta semana a ver el gimnasio?',
      respuesta: 'Hola, gracias por escribir a FIT&FIT. Hoy es domingo y está cerrado; mañana, lunes, abrimos. Dime qué día y a qué hora te viene bien y si has entrenado antes, y te esperamos para enseñarte la sala.'},
-    {titulo: 'Recordatorio de la visita',
+    {titulo: 'Recordatorio de\u00a0la\u00a0visita',
      sale: 'Sale el día antes, a la hora que tú elijas.',
      cuando: 'Lunes', hora: '18:00',
      respuesta: 'Hola, Marcos. Te recordamos tu visita de mañana, martes, a las 19:00, en Sancho el Fuerte, 16, en la trasera, con acceso por Vuelta del Castillo. Si no puedes venir, contesta a este mensaje y te buscamos otro día.'},
@@ -160,17 +162,17 @@ const NEGOCIO = {
   publicaciones: [
     {pieza: {tipo: 'titular', fondo: 1, lineas: ['Tu plan', 'personal'], sub: 'Gimnasio en Pamplona'},
      texto: 'En FIT&FIT entrenas con un plan personalizado. Nuestros monitores de sala y entrenadores personales te ayudan a llegar a tu objetivo. Escríbenos o llama al 664 627 197 y ven a conocer la sala.'},
-    {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Quién te', 'ayuda con', 'las máquinas?']},
+    {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Quién', 'te ayuda', 'con las máquinas?']},
      texto: '¿Quién te ayuda con las máquinas? Los monitores de sala y los entrenadores personales. Las tarifas incluyen entrenadores personales en horario completo.'},
-    {pieza: {tipo: 'dato', fondo: 2, numero: '6', unidad: 'sesiones', lineas: ['a la semana, con', 'la tarifa amplia']},
+    {pieza: {tipo: 'dato', fondo: 2, numero: '6', unidad: 'sesiones', lineas: ['a la semana,', 'con la tarifa amplia']},
      texto: 'Puedes elegir entre hasta 4 o hasta 6 sesiones a la semana. Piensa cuántos días vas a venir de verdad y escoge la que encaja contigo.'},
-    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«No sé', 'qué hacer»'], remate: ['Entrenas con', 'un plan propio', 'y seguimiento.']},
+    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«No sé', 'qué hacer»'], remate: ['Entrenas', 'con un plan propio', 'y seguimiento.']},
      texto: '«No sé qué hacer en el gimnasio.» Las tarifas incluyen entrenamientos individualizados y seguimiento de tu progresión. Pregunta por tu plan.'},
     {pieza: {tipo: 'simbolo', fondo: 1, lineas: ['Máquinas', 'MATRIX'], sub: 'En nuestra sala'},
      texto: 'En la sala de musculación trabajamos con máquinas MATRIX. Si no las has usado nunca, pide a un monitor que te enseñe.'},
-    {pieza: {tipo: 'lista', fondo: 3, lineas: ['Con tu', 'tarifa tienes'], pasos: ['Entrenamiento a medida', 'Entrenadores personales', 'Seguimiento personal', 'Reserva por la app']},
+    {pieza: {tipo: 'lista', fondo: 3, lineas: ['Con tu tarifa', 'tienes'], pasos: ['Entrenamiento a medida', 'Entrenadores personales', 'Seguimiento personal', 'Reserva por la app']},
      texto: 'Esto va incluido en las tarifas: entrenamientos individualizados, entrenadores personales en horario completo, seguimiento de tu progresión y reserva de entrenamientos.'},
-    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['Plan anual,', 'al mes'], filas: [['Hasta 4', '55 €'], ['Hasta 6', '65 €']]},
+    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['Plan anual,', 'al mes'], filas: [['Hasta 4', '55 €'], ['Hasta 6', '65 €']], detalle: 'Plan anual con matrícula gratis. También hay plan semestral y trimestral.'},
      texto: 'Plan anual con matrícula gratis. Hasta 4 sesiones a la semana, 55 € al mes (660 € en total). Hasta 6 sesiones, 65 € al mes (780 € en total). También hay plan semestral y trimestral.'},
     {pieza: {tipo: 'arco', fondo: 2, lineas: ['Sábados', 'también'], sub: ['Abrimos', 'por la mañana']},
      texto: 'Los sábados por la mañana también abrimos. Si entre semana no llegas, ese es tu rato. Los domingos cerramos.'}
@@ -179,7 +181,7 @@ const NEGOCIO = {
   // Por dónde empezaríamos
   mejoras: [
     ['La visita, con día y hora', 'Un botón en tu web para pedirla a cualquier hora, sin llamar. Enlazado desde Google y desde Instagram.'],
-    ['Un solo horario, en todas partes', 'El mismo en la portada, en Tarifas y en la ficha de Google.'],
+    ['Un solo horario, en\u00a0todas\u00a0partes', 'El mismo en la portada, en Tarifas y en la ficha de Google.'],
     ['La web, con candado y tarifas en texto', 'Que cargue por https y que los precios se puedan leer y buscar, además de verse en el cartel.'],
     ['Instagram con el nombre del gimnasio', 'Tu cartel de tarifas nombra @fitandfitgympamplona y la página de contacto enlaza otras dos cuentas. Enlazaríamos la del gimnasio, con publicaciones cada semana.'],
     ['Los tres mensajes automáticos', 'Los dejamos puestos en tu móvil, escritos con tu forma de hablar.']
@@ -259,6 +261,6 @@ const NEGOCIO = {
   }
 };
 </script>
-<script src="../regalo.js?v=4"></script>
+<script src="../regalo.js?v=8"></script>
 </body>
 </html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu regalo | Fat Click</title>
+<meta name="theme-color" content="#2B3BFF">
+<link rel="icon" href="../../assets/img/favicon.png?v=2" type="image/png">
+<link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/estilos.css?v=25">
+<link rel="stylesheet" href="../regalo.css?v=5">
+
+<!-- ====== MARCA DEL NEGOCIO: su logotipo real; colores del logotipo, suavizados por Fat Click (01/01/2027) ====== -->
+<style>
+:root{
+  --marca-1:#142A44; /* azul noche, a partir de su azul */
+  --marca-2:#52A25C; /* el verde de su logotipo, más sereno */
+  --marca-3:#D3E6D4; /* verde suave */
+  --marca-4:#F4F6EF; /* papel claro */
+  --marca-letra:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --marca-texto:Figtree,system-ui,sans-serif;
+}
+/* no publica horario: la web de la maqueta no enseña ese apartado */
+.w-donde{grid-template-columns:1fr}
+.w-donde>div:first-child{display:none}
+.rg-av svg{width:80%;height:80%}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Para ver tu regalo hace falta tener JavaScript activado en el navegador.</p></noscript>
+<div id="regalo"></div>
+
+<!-- ====== DATOS DEL NEGOCIO ====== -->
+<!-- Negocio real. Lo que se afirma está comprobado el 01/01/2027.
+     Fuentes: captacion-40/fichas-tanda-2/26-miriam-del-villar.md -->
+<script>
+const NEGOCIO = {
+  marcaPropia: true,
+  coloresSuavizados: true,
+  acabado: 2,
+  tipo: 'clinica',
+
+  nombre: 'Clínica del Pie Dra.\u00a0Miriam del\u00a0Villar',
+  nombreCorto: 'Del Villar',
+  oficio: 'clínica del pie',
+  ciudad: 'Pamplona',
+  rotuloAntes: 'CLÍNICA DEL PIE',
+  direccion: 'Calle Tafalla, 27, planta baja, Pamplona',
+  calle: 'Calle Tafalla',
+  numero: '27',
+  telefono: '948 24 33 72',
+  horario: 'Con cita previa',
+  dominio: 'podologoenpamplona.es',
+
+  colores: [
+    {nombre: 'Azul noche', uso: 'Fondos y texto'},
+    {nombre: 'Verde de la clínica', uso: 'El logotipo y los detalles'},
+    {nombre: 'Verde suave', uso: 'Fondos suaves'},
+    {nombre: 'Papel', uso: 'El fondo claro y las letras sobre azul'}
+  ],
+  letras: [
+    {nombre: 'Barlow Condensed', uso: 'Para los títulos y las frases cortas.',
+     archivo: '../letras/barlow-condensed.woff2', cursiva: '../letras/barlow-condensed-cursiva.woff2', pesos: '400 900'},
+    {nombre: 'Figtree', uso: 'Para los datos y los textos largos.'}
+  ],
+  // Foto real, de su propia web (origen en captacion-40/fichas/fotos-origen)
+  fotos: {local: 'fotos/01.jpg', web: 'fotos/01.jpg', sala: 'fotos/01.jpg', p1: 'fotos/01.jpg'},
+  simboloSVG: '<path fill="currentColor" fill-rule="evenodd" d="M81.6 35.7L81.4 35.8L81.4 36.2L81.5 36.5L81.8 36.5L82.1 36.6L82.3 36.4L82.5 36.1L82.5 35.9L82.4 35.7L82.1 35.6L81.9 35.5L81.6 35.7ZM20.4 35.7L20.2 35.8L20.2 36.2L20.3 36.5L20.6 36.5L20.9 36.6L21.1 36.4L21.3 36.1L21.2 35.9L21.2 35.7L20.9 35.6L20.7 35.5L20.4 35.7ZM79.1 31.4L78.7 31.8L78.7 32.1L78.7 32.4L79 32.7L79.3 33L79.7 33L80.1 33L80.4 32.7L80.6 32.4L80.6 32.1Q80.6 31.8 80.4 31.5L80.2 31.2L79.8 31.2L79.5 31.1L79.1 31.4ZM22.3 31.4L21.9 31.6L21.9 32L21.8 32.3L22.1 32.7L22.4 33L22.8 33L23.2 33L23.5 32.8L23.7 32.5L23.7 32.1Q23.7 31.8 23.6 31.6Q23.5 31.4 23.1 31.2L22.7 31.1L22.3 31.4ZM75.8 26.8L75.4 27.2L75.3 27.7L75.1 28.3L75.5 28.9L75.9 29.5L76.5 29.5L77 29.6L77.6 29.1L78.1 28.7L78.1 28.3L78.2 27.8L77.9 27.3L77.6 26.8L76.9 26.7L76.3 26.5L75.8 26.8ZM24.8 26.9L24.4 27.3L24.3 27.9L24.2 28.6L24.5 29L24.7 29.3L25.4 29.5L26 29.6L26.5 29.2L27 28.8L27.1 28.2L27.2 27.6L26.8 27.1L26.4 26.7L25.8 26.6L25.3 26.5L24.8 26.9ZM71 21.8Q70.4 22.2 70.2 22.5Q70 22.8 70 23.3Q69.9 23.7 70.3 24.4Q70.7 25.1 71 25.3Q71.4 25.5 72 25.5Q72.6 25.5 73.2 25.1Q73.7 24.6 73.9 24.4Q74 24.1 74 23.5L74 23L73.5 22.3L73 21.7L72.3 21.6L71.7 21.4L71 21.8ZM29.7 21.6Q29.3 21.7 29 22.1Q28.6 22.4 28.4 22.7Q28.3 23 28.3 23.5Q28.3 24 28.5 24.4Q28.7 24.7 29.1 25.1Q29.5 25.4 30.2 25.4L31 25.5L31.5 25.1Q32 24.7 32.2 24.4Q32.4 24 32.4 23.5Q32.4 23.1 31.9 22.4L31.4 21.7L30.7 21.6Q30 21.4 29.7 21.6ZM63.2 16.8Q62.6 17.1 62.3 17.4Q62 17.7 61.7 18.3Q61.5 18.9 61.5 19.4Q61.5 19.9 62 20.7Q62.5 21.6 63.1 21.9Q63.8 22.2 64.3 22.2Q64.9 22.2 65.4 22Q65.8 21.8 66.3 21.4Q66.7 20.9 66.9 20.5Q67.1 20.2 67.1 19.4Q67.1 18.6 66.9 18.2Q66.7 17.9 66.1 17.3Q65.6 16.8 64.7 16.7Q63.8 16.6 63.2 16.8ZM36.9 16.8Q36.4 17.1 36 17.5Q35.6 17.9 35.4 18.4Q35.2 18.9 35.2 19.5Q35.2 20 35.4 20.5Q35.6 20.9 36.2 21.4Q36.7 21.9 37.1 22.1Q37.4 22.2 37.9 22.2Q38.5 22.2 39 22Q39.4 21.8 39.9 21.4Q40.3 21 40.6 20.5Q40.8 19.9 40.8 19.3Q40.8 18.8 40.6 18.2Q40.3 17.7 39.9 17.3Q39.4 17 39 16.8Q38.5 16.6 38 16.6Q37.5 16.6 36.9 16.8ZM41 0.7Q38.6 1.1 36.4 1.8Q34.2 2.4 31.9 3.3Q29.6 4.2 27.4 5.4Q25.1 6.5 23 8Q20.8 9.4 19.1 10.8Q17.3 12.2 15.5 14Q13.6 15.8 12.1 17.6Q10.6 19.4 9.4 21.1Q8.2 22.8 6.2 26.4Q4.2 30 3.8 31.1Q3.3 32.1 2.4 35.3Q1.4 38.4 0.8 42.2Q0.3 45.9 0.2 48.3Q0.1 50.6 0.3 53.5Q0.5 56.4 0.9 58.7Q1.3 61.1 1.8 63.2Q2.4 65.3 3.3 67.7Q4.2 70 5.7 72.9Q7.3 75.8 8.9 78.1Q10.5 80.5 11.9 82.1Q13.3 83.8 15 85.5Q16.7 87.2 18.6 88.8Q20.4 90.3 23.3 92.2Q26.3 94.1 27.6 94.8Q29 95.5 31.3 96.5Q33.7 97.4 35.8 98.1Q38 98.7 40.1 99.2Q42.1 99.6 44.5 99.8Q46.9 100 50.1 100Q53.3 100 55.7 99.8Q58 99.6 60.4 99.1Q62.8 98.6 65.8 97.6Q68.9 96.6 71.2 95.5Q73.5 94.4 76.3 92.5Q79.2 90.7 81.7 88.6Q84.2 86.6 85.9 84.8Q87.6 83 89.4 80.8Q91.2 78.6 92.2 77Q93.2 75.4 94.5 73Q95.7 70.7 96.6 68.4Q97.4 66.2 98 64.3Q98.6 62.4 99.1 60Q99.6 57.7 99.7 56.4Q99.9 55.2 99.9 50Q99.9 44.8 99.7 43.6Q99.6 42.3 99 39.8Q98.5 37.2 97.5 34.3Q96.6 31.4 94.5 27.4Q92.5 23.3 90.5 20.7Q88.5 18.1 87.1 16.5Q85.7 14.9 84.4 13.6Q83 12.4 81.1 10.8Q79.2 9.3 77.1 7.9Q75 6.5 72.8 5.4Q70.5 4.2 68.1 3.3Q65.7 2.3 63.9 1.8Q62.1 1.3 58.8 0.7Q55.5 0.1 51.3 0.1Q47.1 0 45.2 0.1Q43.4 0.3 41 0.7ZM34.8 30.8Q37 29.7 38.4 29.4Q39.8 29.1 40.5 29.1Q41.2 29.1 41.7 29.3Q42.2 29.5 42.5 29.7Q42.9 30 43.3 30.7Q43.8 31.5 43.9 33Q44 34.4 43.4 36.9Q42.7 39.4 42.4 42.1Q42.1 44.8 42.1 46.3Q42.1 47.8 42.3 50Q42.6 52.2 43.2 54.3Q43.9 56.5 46.1 60.5Q48.3 64.5 49.1 66.1Q49.9 67.7 50.3 69Q50.8 70.3 51 70.5L51.3 70.7L51.5 70.3Q51.8 70 52 69.1Q52.3 68.1 53.4 65.9Q54.5 63.6 56.3 60.4Q58.2 57.1 58.9 54.7Q59.7 52.2 59.9 50.1Q60.2 48 60.1 45.5Q60.1 43 59.8 40.9Q59.4 38.9 58.9 36.8Q58.3 34.7 58.4 33.4Q58.4 32 58.8 31.2Q59.2 30.4 59.7 29.9Q60.2 29.5 60.6 29.3Q61 29.2 61.9 29.2Q62.8 29.2 63.9 29.5Q65.1 29.7 66.3 30.2Q67.6 30.7 68.4 31.2Q69.3 31.6 70.7 32.7Q72.1 33.7 73.7 35.4Q75.3 37.1 76.3 39Q77.4 40.8 77.9 42.5Q78.4 44.3 78.5 46.4Q78.6 48.5 78.3 50.2Q77.9 51.9 76.7 54.9Q75.5 57.9 73.9 60.7Q72.3 63.5 69.8 66.9Q67.3 70.3 65.4 72.1Q63.4 74 61.6 75Q59.8 76 58.5 76.5Q57.1 76.9 56.2 77Q55.4 77 54.5 76.8Q53.6 76.7 53 76.3Q52.4 76 51.9 75.4L51.4 74.9L51.1 74.9Q50.8 75 50.1 75.6Q49.4 76.3 48.4 76.6Q47.4 76.9 46.2 76.8Q44.9 76.8 43.6 76.3Q42.3 75.9 40.5 74.8Q38.6 73.7 37.3 72.5Q36 71.3 34.2 69.1Q32.4 67 30.5 64.2Q28.7 61.4 27 57.9Q25.3 54.5 24.6 52Q23.9 49.6 23.8 47.4Q23.7 45.2 24.2 43.1Q24.7 41.1 25.6 39.5Q26.4 37.9 27.2 36.8Q28.1 35.7 29.1 34.7Q30.1 33.7 31.3 32.8Q32.5 31.9 34.8 30.8ZM51.2 7.3Q54.6 7.4 58.2 8Q61.7 8.7 65.2 9.9Q68.6 11.1 71.6 12.7Q74.5 14.3 77.1 16.3Q79.7 18.2 82.8 21.6Q85.8 24.9 87.4 27Q89 29.2 89.5 30.2Q89.9 31.1 90.2 32.4Q90.6 33.7 90.6 34.7Q90.6 35.7 90.3 36.7Q90.1 37.6 89.7 38.3Q89.3 39 88.6 39.8Q87.9 40.6 87.2 41Q86.5 41.5 85.7 41.7Q84.8 42 83.8 42Q82.8 42 82.2 41.8Q81.6 41.7 80.6 41.1Q79.6 40.6 79.1 40.1Q78.6 39.5 76.4 36.1Q74.2 32.7 73.5 31.8Q72.8 30.9 71.2 29.3Q69.6 27.8 68 26.7Q66.3 25.5 64.5 24.6Q62.6 23.6 60.3 22.8Q57.9 21.9 55.6 21.6Q53.3 21.2 51.1 21.2Q49 21.2 47.6 21.4Q46.2 21.6 44.6 21.9Q43.1 22.3 41.6 22.9Q40.1 23.5 38 24.5Q36 25.5 33.4 27.5Q30.7 29.5 29.3 30.9Q27.9 32.4 26.7 34.1Q25.5 35.7 24.6 37.4Q23.6 39.2 23.1 40.4Q22.6 41.7 22 44.2Q21.4 46.7 21.4 49.7Q21.3 52.7 21.5 54.1Q21.7 55.6 22.2 57.5Q22.7 59.4 23.7 61.6Q24.6 63.8 26.4 66.3Q28.2 68.9 30.5 71Q32.9 73.2 34.2 74.1Q35.6 75 37.6 76Q39.7 77 42.3 77.9Q45 78.7 47.1 79Q49.1 79.2 51.7 79.1Q54.3 79.1 56.4 78.7Q58.4 78.3 60.1 77.7Q61.7 77.2 63.3 76.4Q64.9 75.6 66.2 74.9Q67.5 74.1 68.9 73Q70.3 71.9 71.7 70.5Q73.1 69.1 73.8 68.2Q74.5 67.3 76.5 63.9Q78.6 60.5 79.7 59.6Q80.9 58.7 82.1 58.3Q83.4 57.9 84.9 58.1Q86.5 58.3 87.7 59.1Q88.9 59.8 89.7 61Q90.6 62.1 90.8 63.1Q90.9 64 90.8 65.1Q90.7 66.2 90.2 67.5Q89.8 68.9 89.1 70.3Q88.4 71.7 87.4 73.2Q86.5 74.7 85.2 76.4Q83.9 78.1 81.3 80.6Q78.7 83.2 77.2 84.3Q75.6 85.5 73.9 86.5Q72.1 87.6 69.6 88.8Q67.1 89.9 63.9 90.9Q60.7 92 59.2 92.3Q57.7 92.6 55.4 92.9Q53.2 93.1 50.7 93.1Q48.2 93.1 46.3 92.9Q44.4 92.7 42 92.2Q39.7 91.7 38.1 91.2Q36.5 90.7 32.8 89Q29.1 87.2 27.6 86.3Q26 85.3 24.1 83.9Q22.2 82.4 19.5 79.7Q16.7 76.9 15.6 75.4Q14.4 73.9 13.3 72Q12.1 70.2 11.1 68Q10.1 65.8 9.2 63.3Q8.4 60.8 8 58.7Q7.5 56.5 7.3 54.7Q7.1 52.9 7.1 50.3Q7.1 47.6 7.3 46.3Q7.4 45 7.7 43.2Q8 41.5 8.8 38.8Q9.6 36.2 10.4 34.2Q11.2 32.3 12.2 30.4Q13.3 28.6 14.2 27.1Q15.2 25.6 16.8 23.7Q18.4 21.7 20.2 19.9Q21.9 18.1 23.5 16.8Q25 15.6 26.8 14.3Q28.6 13.1 30.6 12.1Q32.7 11 34.6 10.2Q36.5 9.4 38.5 8.9Q40.6 8.3 44.2 7.8Q47.8 7.3 51.2 7.3Z"/>',
+
+  usuario: 'podologa_miriamdelvillar',
+  categoria: 'Clínica de podología',
+  bio: [
+    'Clínica del pie en Pamplona.',
+    'Calle Tafalla, 27, planta baja.',
+    'Pide cita en el 948 24 33 72.'
+  ],
+  destacadas: [
+    {nombre: 'Cita', dibujo: 'calendario'},
+    {nombre: 'Servicios', dibujo: 'agenda'},
+    {nombre: 'Horario', dibujo: 'reloj'},
+    {nombre: 'Pisada', dibujo: 'pulso'},
+    {nombre: 'Dónde', dibujo: 'pin'}
+  ],
+  historia: {
+    lineas: ['Pide', 'tu cita'],
+    filas: [['Teléfono', '948 24 33 72'], ['Dónde', 'Calle Tafalla, 27']],
+    boton: 'Pedir cita',
+    pie: 'Una historia con cómo pedir cita.'
+  },
+  reel: {
+    lineas: ['Así se llega', 'a la clínica'],
+    pie: 'El camino hasta Calle Tafalla, 27.'
+  },
+
+  google: {
+    busqueda: 'podólogo en Pamplona',
+    categoria: 'Clínica de podología en Pamplona',
+    estado: ['Con cita previa', ''],
+    descripcion: 'Clínica del pie en Pamplona, en Calle Tafalla, 27. Quiropodia, estudio de la pisada, plantillas y ortesis a medida y cirugía del pie. Cita previa en el 948 24 33 72.',
+    servicios: [
+      ['Quiropodia', 'Cuidado de las uñas y la piel del pie.'],
+      ['Estudio de la pisada', 'En estática y en dinámica.'],
+      ['Plantillas y ortesis', 'A medida.'],
+      ['Cirugía del pie', 'De mínima incisión.']
+    ],
+    cambios: [
+      'El botón «Reservar», para pedir cita desde la propia ficha, en lugar de un enlace a la portada.',
+      'Los cuatro servicios, cada uno con su explicación.',
+      'Una descripción escrita para quien busca podólogo en Pamplona y todavía no te conoce.',
+      'El horario, día por día, cuando nos lo confirmes.',
+      'Una publicación cada semana.'
+    ]
+  },
+
+  web: {
+    titular: ['Podología en Pamplona,', 'con cita previa'],
+    sub: 'En Calle Tafalla, 27. Elige día y hora para tu cita.',
+    tituloServicios: 'Servicios',
+    servicios: [
+      ['Quiropodia', 'Uñas y piel del pie.'],
+      ['Estudio de la pisada', 'En estática y en dinámica.'],
+      ['Plantillas y ortesis', 'A medida.']
+    ]
+  },
+  reserva: {
+    servicio: 'Primera cita',
+    dias: [['lun', '18'], ['mar', '19'], ['mié', '20'], ['jue', '21'], ['vie', '22']],
+    diasLargos: ['Lunes 18', 'Martes 19', 'Miércoles 20', 'Jueves 21', 'Viernes 22'],
+    dia: 1,
+    horas: ['10:00', '11:00', '12:00', '16:00', '17:00', '18:00'],
+    ocupadas: ['11:00'],
+    hora: '17:00'
+  },
+
+  mensajes: [
+    {titulo: 'Fuera de horario',
+     sale: 'Sale cuando te escriben y no hay nadie para contestar.',
+     cuando: 'Domingo', hora: '20:15',
+     cliente: 'Hola, quería pedir cita para esta semana.',
+     respuesta: 'Hola, gracias por escribir a la Clínica del Pie Dra. Miriam del Villar. Dinos qué día te viene bien y si prefieres mañana o tarde, y te confirmamos la hora.'},
+    {titulo: 'Recordatorio de la cita',
+     sale: 'Sale el día antes, a la hora que tú elijas.',
+     cuando: 'Lunes', hora: '18:00',
+     respuesta: 'Hola, Marta. Te recordamos tu cita de mañana, martes 19, a las 17:00, en Calle Tafalla, 27, planta baja. Si no puedes venir, contesta a este mensaje.'},
+    {titulo: 'Cambio de cita',
+     sale: 'Sale cuando un paciente avisa de que no puede ir.',
+     cuando: 'Martes', hora: '9:30', icono: 'reloj',
+     cliente: 'Hola, hoy no puedo ir a la cita.',
+     respuesta: 'Hola, Marta. Sin problema. Tenemos el miércoles 20 a las 11:00 o el jueves 21 a las 17:00. Dinos cuál te viene mejor.'}
+  ],
+  fraseMensajes: 'Tres mensajes escritos una vez, con tu forma de hablar, mientras tú estás con un paciente.',
+
+  mes: {nombre: 'Febrero', numero: 2, anio: 2027, desde: 2},
+
+  publicaciones: [
+    {pieza: {tipo: 'titular', fondo: 1, lineas: ['Cita', 'previa'], sub: '948 24 33 72'},
+     texto: 'Atendemos con cita previa. Llama al 948 24 33 72. Estamos en Calle Tafalla, 27, planta baja, en Pamplona.'},
+    {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Qué es', 'una quiropodia?']},
+     texto: 'La quiropodia es el servicio de podología que se ocupa de las uñas y la piel de los pies. Incluye un estudio del pie para valorar qué conviene en cada caso.'},
+    {pieza: {tipo: 'dato', fondo: 2, numero: '4', unidad: 'servicios', lineas: ['para tus pies,', 'en Pamplona']},
+     texto: 'Cuatro servicios: quiropodia, estudio de la pisada, plantillas y ortesis a medida y cirugía del pie.'},
+    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«¿Dónde', 'estáis?»'], remate: ['En Calle Tafalla, 27,', 'planta baja.']},
+     texto: '«¿Dónde estáis?» En Calle Tafalla, 27, planta baja, 31003 Pamplona. Para pedir cita, 948 24 33 72.'},
+    {pieza: {tipo: 'foto', foto: 'p1', fondo: 1, lineas: ['Plantillas', 'a medida'], sub: 'Calle Tafalla, 27'},
+     texto: 'Hacemos plantillas y ortesis a medida. Antes analizamos tu pisada y tu huella plantar.'},
+    {pieza: {tipo: 'lista', fondo: 3, lineas: ['Un estudio', 'de pisada'], pasos: ['Entrevista y exploración', 'Huella en estática', 'Pisada en marcha', 'Qué te proponemos']},
+     texto: 'Así es un estudio de la pisada: entrevista y exploración, análisis de la huella en estática, análisis de la pisada en marcha y, al final, te explicamos lo que hemos visto.'},
+    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['Pide', 'tu cita'], filas: [['Teléfono', '948 24 33 72'], ['Dirección', 'Tafalla, 27']]},
+     texto: 'Para pedir cita, llama al 948 24 33 72. La clínica está en Calle Tafalla, 27, planta baja.'},
+    {pieza: {tipo: 'arco', fondo: 2, lineas: ['Para todas', 'las edades'], sub: ['Estudio', 'de la pisada']},
+     texto: 'Hacemos el estudio de la pisada a deportistas, niños, adolescentes, adultos y personas mayores.'}
+  ],
+
+  mejoras: [
+    ['La cita, con día y hora', 'Un botón en «Pedir Cita» para pedir día y hora a cualquier hora, además del teléfono.'],
+    ['La ficha de Google', 'El botón de reserva apuntando a la cita, los cuatro servicios y una publicación cada semana.'],
+    ['El horario, por escrito', 'En la web, sin tener que ir a Instagram o a Google.'],
+    ['Los tres mensajes automáticos', 'Los dejamos puestos en tu móvil, escritos con tu forma de hablar.'],
+    ['Instagram, con la cita a mano', 'La biografía y las destacadas con el teléfono, los servicios y el botón para pedir cita.']
+  ],
+
+  visto: {
+    fecha: '1 de enero de 2027',
+    intro: 'Hemos mirado tu web, tu ficha de Google y tu Instagram como lo haría alguien que busca podólogo en Pamplona y todavía no te conoce.',
+    bien: [
+      'Tu Instagram está activo: la última publicación que vimos es del 22 de diciembre de 2026.',
+      'La web tiene una página para cada servicio y un blog.',
+      'La dirección y el teléfono coinciden en tu web y en tu ficha de Google.'
+    ],
+    escapa: [
+      {titulo: '«Pedir Cita» no deja pedirla',
+       hecho: 'El 1 de enero de 2027, la página «Pedir Cita» daba el teléfono 948 24 33 72 y no tenía formulario ni agenda.',
+       arreglo: 'Un botón para pedir día y hora a cualquier hora.'},
+      {titulo: 'El horario no está escrito en la web',
+       hecho: 'Ni la portada ni «Pedir Cita» publican a qué hora abres. Quien entra en la web no sabe cuándo llamar.',
+       arreglo: 'El horario por escrito, junto al teléfono.'},
+      {titulo: 'No hay ningún precio publicado',
+       hecho: 'Ninguna de las 4 páginas de servicios da un precio, tampoco orientativo.',
+       arreglo: 'Si te encaja, el precio de la primera cita por escrito.'}
+    ]
+  },
+
+  // Nuestra propuesta
+  propuesta: {
+    titulo: ['Te lo llevamos', 'todo nosotros.'],
+    texto: 'Lo que has visto en esta página, puesto en marcha y al día todos los meses: la petición de cita, la ficha de Google y las publicaciones. Tú te dedicas a tus pacientes.',
+    pack: 'Pro',
+    cuota: '299 €/mes',
+    alta: '790 €',
+    altaAntes: '1.100 €',
+    hasta: '31 de enero',
+    incluye: [
+      'Web de hasta 6 páginas, con reservas',
+      'Ficha de Google y posicionamiento en tu zona',
+      '12 publicaciones al mes en 2 redes, 4 de ellas vídeos',
+      'Reservas 24 h',
+      'Panel de citas, clientes y solicitudes',
+      'Estrategia e informe mensual'
+    ],
+    garantias: ['Sin permanencia', 'Todo queda a tu nombre', 'Lo ves antes de pagar'],
+    boton: {texto: 'Quiero que me lo llevéis', enlace: '../../contacto.html'},
+    boton2: {texto: 'Ver packs y precios', enlace: '../../precios.html'}
+  },
+
+  textos: {
+    pasoHoraSub: 'Horas de ejemplo',
+    google: 'Es lo primero que ve quien busca podólogo en Pamplona. Así la dejaríamos.',
+    reservar: 'Pedir cita',
+    paraReservar: 'pedir cita',
+    elige: 'día y hora',
+    pasoHora: 'Elige la hora',
+    cartel: ['Con cita previa.', '948 24 33 72']
+  }
+};
+</script>
+<script src="../regalo.js?v=8"></script>
+</body>
+</html>

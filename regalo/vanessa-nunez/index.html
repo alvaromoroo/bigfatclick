@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu regalo | Fat Click</title>
+<meta name="theme-color" content="#2B3BFF">
+<link rel="icon" href="../../assets/img/favicon.png?v=2" type="image/png">
+<link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/estilos.css?v=25">
+<link rel="stylesheet" href="../regalo.css?v=5">
+
+<!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (01/01/2027) ====== -->
+<style>
+:root{
+  --marca-1:#3A2B2D; /* marrón rosado muy oscuro, en lugar del gris */
+  --marca-2:#CC8A87; /* el rosa de su logotipo, más sereno */
+  --marca-3:#F0DAD6; /* rosa suave */
+  --marca-4:#FAF5F1; /* papel crema */
+  --marca-letra:'Playfair Display',Georgia,'Times New Roman',serif;
+  --marca-texto:Figtree,system-ui,sans-serif;
+}
+.rp-dias{grid-template-columns:repeat(4,1fr)} /* cuatro días: de lunes a jueves */
+.w-donde{grid-template-columns:1fr}
+.w-donde>div:first-child{display:none} /* su web no publica horario: sin ese rótulo vacío */
+/* la marca, más grande en la foto de perfil */
+.rg-av svg{width:80%;height:80%}
+.rg-lg.h svg{width:2.3em;height:2.3em;margin:-.66em 0}
+.rg-lg:not(.h) svg{width:1.5em;height:1.5em;margin:-.44em 0 -.3em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Para ver tu regalo hace falta tener JavaScript activado en el navegador.</p></noscript>
+<div id="regalo"></div>
+
+<!-- ====== DATOS DEL NEGOCIO ====== -->
+<!-- Negocio real. Lo que se afirma está en la ficha, comprobada el 01/01/2027.
+     Fuentes: captacion-40/fichas-tanda-2/30-vanessa-nunez.md -->
+<script>
+const NEGOCIO = {
+  marcaPropia: true,
+  coloresSuavizados: true,
+  acabado: 2,
+  tipo: 'clinica',
+
+  nombre: 'Vanessa Núñez Fisioterapia',
+  nombreCorto: 'Vanessa Núñez',
+  oficio: 'fisioterapia',
+  ciudad: 'Pamplona',
+  rotuloAntes: 'FISIOTERAPIA',
+  direccion: 'C. María Lacunza, 7, bajo, Pamplona',
+  calle: 'María Lacunza',
+  numero: '7',
+  telefono: '660 33 56 68',
+  horario: 'Con cita previa',
+  dominio: 'fisiovanesanunez.es',
+
+  colores: [
+    {nombre: 'Marrón rosado', uso: 'Fondos y texto'},
+    {nombre: 'Rosa', uso: 'El logotipo y los detalles'},
+    {nombre: 'Rosa claro', uso: 'Fondos suaves'},
+    {nombre: 'Crema', uso: 'El papel y las letras sobre el oscuro'}
+  ],
+  letras: [
+    {nombre: 'Playfair Display', uso: 'Para los títulos y las frases cortas.',
+     archivo: '../letras/playfair.woff2', cursiva: '../letras/playfair-cursiva.woff2', pesos: '400 900'},
+    {nombre: 'Figtree', uso: 'Para la dirección, los datos y los textos largos.'}
+  ],
+  simboloSVG: '<path fill="currentColor" fill-rule="evenodd" d="M83.3 56.9L82.8 57.3L82.7 57.9L82.6 58.4L83 58.9L83.3 59.4L83.9 59.5L84.4 59.7L84.9 59.4Q85.3 59.1 85.6 58.6L85.8 58L85.4 57.4L85 56.8L84.4 56.6L83.9 56.5L83.3 56.9ZM31.8 54Q31.3 54.2 30.9 54.5Q30.5 54.9 30.3 55.4Q30 55.9 30 56.5Q30 57.2 30.2 57.6Q30.3 58 30.7 58.4Q31.1 58.8 31.5 59Q31.9 59.1 32.6 59.1Q33.2 59.1 33.7 58.9Q34.2 58.6 34.6 58.2Q34.9 57.8 35.1 57Q35.2 56.1 35 55.6Q34.8 55.1 34.5 54.7Q34.1 54.4 33.6 54.1Q33 53.9 32.6 53.9Q32.2 53.9 31.8 54ZM23 52.8Q22.2 53.2 22 53.6Q21.8 53.9 21.8 54.4Q21.8 54.9 21.9 55.3Q22 55.7 22.3 56Q22.7 56.4 23.1 56.6Q23.6 56.8 24 56.8Q24.4 56.8 24.8 56.6Q25.2 56.5 25.5 56.2Q25.8 55.9 26 55.5Q26.2 55.1 26.2 54.6Q26.2 54.2 25.8 53.5L25.4 52.8L24.6 52.6L23.7 52.3L23 52.8ZM77.5 52.4Q77.2 52.5 76.8 53Q76.5 53.4 76.3 53.8Q76.2 54.2 76.2 54.7Q76.3 55.3 76.5 55.7Q76.8 56.2 77.2 56.5Q77.5 56.8 78.4 56.9Q79.2 57 79.6 56.8Q80.1 56.5 80.4 56.1Q80.8 55.7 80.9 55.3Q81.1 54.9 81 54.4Q81 54 80.8 53.5Q80.5 53 80.1 52.7Q79.7 52.3 78.8 52.3Q77.9 52.2 77.5 52.4ZM40.3 52.1Q39.6 52.3 39.1 52.8Q38.6 53.4 38.4 53.9Q38.1 54.5 38.1 55.2Q38.1 55.9 38.3 56.4Q38.4 56.8 38.8 57.4Q39.3 57.9 39.9 58.2Q40.5 58.6 41.1 58.6Q41.8 58.7 42.5 58.5Q43.2 58.3 43.8 57.8Q44.3 57.4 44.6 56.8Q44.8 56.2 44.9 55.5Q45 54.9 44.8 54.3Q44.6 53.7 44.2 53.1Q43.7 52.5 43 52.2Q42.3 51.9 41.7 51.8Q41 51.8 40.3 52.1ZM17.7 49.8L17.1 50.2L16.9 50.8Q16.8 51.4 16.9 51.8Q17.1 52.3 17.3 52.5Q17.6 52.7 18.2 52.9L18.8 53.1L19.4 52.7Q20.1 52.3 20.3 52Q20.4 51.6 20.4 51.2Q20.4 50.8 20.3 50.5Q20.1 50.1 19.8 49.9Q19.5 49.6 18.9 49.5L18.2 49.4L17.7 49.8ZM69.8 48.8Q69.3 49 69 49.4Q68.6 49.7 68.3 50.2Q68 50.7 68 51.3Q68 51.9 68.1 52.4Q68.3 52.9 68.8 53.4Q69.2 53.8 69.8 54.1Q70.4 54.3 70.8 54.3Q71.3 54.3 72 54Q72.7 53.7 73 53.3Q73.3 53 73.4 52.5Q73.6 52.1 73.6 51.4Q73.6 50.8 73.3 50.2Q73 49.6 72.6 49.3Q72.2 48.9 71.3 48.8Q70.4 48.7 69.8 48.8ZM50.1 48.8Q49.3 49.1 48.6 49.6Q48 50.2 47.7 50.8Q47.4 51.5 47.3 52.5Q47.2 53.4 47.4 54.2Q47.6 55.1 48.2 55.7Q48.8 56.4 49.2 56.7Q49.6 57 50.7 57.2Q51.8 57.4 52.8 57.1Q53.9 56.8 54.5 56.3Q55.1 55.7 55.5 55Q55.9 54.2 56 53.2Q56 52.3 55.8 51.5Q55.5 50.6 54.8 49.9Q54.1 49.2 53.3 48.8Q52.6 48.5 51.8 48.5Q50.9 48.5 50.1 48.8ZM60.8 47.8Q60.2 47.9 59.6 48.4Q59 48.8 58.6 49.5Q58.3 50.1 58.2 50.9Q58.2 51.7 58.4 52.2Q58.5 52.7 59 53.3Q59.4 53.8 59.8 54Q60.2 54.3 61 54.4Q61.7 54.6 62.5 54.4Q63.3 54.2 63.9 53.7Q64.5 53.2 64.8 52.4Q65.1 51.6 65.1 51.1Q65.1 50.6 64.9 50Q64.7 49.4 64.3 49Q64 48.5 63.5 48.2Q63 47.9 62.2 47.8Q61.4 47.7 60.8 47.8ZM13.7 46.6L13.3 46.9L13.2 47.6L13.2 48.2L13.4 48.5L13.6 48.8L14.2 48.9L14.7 49L15.1 48.7L15.5 48.5L15.6 48L15.7 47.5L15.5 47L15.3 46.6L14.7 46.5L14.1 46.4L13.7 46.6ZM44.8 6.6Q42.7 6.8 39.6 7.5Q36.4 8.2 33.6 9.3Q30.9 10.4 28.4 11.8Q25.9 13.1 24.1 14.5Q22.2 15.8 21 16.8Q19.8 17.8 17.3 20.5Q14.9 23.2 13.1 25.8Q11.3 28.5 9.5 32.4Q7.7 36.3 7.6 36.4Q7.4 36.5 5.9 36.4Q4.4 36.3 2.3 35.9L0.1 35.5L0.1 35.7L0 35.8L1 37.3Q2 38.8 2.8 39.7Q3.6 40.6 4.9 41.7L6.2 42.8L5.9 46.9Q5.6 51.1 5.9 53.9Q6.2 56.8 6.8 59.4Q7.3 62.1 8.2 64.5Q9 66.9 10.1 69.2Q11.3 71.5 12.4 73.2Q13.5 75 15 76.9Q16.4 78.7 18.1 80.5Q19.8 82.2 21.9 83.9Q24.1 85.7 25.8 86.8Q27.5 87.9 30.3 89.2Q33 90.5 35.3 91.3Q37.7 92.1 40.6 92.7Q43.6 93.3 45.2 93.5Q46.8 93.6 49.4 93.6Q52 93.6 53.9 93.4Q55.8 93.2 59.2 92.5Q62.6 91.7 65.3 90.6Q68.1 89.5 70.3 88.3Q72.5 87.1 74.9 85.4Q77.3 83.7 79.2 81.9Q81.2 80 82.6 78.4Q84 76.8 85.6 74.4Q87.2 71.9 87.5 71.7Q87.8 71.5 88.9 71.3Q90 71.2 91.7 71.2Q93.4 71.2 95.7 71.5Q98 71.7 98.8 71.9L99.7 72.2L99.8 71.9L100 71.7L100 71.1Q100 70.5 99.4 69.6Q98.8 68.8 97.7 67.6Q96.6 66.5 95.5 65.7Q94.4 64.9 93 64.2Q91.6 63.5 91.4 63.3L91.2 63.1L91.8 60.6Q92.4 58 92.7 55.1Q93.1 52.1 93.1 50Q93.1 47.9 92.7 44.9Q92.4 42 91.8 39.6Q91.2 37.2 90.2 34.4Q89.1 31.6 87.9 29.3Q86.6 27 84.9 24.6Q83.2 22.2 81 19.9Q78.8 17.6 77.4 16.5Q76 15.3 73.7 13.8Q71.4 12.2 69.1 11.1Q66.8 9.9 63.8 8.9Q60.9 7.8 58.3 7.3Q55.8 6.8 53.9 6.6Q52 6.4 49.4 6.4Q46.8 6.4 44.8 6.6ZM49.4 12Q50.9 12 53.5 12.3Q56.1 12.7 58.2 13.2Q60.4 13.7 61.8 14.2Q63.3 14.7 65.3 15.6Q67.2 16.5 68.7 17.4Q70.2 18.3 71.4 19.1Q72.6 20 74.2 21.3Q75.7 22.7 77 24.1Q78.3 25.4 79.5 27Q80.7 28.6 81.9 30.4Q83 32.3 83.8 34Q84.6 35.7 85.2 37.6Q85.9 39.4 86.3 40.9Q86.6 42.5 87 46Q87.4 49.5 87.2 52.3Q87 55.2 86.8 56.5Q86.6 57.9 86 59.8Q85.5 61.7 85.2 62L84.9 62.2L82.4 62.2Q79.9 62.2 78.2 62.4Q76.5 62.6 72.5 63.3Q68.6 63.9 67.3 64Q65.9 64 64.8 63.8Q63.6 63.6 60.8 62.7Q58 61.8 56.8 61.8Q55.6 61.8 55.3 62.1Q55 62.3 54.8 62.7Q54.6 63.1 54.7 63.8L54.8 64.4L55.6 65.1Q56.4 65.8 58 66.5L59.6 67.3L59.4 67.4L59.3 67.6L58.5 67.6Q57.7 67.7 56.3 67.5Q54.8 67.3 53.1 66.7Q51.4 66.2 49.7 65.3Q48 64.4 45.3 62.7Q42.6 61 42.1 61Q41.5 60.9 41.1 61.1Q40.8 61.3 40.6 61.6Q40.5 61.8 40.5 62.3Q40.5 62.7 40.8 63.3Q41 63.9 41.7 64.8Q42.3 65.7 44 67.3Q45.7 68.9 47.4 70.2Q49.2 71.5 50.5 72.2Q51.8 73 53.1 73.6Q54.5 74.3 56.1 74.8Q57.7 75.3 59.2 75.6Q60.7 75.9 62.4 75.9Q64.2 75.9 66.2 75.6Q68.2 75.3 73.3 74.2Q78.4 73 78.8 73L79.2 73.1L79.1 73.4Q79 73.6 78.4 74.4Q77.8 75.1 75.9 77Q74 78.9 72.4 80.1Q70.7 81.4 69 82.4Q67.2 83.5 65.3 84.4Q63.3 85.3 61.2 86Q59.2 86.7 57.2 87.1Q55.3 87.5 53.1 87.7Q50.9 88 49.4 88Q47.8 88 45.6 87.7Q43.5 87.5 41.7 87.1Q39.8 86.7 38.3 86.3Q36.8 85.8 34.8 85Q32.8 84.2 31.2 83.2Q29.5 82.3 26.8 80.3Q24.2 78.3 23 77.2Q21.8 76.1 20.5 74.5Q19.1 72.9 17.9 71Q16.6 69.2 15.7 67.4Q14.8 65.6 13.7 62.8Q12.7 59.9 12.2 57.5Q11.7 55.2 11.6 53.8Q11.5 52.3 11.5 49.2Q11.6 46.1 11.7 45.8L11.8 45.4L12 45.3L12.2 45.1L14.3 45.4Q16.4 45.6 19 45.6Q21.5 45.5 26.8 44.6Q32 43.8 34 43.8Q35.9 43.7 39.3 44.7Q42.7 45.7 43.3 45.8Q44 45.9 44.8 45.8L45.6 45.7L46 45.1Q46.4 44.6 46.4 44.2Q46.5 43.8 46.3 43.4Q46.2 43 45.4 42.4Q44.6 41.8 43.1 41.1L41.6 40.5L41.5 40.4L41.5 40.2L41.8 40.1Q42.1 39.9 44.1 40.1Q46 40.3 47.9 40.8Q49.7 41.4 54.2 44Q58.8 46.6 59.3 46.6L59.8 46.6L60.1 46.3L60.5 46L60.6 45.4Q60.7 44.9 60.1 43.8Q59.5 42.8 57.8 41Q56.1 39.2 55.1 38.4Q54.1 37.6 52.3 36.5Q50.5 35.3 49 34.5Q47.5 33.8 45.2 33Q42.9 32.2 41.5 32Q40 31.7 37.3 31.9Q34.7 32.1 26.1 34Q17.5 35.9 16 36L14.6 36.2L14.5 36.1L14.3 35.9L14.3 35.7Q14.3 35.4 15.2 33.6Q16 31.9 17.7 29.4Q19.3 26.8 21.2 24.8Q23.1 22.7 25.3 20.9Q27.5 19 30.1 17.5Q32.7 15.9 34.7 15.1Q36.8 14.2 39.7 13.4Q42.7 12.7 45.2 12.3Q47.8 12 49.4 12Z"/>',
+
+  // Instagram
+  usuario: 'fisioterapiavanessa',
+  categoria: 'Fisioterapia y osteopatía',
+  bio: [
+    'Fisioterapia y osteopatía en Soto Lezkairu, Pamplona.',
+    'Centro Sanitario Lakunza, C. María Lacunza, 7, bajo.',
+    'Cita previa: 660 33 56 68.'
+  ],
+  destacadas: [
+    {nombre: 'Cita', dibujo: 'calendario'},
+    {nombre: 'Servicios', dibujo: 'agenda'},
+    {nombre: 'Osteopatía', dibujo: 'pulso'},
+    {nombre: 'Bruxismo', dibujo: 'cruz'},
+    {nombre: 'Dónde', dibujo: 'pin'}
+  ],
+  historia: {
+    lineas: ['Pide', 'tu cita'],
+    filas: [['Teléfono', '660 33 56 68'], ['Barrio', 'Soto Lezkairu']],
+    boton: 'Pedir cita',
+    pie: 'Una historia con la forma de pedir cita.'
+  },
+  reel: {
+    lineas: ['Cómo llegar', 'a la consulta'],
+    pie: 'Dónde está la consulta, en Soto Lezkairu.'
+  },
+
+  // Ficha de Google
+  google: {
+    busqueda: 'fisioterapia en Pamplona',
+    categoria: 'Fisioterapeuta en Pamplona',
+    estado: ['Con cita previa', ''],
+    descripcion: 'Consulta de fisioterapia y osteopatía en Soto Lezkairu, Pamplona, en el Centro Sanitario Lakunza. Sesiones individualizadas de fisioterapia, osteopatía, rehabilitación, disfunción de ATM y bruxismo, y fisioterapia deportiva y preventiva. Con cita previa en el 660 33 56 68.',
+    servicios: [
+      ['Fisioterapia', 'Sesiones individualizadas, también deportiva y preventiva.'],
+      ['Osteopatía', 'Estructural, craneal y visceral.'],
+      ['ATM y bruxismo', 'Disfunción temporomandibular y bruxismo.']
+    ],
+    cambios: [
+      'El botón «Reservar», para elegir día y hora desde la propia ficha.',
+      'Cada servicio, con su nombre, en el apartado de servicios.',
+      'Una descripción escrita para quien busca fisioterapia en Pamplona y todavía no te conoce.',
+      'Fotos de la consulta.',
+      'Una publicación cada semana.'
+    ]
+  },
+
+  // Web
+  web: {
+    titular: ['Fisioterapia', 'y osteopatía', 'en Soto Lezkairu'],
+    sub: 'Sesiones individualizadas, con cita previa.',
+    tituloServicios: 'Servicios',
+    servicios: [
+      ['Fisioterapia', 'También deportiva y preventiva.'],
+      ['Osteopatía', 'Estructural, craneal y visceral.'],
+      ['ATM y bruxismo', 'Disfunción temporomandibular y bruxismo.']
+    ]
+  },
+  // Su web no publica horario: las horas son de ejemplo
+  reserva: {
+    servicio: 'Cita de fisioterapia',
+    dias: [['lun', '18'], ['mar', '19'], ['mié', '20'], ['jue', '21']],
+    diasLargos: ['Lunes 18', 'Martes 19', 'Miércoles 20', 'Jueves 21'],
+    dia: 1,
+    horas: ['10:00', '11:00', '12:00', '16:00', '17:00', '18:00'],
+    ocupadas: ['17:00'],
+    hora: '18:00'
+  },
+
+  // Los 3 mensajes automáticos
+  mensajes: [
+    {titulo: 'Fuera de horario',
+     sale: 'Sale cuando te escriben y no puedes contestar.',
+     cuando: 'Domingo', hora: '20:15',
+     cliente: 'Hola, ¿puedo pedir cita para esta semana?',
+     respuesta: 'Hola, gracias por escribir. Dime qué día y a qué hora te viene bien y te confirmo la cita.'},
+    {titulo: 'Recordatorio de la cita',
+     sale: 'Sale el día antes, a la hora que tú elijas.',
+     cuando: 'Lunes', hora: '18:00',
+     respuesta: 'Hola, Lucía. Te recuerdo tu cita de mañana, martes 19, a las 18:00, en C. María Lacunza, 7, bajo. Si no puedes venir, contesta a este mensaje y buscamos otra hora.'},
+    {titulo: 'Cambio de cita',
+     sale: 'Sale cuando un paciente avisa de que no puede ir.',
+     cuando: 'Martes', hora: '9:30', icono: 'calendario',
+     cliente: 'Hola, hoy no puedo ir. ¿Se puede cambiar?',
+     respuesta: 'Hola, claro. Tengo libre el miércoles 20 a las 11:00 o el jueves 21 a las 16:00. Dime cuál prefieres y queda cambiada.'}
+  ],
+  fraseMensajes: 'Tres mensajes que salen solos. Se escriben una vez, con tu forma de hablar, y tú sigues con tu paciente.',
+
+  mes: {nombre: 'Febrero', numero: 2, anio: 2027, desde: 2},
+
+  // 8 publicaciones: todo lo que dicen sale de su web
+  publicaciones: [
+    {pieza: {detalle: 'En el Centro Sanitario Lakunza. Sesiones individualizadas, con cita previa en el 660 33 56 68.', tipo: 'titular', fondo: 1, lineas: ['Fisioterapia', 'y osteopatía'], sub: 'En Soto Lezkairu, Pamplona'},
+     texto: 'Consulta de fisioterapia y osteopatía en Soto Lezkairu, en el Centro Sanitario Lakunza. Las sesiones son individualizadas y se piden con cita previa en el 660 33 56 68.'},
+    {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Dónde está', 'la consulta?']},
+     texto: 'En el Centro Sanitario Lakunza, C. María Lacunza, 7, bajo, en Soto Lezkairu, Pamplona.'},
+    {pieza: {detalle: 'Estructural, craneal y visceral.', tipo: 'dato', fondo: 2, numero: '3', unidad: 'tipos', lineas: ['de osteopatía', 'en la consulta']},
+     texto: 'En la consulta se trabaja con tres tipos de osteopatía: estructural, craneal y visceral.'},
+    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«¿Cómo', 'pido cita?»'], remate: ['Por teléfono o WhatsApp,', 'en el 660 33 56 68,', 'o por correo.']},
+     texto: 'Para pedir cita, llama o escribe por WhatsApp al 660 33 56 68, o escribe a info@fisiovanesanunez.es.'},
+    {pieza: {detalle: 'De fisioterapia y de osteopatía, individualizadas y personalizadas.', tipo: 'simbolo', fondo: 1, lineas: ['Sesiones', 'individuales'], sub: 'Con cita previa'},
+     texto: 'Las sesiones de fisioterapia y osteopatía son individualizadas y personalizadas.'},
+    {pieza: {tipo: 'lista', fondo: 3, lineas: ['Qué hacemos', 'en la consulta'], pasos: ['Fisioterapia', 'Osteopatía', 'ATM y bruxismo', 'Fisioterapia deportiva']},
+     texto: 'En la consulta: fisioterapia, osteopatía, disfunción de ATM y bruxismo, y fisioterapia deportiva y preventiva. Con cita previa en el 660 33 56 68.'},
+    {pieza: {detalle: 'C. María Lacunza, 7, bajo, 31006 Pamplona.', tipo: 'tabla', fondo: 4, lineas: ['Dónde', 'estamos'], filas: [['Centro', 'Lakunza'], ['Barrio', 'Lezkairu'], ['Número', '7, bajo']]},
+     texto: 'Centro Sanitario Lakunza, Soto Lezkairu. C. María Lacunza, 7, bajo, 31006 Pamplona.'},
+    {pieza: {tipo: 'arco', fondo: 2, lineas: ['Bruxismo', 'y ATM'], sub: ['Entre los servicios', 'de la consulta']},
+     texto: 'La disfunción de ATM y el bruxismo están entre los servicios de la consulta. Pide cita en el 660 33 56 68.'}
+  ],
+
+  // Por dónde empezaríamos
+  mejoras: [
+    ['La cita, con día y hora', 'Un botón en tu web para elegir día y hora, sin tener que llamar. Enlazado desde Google y desde Instagram.'],
+    ['El teléfono y el botón, corregidos', 'El enlace con el +34 delante y «Reservar cita» bien escrito.'],
+    ['Instagram, en marcha', 'Biografía con la forma de pedir cita, destacadas con los servicios y dos publicaciones por semana.'],
+    ['La ficha de Google', 'El botón de reserva, los servicios, la descripción y una publicación cada semana.'],
+    ['Los tres mensajes automáticos', 'Los dejamos puestos en tu móvil, escritos con tu forma de hablar.']
+  ],
+
+  // Lo que hemos visto: solo hechos comprobados el 01/01/2027
+  visto: {
+    fecha: '1 de enero de 2027',
+    intro: 'Hemos mirado tu web, tu ficha de Google y tu Instagram como lo haría alguien que busca fisioterapia en Pamplona y todavía no te conoce.',
+    bien: [
+      'La web explica con qué formación atiendes.',
+      'La dirección y el teléfono se ven en la web y coinciden con los de tu ficha de Google.',
+      'El bruxismo y la ATM tienen su propia página.'
+    ],
+    escapa: [
+      {titulo: 'El teléfono pulsado marca mal',
+       hecho: 'El enlace del teléfono de tu web está escrito como +660335668: lleva el signo más y le falta el 34. Un móvil lo toma por un número de otro país.',
+       arreglo: 'El enlace con +34 delante de tu número.'},
+      {titulo: 'El primer botón tiene una errata',
+       hecho: 'En la portada se lee «Rerservar cita», y el botón solo baja al bloque de contacto, donde hay teléfono y correo. No deja elegir día ni hora.',
+       arreglo: 'El botón bien escrito y con día y hora para elegir.'},
+      {titulo: 'La web lleva a\u00a0un\u00a0Instagram vacío',
+       hecho: 'Tu web enlaza @fisioterapiavanessa, que el 1 de enero de 2027 tiene 0 publicaciones y 12 seguidores.',
+       arreglo: 'Las primeras publicaciones, ya escritas y con tu marca.'}
+    ]
+  },
+
+  // Nuestra propuesta
+  propuesta: {
+    titulo: ['Te lo llevamos', 'todo nosotros.'],
+    texto: 'Lo que has visto en esta página, puesto en marcha y al día todos los meses: la reserva de citas, la ficha de Google y las publicaciones. Tú te dedicas a tus pacientes.',
+    pack: 'Pro',
+    cuota: '299 €/mes',
+    alta: '790 €',
+    altaAntes: '1.100 €',
+    hasta: '31 de enero',
+    incluye: [
+      'Web de hasta 6 páginas, con reservas',
+      'Ficha de Google y posicionamiento en tu zona',
+      '12 publicaciones al mes en 2 redes, 4 de ellas vídeos',
+      'Reservas 24 h',
+      'Panel de citas, clientes y solicitudes',
+      'Estrategia e informe mensual'
+    ],
+    garantias: ['Sin permanencia', 'Todo queda a tu nombre', 'Lo ves antes de pagar'],
+    boton: {texto: 'Quiero que me lo llevéis', enlace: '../../contacto.html'},
+    boton2: {texto: 'Ver packs y precios', enlace: '../../precios.html'}
+  },
+
+  textos: {
+    pasoHoraSub: 'Horas de ejemplo',
+    google: 'Es lo primero que ve quien busca fisioterapia en Pamplona. Así la dejaríamos.',
+    reservar: 'Pedir cita',
+    paraReservar: 'pedir cita',
+    elige: 'día y hora',
+    pasoHora: 'Elige la hora',
+    cartel: ['Con cita previa.', '660 33 56 68']
+  }
+};
+</script>
+<script src="../regalo.js?v=8"></script>
+</body>
+</html>

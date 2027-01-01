@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu regalo | Fat Click</title>
+<meta name="theme-color" content="#2B3BFF">
+<link rel="icon" href="../../assets/img/favicon.png?v=2" type="image/png">
+<link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/estilos.css?v=25">
+<link rel="stylesheet" href="../regalo.css?v=5">
+
+<!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (01/01/2027) ====== -->
+<style>
+:root{
+  --marca-1:#17333A; /* azul verdoso muy oscuro, en lugar de su negro */
+  --marca-2:#95B7C9; /* el azul de su web, más sereno que el del logotipo */
+  --marca-3:#C4E0CB; /* el verde de su logotipo */
+  --marca-4:#F8F7EC; /* papel con el tinte de su amarillo */
+  --marca-letra:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --marca-texto:Figtree,system-ui,sans-serif;
+}
+/* no publica horario: la web de la maqueta no enseña ese apartado */
+.w-donde{grid-template-columns:1fr}
+.w-donde>div:first-child{display:none}
+/* la marca, más grande en la foto de perfil */
+.rg-av svg{width:72%;height:72%}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Para ver tu regalo hace falta tener JavaScript activado en el navegador.</p></noscript>
+<div id="regalo"></div>
+
+<!-- ====== DATOS DEL NEGOCIO ====== -->
+<!-- Negocio real. Todo lo que se afirma está comprobado el 01/01/2027 en su web, su ficha de Google y su Instagram.
+     Fuentes: captacion-40/fichas-tanda-2/23-paula-eguizabal.md -->
+<script>
+const NEGOCIO = {
+  marcaPropia: true,
+  coloresSuavizados: true,
+  acabado: 2,
+  tipo: 'clinica',
+
+  nombre: 'Clínica Paula Eguizábal',
+  nombreCorto: 'Eguizábal',
+  oficio: 'fisioterapia',
+  ciudad: 'Logroño',
+  rotuloAntes: 'CLÍNICA PAULA EGUIZÁBAL',
+  direccion: 'Avda. de la Paz, 75 (bajo), Logroño',
+  calle: 'Avda. de la Paz',
+  numero: '75',
+  telefono: '657 09 86 60',
+  horario: 'Con cita previa',
+  dominio: 'fisioterapiapaulaeguizabal.com',
+
+  colores: [
+    {nombre: 'Azul profundo', uso: 'Fondos y texto'},
+    {nombre: 'Azul clínica', uso: 'El logotipo y los detalles'},
+    {nombre: 'Verde suave', uso: 'Fondos suaves'},
+    {nombre: 'Papel', uso: 'El fondo claro y las letras sobre azul'}
+  ],
+  letras: [
+    {nombre: 'Barlow Condensed', uso: 'Para los títulos y las frases cortas.',
+     archivo: '../letras/barlow-condensed.woff2', cursiva: '../letras/barlow-condensed-cursiva.woff2', pesos: '400 900'},
+    {nombre: 'Figtree', uso: 'Para los datos y los textos largos.'}
+  ],
+  // Fotos reales, de su propia web (origen en captacion-40/fichas/fotos-origen/paula-eguizabal.txt)
+  fotos: {local: 'fotos/13.jpg', web: 'fotos/13.jpg'},
+  simboloSVG: '<path fill="currentColor" fill-rule="evenodd" d="M17.1 52.8Q17 53 17 54.5Q17 56 17.2 56.3L17.3 56.5L25 56.5Q32.6 56.5 34.2 56.7Q35.8 56.9 36.6 57.2Q37.4 57.4 38.5 58Q39.6 58.6 40.5 59.5Q41.4 60.4 41.8 61.2Q42.1 62 42.3 62.9Q42.5 63.7 42.5 69.1Q42.5 74.5 42.4 75.3Q42.3 76.2 41.9 77.1Q41.4 78 40.8 78.7Q40.2 79.5 39.1 80.2Q38 81 36.7 81.5Q35.4 82 26.4 82L17.3 82L17.2 82.3Q17 82.5 17 83.9L17 85.4L17.2 85.6L17.4 85.8L24 85.8Q30.6 85.8 31 85.9L31.4 86L34.8 92.8L38.2 99.7L38.6 99.8Q39.1 100 40.9 99.9L42.7 99.9L42.7 99.6L42.8 99.4L39.7 93.4Q36.7 87.3 36.5 86.6L36.3 86L36.6 85.7Q36.8 85.5 38.5 85Q40.2 84.5 41.5 83.6Q42.8 82.7 44 81.6Q45.1 80.4 45.7 79.3Q46.2 78.2 46.5 77.3Q46.8 76.3 46.8 69.5Q46.8 62.7 46.5 61.5Q46.3 60.4 46.1 59.7Q45.8 59.1 44.9 57.9Q44.1 56.7 43.1 55.9Q42.2 55.2 41 54.5Q39.8 53.8 38.7 53.4Q37.6 53 36.4 52.9Q35.2 52.7 33.5 52.6Q31.9 52.5 24.6 52.6L17.2 52.6L17.1 52.8ZM82.4 29.6Q82.1 29.8 68.4 29.7L54.8 29.7L54.7 29.9L54.5 30L54.5 59.1L54.4 88.3L54.6 88.5L54.7 88.6L68.4 88.6Q82.2 88.6 82.5 88.8L82.7 89L82.8 88.8Q82.9 88.7 83 86.6Q83 84.4 82.9 84.2L82.8 84L82.6 84.2Q82.3 84.3 70.9 84.3L59.6 84.2L59.4 84L59.2 83.8L59.2 72L59.1 60.3L59.3 60.2L59.4 60L70.8 60Q82.2 59.9 82.6 60L82.9 60.2L82.9 57.7L82.9 55.3L82.5 55.6L82.2 55.9L70.9 55.8Q59.7 55.8 59.5 55.7Q59.3 55.5 59.2 55.2Q59.1 54.8 59.1 44.5L59.2 34.2L59.5 34Q59.8 33.8 71 33.8Q82.2 33.8 82.5 34L82.8 34.1L82.9 33.9Q83 33.7 83 31.8Q83 29.9 82.9 29.7L82.7 29.4L82.4 29.6ZM67.4 0.2L64.8 0.2L64.7 4.5Q64.7 8.7 64.4 9.7Q64.1 10.8 63.1 12.3Q62.2 13.8 61.3 14.7Q60.3 15.7 59.4 16.1Q58.5 16.6 57.3 17Q56.2 17.4 45.6 17.5Q35 17.6 34.7 17.5L34.4 17.4L34.2 17.2Q34.1 17 34.1 8.7L34.1 0.4L33.9 0.2Q33.7 0.1 32.8 0Q32 0 30.5 0Q29.1 0.1 28.9 0.2L28.7 0.3L28.7 24L28.7 47.7L28.8 47.8L28.9 48L31.3 48Q33.6 48.1 33.8 48L34.1 47.9L34.1 47.7Q34.2 47.5 34.2 35.1L34.2 22.7L34.4 22.6Q34.6 22.5 45.3 22.5Q56.1 22.5 58.1 22Q60.2 21.6 61.4 20.9Q62.7 20.3 63.8 19.5Q65 18.7 65.9 17.8Q66.8 16.8 67.6 15.6Q68.5 14.4 68.9 13.7Q69.2 12.9 69.6 11.7Q70 10.5 70.1 9.2Q70.2 8 70.2 4.2L70.2 0.3L70.1 0.2L70 0.1L67.4 0.2Z"/>',
+
+  // Instagram
+  usuario: 'fisioterapiapaulaeguizabal',
+  categoria: 'Clínica de fisioterapia y osteopatía',
+  bio: [
+    'Fisioterapia y osteopatía en Logroño.',
+    'Avda. de la Paz, 75 (bajo).',
+    'Pide cita en el 657 09 86 60.'
+  ],
+  destacadas: [
+    {nombre: 'Cita', dibujo: 'calendario'},
+    {nombre: 'Servicios', dibujo: 'pulso'},
+    {nombre: 'Tarifas', dibujo: 'agenda'},
+    {nombre: 'Sesión', dibujo: 'reloj'},
+    {nombre: 'Dónde', dibujo: 'pin'}
+  ],
+  historia: {
+    lineas: ['Antes', 'de tu cita'],
+    filas: [['Sesión', '1 hora aprox.'], ['Bonos', 'de 5 y de 10']],
+    boton: 'Pedir cita',
+    pie: 'Una historia con lo que conviene saber antes de pedir cita.'
+  },
+  reel: {
+    lineas: ['Tu primera', 'cita'],
+    pie: 'Cómo es la primera cita en la clínica.'
+  },
+
+  // Ficha de Google
+  google: {
+    busqueda: 'fisioterapia en Logroño',
+    categoria: 'Clínica de fisioterapia en Logroño',
+    estado: ['Con cita previa', ''],
+    descripcion: 'Clínica de fisioterapia y osteopatía en Logroño, en la Avda. de la Paz, 75. Las sesiones duran aproximadamente una hora e incluyen la valoración inicial. Sesión de fisioterapia u osteopatía, 48 €, con bonos de 5 y de 10. Cita en el 657 09 86 60.',
+    servicios: [
+      ['Fisioterapia y osteopatía', 'Sesión, 48 €. Bonos de 5 y de 10.'],
+      ['Ejercicio terapéutico', 'Clase individual, 45 €. Bonos de 5 y de 10.'],
+      ['Tecarterapia', 'Sesión de media hora, 30 €.']
+    ],
+    cambios: [
+      'El botón «Reservar», para pedir cita desde la propia ficha.',
+      'Los servicios con el precio vigente, uno por uno.',
+      'Una descripción escrita para quien busca fisioterapia en Logroño y todavía no te conoce.',
+      'Fotos de la clínica.',
+      'Una publicación cada semana.'
+    ]
+  },
+
+  // Web
+  web: {
+    titular: ['Fisioterapia y osteopatía', 'en Logroño'],
+    sub: 'Avda. de la Paz, 75. Sesiones de una hora, aproximadamente.',
+    tituloServicios: 'Tarifas',
+    servicios: [
+      ['Fisioterapia u osteopatía', 'Sesión, 48 €.'],
+      ['Bono de 5 sesiones', '225 €.'],
+      ['Bono de 10 sesiones', '430 €.']
+    ]
+  },
+  // No publica horario: las horas son de ejemplo
+  reserva: {
+    servicio: 'Primera cita',
+    dias: [['lun', '18'], ['mar', '19'], ['mié', '20'], ['jue', '21'], ['vie', '22']],
+    diasLargos: ['Lunes 18', 'Martes 19', 'Miércoles 20', 'Jueves 21', 'Viernes 22'],
+    dia: 1,
+    horas: ['10:00', '11:00', '12:00', '16:00', '17:00', '18:00'],
+    ocupadas: ['11:00'],
+    hora: '17:00'
+  },
+
+  // Los 3 mensajes automáticos
+  mensajes: [
+    {titulo: 'Fuera de horario',
+     sale: 'Sale cuando te escriben y no puedes contestar.',
+     cuando: 'Domingo', hora: '20:15',
+     cliente: 'Hola, quería pedir cita para esta semana.',
+     respuesta: 'Hola, gracias por escribir a la Clínica Paula Eguizábal. Ahora no podemos atenderte. Dinos qué día y a qué hora te viene bien y te contestamos para darte cita.'},
+    {titulo: 'Recordatorio de la cita',
+     sale: 'Sale el día antes, a la hora que tú elijas.',
+     cuando: 'Lunes', hora: '18:00',
+     respuesta: 'Hola, Elena. Te recordamos tu cita de mañana, martes 19, a las 17:00, en Avda. de la Paz, 75 (bajo). Si no puedes venir, contesta a este mensaje y te buscamos otra hora.'},
+    {titulo: 'Cambio de cita',
+     sale: 'Sale cuando un paciente avisa de que no puede ir.',
+     cuando: 'Martes', hora: '9:10', icono: 'reloj',
+     cliente: 'Hola, hoy no voy a poder ir.',
+     respuesta: 'Hola, Elena. Gracias por avisar. Podemos darte el miércoles 20 a las 10:00 o el jueves 21 a las 17:00. Dinos cuál te viene mejor.'}
+  ],
+  fraseMensajes: 'Tres mensajes que salen solos. Se escriben una vez, con tu forma de hablar, y tú sigues en consulta.',
+
+  mes: {nombre: 'Febrero', numero: 2, anio: 2027, desde: 2},
+
+  // 8 publicaciones: todo lo que dicen sale de su web
+  publicaciones: [
+    {pieza: {detalle: 'Fisioterapia y osteopatía en Logroño. Llama al 657 09 86 60 o escribe a hola@fisioterapiapaulaeguizabal.com.', tipo: 'titular', fondo: 1, lineas: ['Pide', 'tu cita'], sub: 'Avda. de la Paz, 75'},
+     texto: 'Fisioterapia y osteopatía en Logroño. Estamos en la Avda. de la Paz, 75 (bajo). Para pedir cita, llama al 657 09 86 60 o escribe a hola@fisioterapiapaulaeguizabal.com.'},
+    {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Los bonos', 'tienen fecha', 'de caducidad?']},
+     texto: '¿Los bonos caducan? No. Además, se pueden transferir a familiares y amigos para usarlos en conjunto. Los hay de 5 y de 10 sesiones.'},
+    {pieza: {detalle: 'En ella van la valoración inicial y el tratamiento que corresponda a cada paciente.', tipo: 'dato', fondo: 2, numero: '1', unidad: 'hora', lineas: ['dura cada sesión,', 'aproximadamente']},
+     texto: 'Cada sesión dura aproximadamente una hora. En ella van la valoración inicial y el tratamiento que corresponda a cada paciente.'},
+    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«¿Tratáis', 'el primer día?»'], remate: ['Sí. Primero', 'la valoración;', 'después, el tratamiento.']},
+     texto: '«¿Tratáis desde la primera sesión?» Sí. Primero hacemos una valoración para ver de dónde viene el problema y el mismo día empezamos el tratamiento.'},
+    {pieza: {detalle: 'Escríbenos o llama al 657 09 86 60 y pregunta por las clases.', tipo: 'simbolo', fondo: 1, lineas: ['Ejercicio', 'terapéutico'], sub: 'En grupos reducidos'},
+     texto: 'En la clínica hay clases de ejercicio terapéutico en grupos reducidos. Escríbenos o llama al 657 09 86 60 y pregunta por ellas.'},
+    {pieza: {tipo: 'lista', fondo: 3, lineas: ['La primera', 'cita'], pasos: ['Pides cita', 'Valoración', 'Diagnóstico', 'Tratamiento']},
+     texto: 'Así es la primera cita: la pides por teléfono o por correo, hacemos una valoración y un diagnóstico y empezamos el tratamiento.'},
+    {pieza: {detalle: 'Los bonos no caducan y se pueden transferir.', tipo: 'tabla', fondo: 4, lineas: ['Fisioterapia', 'y osteopatía'], filas: [['1 sesión', '48 €'], ['5 sesiones', '225 €'], ['10 sesiones', '430 €']]},
+     texto: 'Tarifas de fisioterapia y osteopatía: sesión individual, 48 €; bono de 5 sesiones, 225 €; bono de 10 sesiones, 430 €.'},
+    {pieza: {tipo: 'arco', fondo: 2, lineas: ['Avda.', 'de la Paz, 75'], sub: ['Logroño', '657 09 86 60']},
+     texto: 'Nos encuentras en la Avda. de la Paz, 75 (bajo), 26004 Logroño.'}
+  ],
+
+  // Por dónde empezaríamos
+  mejoras: [
+    ['La cita, con día y hora', 'Un botón en tu web para elegir día y hora a cualquier hora, y otro para llamar de un toque. Enlazados desde Google y desde Instagram.'],
+    ['Una sola tarifa', 'La vigente, enlazada en la página de la clínica, en Contacto y en el blog.'],
+    ['La ficha de Google', 'El botón de reserva, los servicios con precio, la descripción y una publicación cada semana.'],
+    ['Los tres mensajes automáticos', 'Los dejamos puestos en tu móvil, escritos con tu forma de hablar.'],
+    ['La misma dirección en todo', 'El aviso legal y la política de privacidad, con la dirección de la Avda. de la Paz.']
+  ],
+
+  // Lo que hemos visto: solo hechos comprobados el 01/01/2027
+  visto: {
+    fecha: '1 de enero de 2027',
+    intro: 'Hemos mirado tu web, tu ficha de Google y tu Instagram como lo haría alguien que busca fisioterapia en Logroño y todavía no te conoce.',
+    bien: [
+      'En tu web están los precios de cada sesión y de los bonos.',
+      'Explicas que la sesión dura cerca de una hora y que los bonos no caducan.',
+      'Tu blog está al día: la última entrada es del 14 de diciembre de 2026.',
+      'Publicas en Instagram: la última vez, el 29 de diciembre de 2026.'
+    ],
+    escapa: [
+      {titulo: 'Tienes dos tarifas publicadas',
+       hecho: 'En Contacto, el enlace «aquí» abre la tarifa de 2023, con la sesión de fisioterapia a 43 €. La página de la clínica enlaza la de 2026, a 48 €.',
+       arreglo: 'Una sola tarifa, la vigente, en todas las páginas.'},
+      {titulo: 'No hay botón para llamar',
+       hecho: 'El 657 09 86 60 está escrito como texto en la portada y en Contacto, sin enlace de llamada. Tampoco hay botón para pedir cita con día y hora.',
+       arreglo: 'Un botón para llamar de un toque y otro para pedir cita.'},
+      {titulo: 'Los textos legales dan otra dirección',
+       hecho: 'El aviso legal y la política de privacidad dan C/ Madre de Dios, 54. El resto de tu web y tu ficha de Google dan Avda. de la Paz, 75.',
+       arreglo: 'La misma dirección en todas las páginas.'}
+    ]
+  },
+
+  // Las cuentas: con la tarifa de 2026 que publica en su web
+  cuentas: {
+    intro: 'Una cuenta hecha con el precio de la sesión de tu tarifa de 2026.',
+    tarjetas: [
+      {titulo: 'Dinero',
+       filas: [['Una sesión', '48 €'], ['Semanas de un año', '52', '×']],
+       total: ['Una cita a la semana que no llega', '2.496 €'],
+       nota: 'Cuántas citas se te escapan lo sabes tú: cambia el 1 por tu número.'}
+    ],
+    aviso: 'Son cuentas hechas con los precios de tu web. No prometen ingresos.'
+  },
+
+  // Nuestra propuesta
+  propuesta: {
+    titulo: ['Te lo llevamos', 'todo nosotros.'],
+    texto: 'Lo que has visto en esta página, puesto en marcha y al día todos los meses: la reserva de la cita, la ficha de Google y las publicaciones. Tú te dedicas a tus pacientes.',
+    pack: 'Pro',
+    cuota: '299 €/mes',
+    alta: '790 €',
+    altaAntes: '1.100 €',
+    hasta: '31 de enero',
+    incluye: [
+      'Web de hasta 6 páginas, con reservas',
+      'Ficha de Google y posicionamiento en tu zona',
+      '12 publicaciones al mes en 2 redes, 4 de ellas vídeos',
+      'Reservas 24 h',
+      'Panel de citas, clientes y solicitudes',
+      'Estrategia e informe mensual'
+    ],
+    garantias: ['Sin permanencia', 'Todo queda a tu nombre', 'Lo ves antes de pagar'],
+    boton: {texto: 'Quiero que me lo llevéis', enlace: '../../contacto.html'},
+    boton2: {texto: 'Ver packs y precios', enlace: '../../precios.html'}
+  },
+
+  textos: {
+    pasoHoraSub: 'Horas de ejemplo',
+    google: 'Es lo primero que ve quien busca fisioterapia en Logroño. Así la dejaríamos.',
+    cartel: ['Fisioterapia', 'y osteopatía.', 'Pide tu cita.']
+  }
+};
+</script>
+<script src="../regalo.js?v=8"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
 <link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/estilos.css?v=25">
-<link rel="stylesheet" href="../regalo.css?v=4">
+<link rel="stylesheet" href="../regalo.css?v=5">
 
 <!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (31/12/2026) ====== -->
 <style>
@@ -40,6 +40,8 @@
 const NEGOCIO = {
   marcaPropia: true,                // ya tiene su marca: no se le propone otra
   coloresSuavizados: true,   // la forma del logotipo es la suya; el color, suavizado por Fat Click
+  acabado: 2,
+  rotulo: 'Box de CrossFit',
   tipo: 'gimnasio',
 
   nombre: 'CrossFit WAN',
@@ -150,7 +152,7 @@ const NEGOCIO = {
      cuando: 'Domingo', hora: '20:15',
      cliente: 'Hola, ¿puedo ir a probar una clase esta semana?',
      respuesta: 'Hola, gracias por escribir a CrossFit WAN. Hoy no hay clases; mañana, lunes, empiezan a las 7:30. La prueba es gratuita: dime qué día y a qué hora te viene bien y si has hecho CrossFit antes, y te guardamos sitio.'},
-    {titulo: 'Recordatorio de la prueba',
+    {titulo: 'Recordatorio de\u00a0la\u00a0prueba',
      sale: 'Sale el día antes, a la hora que tú elijas.',
      cuando: 'Lunes', hora: '18:00',
      respuesta: 'Hola, Marcos. Te recordamos tu prueba gratuita de mañana, martes, a las 19:00, en Prado Viejo, 28. Trae ropa cómoda, agua y una toalla. Si no puedes venir, contesta a este mensaje y te buscamos otro día.'},
@@ -171,7 +173,7 @@ const NEGOCIO = {
      texto: '¿Hace falta estar en forma para empezar? No. En cada clase el entrenador ajusta el peso, la intensidad y los movimientos a tu nivel, tanto si es tu primer día como si llevas años.'},
     {pieza: {tipo: 'dato', fondo: 2, numero: '60', unidad: 'minutos', lineas: ['dura cada clase,', 'con entrenador']},
      texto: 'Cada clase dura 60 minutos y la dirige un entrenador certificado: calentamiento guiado, una ronda de práctica, el entrenamiento y la vuelta a la calma.'},
-    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«No tengo', 'tiempo»'], remate: ['Hay clases desde', 'las 7:30 de la mañana', 'hasta las 21:00.']},
+    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«No tengo', 'tiempo»'], remate: ['Hay clases desde las 7:30', 'de la mañana', 'hasta las 21:00.']},
      texto: '«No tengo tiempo.» De lunes a jueves hay clases desde las 7:30 de la mañana hasta las 21:00, y los sábados, a las 9:00 y a las 10:00. Mira el horario y elige las que menos te cuesten.'},
     {pieza: {tipo: 'simbolo', fondo: 1, lineas: ['El burpee', 'tiene su porqué'], sub: 'Levantarte del suelo'},
      texto: 'Los burpees son exigentes y sirven para algo muy concreto: levantarte del suelo. Es un movimiento de la vida diaria, y por eso se entrena.'},
@@ -264,6 +266,6 @@ const NEGOCIO = {
   }
 };
 </script>
-<script src="../regalo.js?v=4"></script>
+<script src="../regalo.js?v=8"></script>
 </body>
 </html>

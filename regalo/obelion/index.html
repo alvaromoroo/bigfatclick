@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu regalo | Fat Click</title>
+<meta name="theme-color" content="#2B3BFF">
+<link rel="icon" href="../../assets/img/favicon.png?v=2" type="image/png">
+<link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/estilos.css?v=25">
+<link rel="stylesheet" href="../regalo.css?v=5">
+
+<!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (01/01/2027) ====== -->
+<style>
+:root{
+  --marca-1:#1D2D33; /* gris azulado muy oscuro, en lugar del casi negro */
+  --marca-2:#3B9B97; /* el turquesa de su web, más sereno */
+  --marca-3:#CFDDE1; /* el azul grisáceo de su logotipo, suave */
+  --marca-4:#F2F4F3; /* papel claro */
+  --marca-letra:Figtree,system-ui,sans-serif;
+  --marca-texto:Figtree,system-ui,sans-serif;
+}
+.rp-dias{grid-template-columns:repeat(4,1fr)} /* cuatro días: de lunes a jueves */
+.w-donde{grid-template-columns:1fr}
+.w-donde>div:first-child{display:none} /* su web no publica horario: sin ese rótulo vacío */
+/* la marca, más grande en la foto de perfil */
+.rg-av svg{width:70%;height:70%}
+.rg-lg.h svg{width:1.9em;height:1.9em;margin:-.5em 0}
+.rg-lg:not(.h) svg{width:1.4em;height:1.4em;margin:-.4em 0 -.28em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Para ver tu regalo hace falta tener JavaScript activado en el navegador.</p></noscript>
+<div id="regalo"></div>
+
+<!-- ====== DATOS DEL NEGOCIO ====== -->
+<!-- Negocio real. Lo que se afirma está en la ficha, comprobada el 01/01/2027.
+     Fuentes: captacion-40/fichas-tanda-2/31-obelion.md -->
+<script>
+const NEGOCIO = {
+  marcaPropia: true,
+  coloresSuavizados: true,
+  acabado: 2,
+  tipo: 'clinica',
+
+  nombre: 'Obelion',
+  nombreCorto: 'Obelion',
+  oficio: 'fisioterapia',
+  ciudad: 'Zaragoza',
+  rotuloAntes: 'OBELION',
+  direccion: 'C/ Lacarra de Miguel, 42, local izda., Zaragoza',
+  calle: 'Lacarra de Miguel',
+  numero: '42',
+  telefono: '640 90 20 82',
+  horario: 'Con cita previa',
+  dominio: 'obelionfisioterapia.com',
+
+  colores: [
+    {nombre: 'Gris azulado', uso: 'Fondos y texto'},
+    {nombre: 'Turquesa', uso: 'El logotipo y los detalles'},
+    {nombre: 'Azul niebla', uso: 'Fondos suaves'},
+    {nombre: 'Blanco roto', uso: 'El papel y las letras sobre el oscuro'}
+  ],
+  letras: [
+    {nombre: 'Figtree', uso: 'Para los títulos y las frases cortas.'},
+    {nombre: 'Figtree', uso: 'Para los precios, los datos y los textos largos.'}
+  ],
+  // Fotos reales, de su propia web (origen en captacion-40/fichas/fotos-origen/obelion.txt)
+  fotos: {local: 'fotos/01.jpg', web: 'fotos/01.jpg', p1: 'fotos/01.jpg', reel: 'fotos/01.jpg'},
+  simboloSVG: '<path fill="currentColor" d="M42.2 0.6A50 50 0 0 0 42.2 99.4L42.2 83.6A34.5 34.5 0 0 1 42.2 16.4ZM57.8 0.6A50 50 0 0 1 57.8 99.4L57.8 83.6A34.5 34.5 0 0 0 57.8 16.4Z"/>',
+
+  // Instagram
+  usuario: 'obelion_pw',
+  categoria: 'Fisioterapia, entrenamiento y pilates',
+  bio: [
+    'Fisioterapia, entrenamiento y pilates en Zaragoza.',
+    'C/ Lacarra de Miguel, 42, local izda.',
+    'Pide cita online o en el 640 90 20 82.'
+  ],
+  destacadas: [
+    {nombre: 'Cita', dibujo: 'calendario'},
+    {nombre: 'Precios', dibujo: 'agenda'},
+    {nombre: 'Pilates', dibujo: 'corazon'},
+    {nombre: 'Training', dibujo: 'grupo'},
+    {nombre: 'Dónde', dibujo: 'pin'}
+  ],
+  historia: {
+    lineas: ['Pide', 'tu cita'],
+    filas: [['Fisioterapia', '51 €'], ['Ecografía', '34 €']],
+    boton: 'Pedir cita',
+    pie: 'Una historia con los precios y el botón de reserva.'
+  },
+  reel: {
+    lineas: ['Tu primera', 'cita'],
+    foto: 'reel',
+    pie: 'Cómo pedir cita y dónde está el centro.'
+  },
+
+  // Ficha de Google
+  google: {
+    busqueda: 'fisioterapia en Zaragoza',
+    categoria: 'Centro de fisioterapia en Zaragoza',
+    estado: ['Con cita previa', ''],
+    descripcion: 'Fisioterapia, entrenamiento y pilates en la calle Lacarra de Miguel, 42, de Zaragoza. Ecografía, INDIBA, punción seca, terapia manual y EPI. La sesión de fisioterapia cuesta 51 € y la ecografía, 34 €. La cita se pide online, por WhatsApp o en el 640 90 20 82.',
+    servicios: [
+      ['Fisioterapia', 'Sesión, 51 €.'],
+      ['Ecografía', '34 € la sesión.'],
+      ['Pilates y training', 'Desde 51 € al mes, un día por semana. Matrícula, 20 €.']
+    ],
+    cambios: [
+      'El botón «Reservar», con la misma reserva online que tu web.',
+      'Los precios de fisioterapia, ecografía, pilates y training en el apartado de servicios.',
+      'Una descripción escrita para quien busca fisioterapia en Zaragoza y todavía no te conoce.',
+      'Fotos del centro y de sus equipos.',
+      'Una publicación cada semana.'
+    ]
+  },
+
+  // Web
+  web: {
+    titular: ['Fisioterapia', 'en Zaragoza'],
+    sub: 'Con entrenamiento y pilates en el mismo centro.',
+    tituloServicios: 'Precios',
+    servicios: [
+      ['Fisioterapia', '51 € la sesión.'],
+      ['Ecografía', '34 € la sesión.'],
+      ['Pilates y training', 'Desde 51 € al mes.']
+    ]
+  },
+  // Su web no publica horario: las horas son de ejemplo
+  reserva: {
+    servicio: 'Sesión de fisioterapia',
+    dias: [['lun', '18'], ['mar', '19'], ['mié', '20'], ['jue', '21']],
+    diasLargos: ['Lunes 18', 'Martes 19', 'Miércoles 20', 'Jueves 21'],
+    dia: 1,
+    horas: ['10:00', '11:00', '12:00', '16:00', '17:00', '18:00'],
+    ocupadas: ['17:00'],
+    hora: '18:00'
+  },
+
+  // Los 3 mensajes automáticos
+  mensajes: [
+    {titulo: 'Fuera de horario',
+     sale: 'Sale cuando te escriben y no hay nadie para contestar.',
+     cuando: 'Domingo', hora: '20:15',
+     cliente: 'Hola, ¿puedo pedir cita para esta semana?',
+     respuesta: 'Hola, gracias por escribir a Obelion. Puedes elegir día y hora en la reserva online de nuestra web, o dinos cuándo te viene bien y te confirmamos.'},
+    {titulo: 'Recordatorio de la cita',
+     sale: 'Sale el día antes, a la hora que tú elijas.',
+     cuando: 'Lunes', hora: '18:00',
+     respuesta: 'Hola, Lucía. Te recordamos tu cita de mañana, martes 19, a las 18:00, en Lacarra de Miguel, 42. Si no puedes venir, contesta a este mensaje y buscamos otra hora.'},
+    {titulo: 'Cambio de cita',
+     sale: 'Sale cuando un paciente avisa de que no puede ir.',
+     cuando: 'Martes', hora: '9:30', icono: 'calendario',
+     cliente: 'Hola, hoy no puedo ir. ¿Se puede cambiar?',
+     respuesta: 'Hola, claro. Tenemos libre el miércoles 20 a las 11:00 o el jueves 21 a las 16:00. Dinos cuál prefieres y queda cambiada.'}
+  ],
+  fraseMensajes: 'Tres mensajes que salen solos. Se escriben una vez, con tu forma de hablar, y tú sigues con tu paciente.',
+
+  mes: {nombre: 'Febrero', numero: 2, anio: 2027, desde: 2},
+
+  // 8 publicaciones: todo lo que dicen sale de su web
+  publicaciones: [
+    {pieza: {detalle: 'Pide cita online, por WhatsApp o en el 640 90 20 82.', tipo: 'foto', foto: 'p1', fondo: 1, lineas: ['Ecografía'], sub: '34 € la sesión'},
+     texto: 'La ecografía cuesta 34 € la sesión. Puedes pedir cita online, por WhatsApp o en el 640 90 20 82.'},
+    {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Cuánto cuesta', 'una sesión', 'de fisioterapia?']},
+     texto: 'La sesión de fisioterapia cuesta 51 €. La ecografía, 34 €.'},
+    {pieza: {detalle: 'En Obelion, C/ Lacarra de Miguel, 42, Zaragoza.', tipo: 'dato', fondo: 2, numero: '51', unidad: 'euros', lineas: ['la sesión', 'de fisioterapia']},
+     texto: 'Una sesión de fisioterapia en Obelion, en Lacarra de Miguel, 42: 51 €.'},
+    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«¿Cómo', 'pido cita?»'], remate: ['Online, por WhatsApp,', 'por teléfono', 'o con el formulario.']},
+     texto: 'Hay cuatro formas de pedir cita: la reserva online de la web, WhatsApp, el teléfono 640 90 20 82 o el formulario.'},
+    {pieza: {detalle: 'Junto con la ecografía, la punción seca, la terapia manual y el EPI.', tipo: 'titular', fondo: 1, lineas: ['INDIBA', 'en el centro'], sub: 'Con cita previa'},
+     texto: 'INDIBA es uno de los servicios del centro, junto con la ecografía, la punción seca, la terapia manual y el EPI.'},
+    {pieza: {tipo: 'lista', fondo: 3, lineas: ['Pilates,', 'en 4 pasos'], pasos: ['Reserva', 'Sesión previa', 'Grupos reducidos', 'Seguimiento']},
+     texto: 'Así es el pilates en Obelion: reservas, haces una sesión previa para marcar objetivos, vas a clases en grupos reducidos y se sigue tu evolución.'},
+    {pieza: {detalle: 'Pago mensual. Matrícula, 20 €.', tipo: 'tabla', fondo: 4, lineas: ['Pilates', 'y training'], filas: [['1 día', '51 €'], ['2 días', '71 €'], ['3 días', '91 €']]},
+     texto: 'Pilates y training, pago mensual: 1 día por semana, 51 €; 2 días, 71 €; 3 días, 91 €. Matrícula, 20 €.'},
+    {pieza: {tipo: 'arco', fondo: 2, lineas: ['Training', 'en grupo'], sub: ['Sesiones', 'de 50 minutos']},
+     texto: 'El training de Obelion es entrenamiento en grupo reducido, en sesiones de 50 minutos.'}
+  ],
+
+  // Por dónde empezaríamos
+  mejoras: [
+    ['Instagram, otra vez en marcha', 'Dos publicaciones por semana, con la forma de pedir cita y los precios.'],
+    ['Tu reserva online, donde te buscan', 'La misma reserva que ya tienes, enlazada desde Instagram y comprobada en la ficha de Google.'],
+    ['El horario, a la vista', 'A qué hora abre el centro, en la web y en la ficha de Google.'],
+    ['La ficha de Google', 'Los precios, la descripción, las fotos y una publicación cada semana.'],
+    ['Los tres mensajes automáticos', 'Los dejamos puestos en tu móvil, escritos con tu forma de hablar.']
+  ],
+
+  // Lo que hemos visto: solo hechos comprobados el 01/01/2027
+  visto: {
+    fecha: '1 de enero de 2027',
+    intro: 'Hemos mirado tu web, tu ficha de Google y tu Instagram como lo haría alguien que busca fisioterapia en Zaragoza y todavía no te conoce.',
+    bien: [
+      'Ya tienes reserva online desde los botones «Pide cita» de tu web.',
+      'Publicas los precios de fisioterapia, ecografía, pilates y training.',
+      'El teléfono y el WhatsApp de tu web se pulsan desde el móvil.'
+    ],
+    escapa: [
+      {titulo: 'Instagram lleva parado desde septiembre de 2025',
+       hecho: 'Tu último reel es del 29 de septiembre de 2025, y antes hay uno del 14 y otro del 9 de septiembre. El perfil tiene 368 publicaciones y 1.153 seguidores.',
+       arreglo: 'Dos publicaciones por semana, ya escritas y con tu marca.'},
+      {titulo: 'La web no dice a qué hora abres',
+       hecho: 'El 1 de enero de 2027 miramos 30 páginas de tu web, entre ellas la portada, las tarifas, el training y el pilates, y no encontramos el horario del centro.',
+       arreglo: 'El horario en la web, igual que en la ficha de Google.'},
+      {titulo: 'La tarifa principal tiene una errata',
+       hecho: 'En la página de tarifas, junto al precio de la sesión de fisioterapia, se lee «50 miutos».',
+       arreglo: 'La errata corregida y cada precio con su duración bien escrita.'}
+    ]
+  },
+
+  // Las cuentas: con el precio de la sesión que publica en su web
+  cuentas: {
+    intro: 'Una cuenta hecha con lo que publicas en tu web: el precio de la sesión de fisioterapia.',
+    tarjetas: [
+      {titulo: 'Dinero',
+       filas: [['Una sesión', '51 €'], ['Semanas de un año', '52', '×']],
+       total: ['Una cita a la semana que no llega', '2.652 €'],
+       nota: 'Cuántas citas se te escapan lo sabes tú: cambia el 1 por tu número.'}
+    ],
+    aviso: 'Son cuentas hechas con el precio de tu web. No prometen ingresos.'
+  },
+
+  // Nuestra propuesta
+  propuesta: {
+    titulo: ['Te lo llevamos', 'todo nosotros.'],
+    texto: 'Lo que has visto en esta página, puesto en marcha y al día todos los meses: la reserva de citas, la ficha de Google y las publicaciones. Tú te dedicas a tus pacientes.',
+    pack: 'Pro',
+    cuota: '299 €/mes',
+    alta: '790 €',
+    altaAntes: '1.100 €',
+    hasta: '31 de enero',
+    incluye: [
+      'Web de hasta 6 páginas, con reservas',
+      'Ficha de Google y posicionamiento en tu zona',
+      '12 publicaciones al mes en 2 redes, 4 de ellas vídeos',
+      'Reservas 24 h',
+      'Panel de citas, clientes y solicitudes',
+      'Estrategia e informe mensual'
+    ],
+    garantias: ['Sin permanencia', 'Todo queda a tu nombre', 'Lo ves antes de pagar'],
+    boton: {texto: 'Quiero que me lo llevéis', enlace: '../../contacto.html'},
+    boton2: {texto: 'Ver packs y precios', enlace: '../../precios.html'}
+  },
+
+  textos: {
+    pasoHoraSub: 'Horas de ejemplo',
+    google: 'Es lo primero que ve quien busca fisioterapia en Zaragoza. Así la dejaríamos.',
+    reservar: 'Pedir cita',
+    paraReservar: 'pedir cita',
+    elige: 'día y hora',
+    pasoHora: 'Elige la hora',
+    cartel: ['Con cita previa.', '640 90 20 82']
+  }
+};
+</script>
+<script src="../regalo.js?v=8"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
 <link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/estilos.css?v=25">
-<link rel="stylesheet" href="../regalo.css?v=4">
+<link rel="stylesheet" href="../regalo.css?v=5">
 
 <!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (31/12/2026) ====== -->
 <style>
@@ -37,6 +37,8 @@
 const NEGOCIO = {
   marcaPropia: true,                // ya tiene su marca: no se le propone otra
   coloresSuavizados: true,   // la forma del logotipo es la suya; el color, suavizado por Fat Click
+  acabado: 2,
+  rotulo: 'Centro deportivo',
   tipo: 'gimnasio',
 
   nombre: 'White Gym',
@@ -146,7 +148,7 @@ const NEGOCIO = {
      cuando: 'Domingo', hora: '20:15',
      cliente: 'Hola, ¿puedo ir a probar el gimnasio esta semana?',
      respuesta: 'Hola, gracias por escribir a White Gym. Puedes probar un día gratis, sin compromiso. Abrimos de lunes a viernes de 7:30 a 22:00 y los sábados de 9:00 a 15:00. Dime qué día y a qué hora te viene bien y qué te gustaría probar.'},
-    {titulo: 'Recordatorio de la prueba',
+    {titulo: 'Recordatorio de\u00a0la\u00a0prueba',
      sale: 'Sale el día antes, a la hora que tú elijas.',
      cuando: 'Lunes', hora: '18:00',
      respuesta: 'Hola, Marcos. Te recordamos tu día de prueba de mañana, martes, a las 19:00, en Camino Almotilla, 1. Trae ropa cómoda, agua y una toalla. Si no puedes venir, contesta a este mensaje y te buscamos otro día.'},
@@ -161,7 +163,7 @@ const NEGOCIO = {
 
   // 8 publicaciones: todo lo que dicen sale de su web (horario, cuotas, actividades e instalaciones)
   publicaciones: [
-    {pieza: {tipo: 'foto', foto: 'p1', fondo: 1, lineas: ['Prueba', 'un día gratis'], sub: 'Sin compromiso'},
+    {pieza: {tipo: 'foto', foto: 'p1', fondo: 1, lineas: ['Prueba', 'un día gratis'], sub: 'Sin compromiso', detalle: 'Llama al 976 557 371 o escríbenos, dinos qué te gustaría probar y ven con ropa cómoda.'},
      texto: 'En White Gym puedes probar un día gratis, sin compromiso. Llama al 976 557 371 o escríbenos, dinos qué te gustaría probar y ven con ropa cómoda.'},
     {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Y dónde', 'dejo el coche', 'para entrenar?']},
      texto: '¿Y dónde dejo el coche para entrenar? En nuestro parking, que es gratuito y tiene 300 plazas. Estamos en Camino Almotilla, 1.'},
@@ -175,13 +177,13 @@ const NEGOCIO = {
      texto: 'White Box es entrenamiento funcional, variado e intenso, guiado por un coach durante toda la sesión. La intensidad la marca cada persona y se adapta a todas las edades, niños desde los 5 años incluidos.'},
     {pieza: {tipo: 'tabla', fondo: 4, lineas: ['Cuotas', 'al mes'], filas: [['Fit anual', '45 €'], ['Fit joven', '35 €'], ['Boxeo', '55 €']]},
      texto: 'Fit anual, con sala y actividades dirigidas y matrícula gratis: 45 € al mes. Fit joven, hasta 20 años y sin actividades: 35 €. Boxeo con sala fitness, en cuota anual: 55 €. Consulta condiciones.'},
-    {pieza: {tipo: 'arco', fondo: 2, lineas: ['Sábados', 'también'], sub: ['Abierto de', '9:00 a 15:00']},
+    {pieza: {tipo: 'arco', fondo: 2, lineas: ['Sábados', 'también'], sub: ['Abierto', 'de 9:00 a 15:00']},
      texto: 'Los sábados abrimos de 9:00 a 15:00, con clases virtuales de ciclo, pump y balance desde las 9:00.'}
   ],
 
   // Por dónde empezaríamos
   mejoras: [
-    ['Una web limpia y con candado', 'Sin textos ni enlaces ajenos, y que cargue siempre con la conexión segura.'],
+    ['Una web limpia y\u00a0con\u00a0candado', 'Sin textos ni enlaces ajenos, y que cargue siempre con la conexión segura.'],
     ['El día de prueba, con día y hora', 'Un botón para elegir cuándo venir, a cualquier hora. En la portada, en Google y en Instagram.'],
     ['Las cuotas, en una sola página', 'Las que estén en vigor, juntas y sin ofertas caducadas al lado.'],
     ['Google e Instagram, cada semana', 'La ficha con las cuotas y el botón de reserva, y publicaciones ya escritas con tu marca.'],
@@ -260,6 +262,6 @@ const NEGOCIO = {
   }
 };
 </script>
-<script src="../regalo.js?v=4"></script>
+<script src="../regalo.js?v=8"></script>
 </body>
 </html>

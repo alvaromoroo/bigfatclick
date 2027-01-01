@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu regalo | Fat Click</title>
+<meta name="theme-color" content="#2B3BFF">
+<link rel="icon" href="../../assets/img/favicon.png?v=2" type="image/png">
+<link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/estilos.css?v=25">
+<link rel="stylesheet" href="../regalo.css?v=5">
+
+<!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (01/01/2027) ====== -->
+<style>
+:root{
+  --marca-1:#2B1620; /* ciruela muy oscuro, con el tinte de su rosa */
+  --marca-2:#D4426B; /* el rosa de su logotipo, más sereno */
+  --marca-3:#F6D3D5; /* su rosa claro, suavizado */
+  --marca-4:#F8F3F1; /* papel claro */
+  --marca-letra:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --marca-texto:Figtree,system-ui,sans-serif;
+}
+.rp-dias{grid-template-columns:repeat(4,1fr)} /* cuatro días: de lunes a jueves, de 12:00 a 20:00 abren todos */
+/* la marca, más grande en la foto de perfil */
+.rg-av svg{width:86%;height:86%}
+.rg-lg.h svg{width:2.3em;height:2.3em;margin:-.66em 0}
+.rg-lg:not(.h) svg{width:1.5em;height:1.5em;margin:-.44em 0 -.3em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Para ver tu regalo hace falta tener JavaScript activado en el navegador.</p></noscript>
+<div id="regalo"></div>
+
+<!-- ====== DATOS DEL NEGOCIO ====== -->
+<!-- Negocio real. Comprobado el 01/01/2027 en su web y su Instagram.
+     Fuentes: captacion-40/fichas-tanda-2/28-dental-zaragoza-sur.md -->
+<script>
+const NEGOCIO = {
+  marcaPropia: true,
+  coloresSuavizados: true,
+  acabado: 2,
+  tipo: 'clinica',
+
+  nombre: 'Clínica Dental Zaragoza Sur',
+  nombreCorto: 'Zaragoza Sur',
+  oficio: 'clínica dental',
+  ciudad: 'Zaragoza',
+  rotuloAntes: 'CLÍNICA DENTAL',
+  direccion: 'C/ Ludwig van Beethoven, 34, local 2, Zaragoza',
+  calle: 'Beethoven',
+  numero: '34',
+  telefono: '876 280 428',
+  horario: 'Lunes a viernes, con cita',
+  horarioDias: [
+    ['Lunes a miércoles', '11:00 a 20:00'],
+    ['Jueves', '12:00 a 21:00'],
+    ['Viernes', '9:00 a 13:00']
+  ],
+  dominio: 'clinicadentalzaragozasur.es',
+
+  colores: [
+    {nombre: 'Ciruela', uso: 'Fondos y texto'},
+    {nombre: 'Rosa Sur', uso: 'El logotipo y los detalles'},
+    {nombre: 'Rosa claro', uso: 'Fondos suaves'},
+    {nombre: 'Papel', uso: 'El papel y las letras sobre ciruela'}
+  ],
+  letras: [
+    {nombre: 'Barlow Condensed', uso: 'Para los títulos y las frases cortas.',
+     archivo: '../letras/barlow-condensed.woff2', cursiva: '../letras/barlow-condensed-cursiva.woff2', pesos: '400 900'},
+    {nombre: 'Figtree', uso: 'Para el horario, los datos y los textos largos.'}
+  ],
+  // Fotos reales, de su propia web (origen en captacion-40/fichas/fotos-origen)
+  fotos: {local: 'fotos/01.jpg', web: 'fotos/03.jpg', sala: 'fotos/02.jpg', p1: 'fotos/01.jpg', reel: 'fotos/03.jpg'},
+  simboloSVG: '<path fill="currentColor" fill-rule="evenodd" d="M83.7 54L82.1 54.2L80 61.1Q77.9 68.1 76.5 72.3Q75.1 76.5 73.8 79.4Q72.6 82.3 72.1 83.1Q71.6 83.9 71.3 84.2Q70.9 84.5 70.3 84.8Q69.8 85 69.4 85Q69 85 68.3 84.7Q67.6 84.4 66.8 83.8Q66 83.1 65.2 82.1Q64.4 81 63.5 79.6Q62.7 78.2 60.5 73.9Q58.3 69.5 58.1 69.3L57.9 69L57.6 69.2L57.4 69.3L56.9 71.6Q56.4 74 56.4 74.8L56.4 75.5L57.3 76.8Q58.2 78.1 60.1 81.5Q62 84.8 63.2 86.6Q64.3 88.4 65.3 89.5Q66.2 90.6 67.2 91.3Q68.2 92 68.8 92.2Q69.5 92.4 69.9 92.4Q70.4 92.4 71.4 92.1Q72.3 91.7 73.1 90.9Q73.8 90.1 75 88Q76.2 85.8 77.4 83Q78.5 80.1 79.9 75.4Q81.4 70.7 82.6 66.2Q83.7 61.7 84.5 57.8L85.3 53.8L83.7 54ZM14.1 54.2L14 54.5L14.7 58.1Q15.4 61.8 16.3 65.2Q17.2 68.6 18 71.3Q18.9 74 20.9 78.6Q22.8 83.2 24.6 86.3Q26.3 89.4 27.5 91.2Q28.8 93 29.9 94.4Q31.1 95.7 31.7 96.4Q32.4 97 33.6 97.9Q34.7 98.8 35.4 99.1Q36.1 99.5 37 99.7Q37.9 100 39 99.9Q40 99.9 41.1 99.4Q42.1 99 43.3 97.8Q44.5 96.6 45.4 95.3Q46.2 93.9 46.7 93L47.1 92.2L46.7 89.2Q46.4 86.2 46.1 85.3L45.9 84.4L45.8 84.3L45.6 84.1L45.5 84.2L45.3 84.3L44.4 85.7Q43.5 87 42.8 87.7Q42.2 88.4 40.9 89.1L39.7 89.8L38.7 89.8Q37.8 89.9 37.1 89.8Q36.4 89.6 35.2 89.1Q34.1 88.5 33.2 87.8Q32.4 87.2 31.2 85.9Q30 84.7 28.5 82.9Q27.1 81 25.3 78Q23.5 75 22.1 72Q20.6 69 19.7 66.7Q18.8 64.4 18.3 62.7Q17.8 61 17 57.6L16.3 54.2L16.1 54.1L16 54L15.1 53.9L14.2 53.8L14.1 54.2ZM51.3 75.1L51.3 98.7L53.5 79.8L55.8 60.9L58.7 61.4L61.5 62L62.8 62.9L64 63.9L57.6 57.7L51.3 51.5L51.3 75.1ZM43.2 57.7L36.8 63.9L38.1 62.9L39.3 62L42.2 61.4L45 60.9L47.3 79.8L49.5 98.7L49.5 75.1L49.5 51.5L43.2 57.7ZM60 57.5L67.5 64.8L65.7 62Q63.8 59.1 62.7 57.1L61.6 55.1L80.8 52.7L100 50.4L76.3 50.3L52.6 50.2L60 57.5ZM24.1 50.3L0 50.4L19.6 52.7L39.2 55.1L38.1 57.1Q37 59.1 35.2 62L33.3 64.8L40.8 57.5L48.3 50.2L24.1 50.3ZM76.1 48.5L99.6 48.6L80.6 46.3L61.6 44L62.7 41.8Q63.8 39.6 65.7 36.6L67.6 33.6L60.1 41L52.6 48.5L76.1 48.5ZM40.7 41L33.2 33.6L35.1 36.6Q37 39.6 38.1 41.8L39.2 44L19.8 46.3L0.4 48.6L24.3 48.5L48.3 48.5L40.7 41ZM88.5 26.4L88.3 26.6L87.7 29.9Q87.2 33.1 85.9 38.7L84.6 44.2L84.7 44.5L84.9 44.8L85.6 45L86.2 45.2L86.5 45.1L86.7 45.1L86.9 44.8Q87.1 44.5 87.4 42.5Q87.7 40.6 88.3 34.9Q88.9 29.2 88.9 28L89 26.7L88.8 26.5L88.7 26.2L88.5 26.4ZM42.8 18.1Q41 17.2 37.5 14.7Q33.9 12.3 33.2 12Q32.5 11.7 31.4 11.4Q30.3 11.1 28.2 10.8Q26.1 10.5 25.1 10.6Q24.1 10.7 23.1 10.9Q22.1 11.1 21.4 11.3Q20.8 11.6 19.7 12.3Q18.6 12.9 17.6 14Q16.6 15 15.7 16.5Q14.8 17.9 14.2 19.3Q13.7 20.7 13.1 23.2Q12.5 25.6 12.2 28.5Q11.9 31.5 11.9 34.8Q11.9 38.1 12.3 41.8L12.6 45.4L13.7 45.3L14.7 45.3L14.8 45.1L14.9 45L14.9 41.2Q14.9 37.4 15.2 34.6Q15.5 31.9 16.1 29.5Q16.6 27 17.5 25.1Q18.4 23.2 19.1 22.2Q19.8 21.2 20.6 20.4Q21.3 19.7 22.2 19.1Q23 18.6 24.4 18.1Q25.7 17.6 26.5 17.5Q27.2 17.3 29.2 17.4Q31.2 17.5 32.4 17.8Q33.6 18 35 18.6Q36.4 19.2 39.6 21.4Q42.7 23.6 43.2 23.8L43.6 23.9L43.8 23.8L43.9 23.6L44.2 22.6Q44.5 21.6 44.6 20.5L44.8 19.4L44.7 19.2L44.6 19L42.8 18.1ZM86 18Q85.4 16.1 84.9 15.1Q84.3 14.1 83.4 12.8Q82.4 11.4 81.7 10.7Q80.9 9.9 79.9 9.1Q79 8.4 77.9 7.7Q76.8 7.1 75.9 6.8Q75 6.5 73.7 6.3Q72.3 6.1 70.5 6.3Q68.7 6.5 67.8 6.8Q67 7.1 65.8 7.6Q64.6 8.2 63.7 8.8Q62.7 9.4 61.4 10.4Q60 11.5 57.4 13.9L54.9 16.2L55.4 19.7L56 23.1L56.1 23.3L56.3 23.5L56.5 23.4Q56.8 23.4 57.4 22.9Q58.1 22.4 60.7 20Q63.3 17.5 64.5 16.6Q65.7 15.7 67.4 14.8Q69 14 70.9 13.4Q72.9 12.9 74.4 12.9Q76 12.9 76.9 13.1Q77.8 13.4 78.7 13.7Q79.5 14.1 81.3 15.3Q83 16.5 83.8 17.4Q84.6 18.2 85.4 19.3L86.2 20.4L86.4 20.4L86.6 20.3L86.6 20.1L86.7 19.9L86 18ZM51.3 23.6L51.3 47.2L56.5 42.1L61.7 36.9L58.7 37.5L55.8 38.2L53.5 19.1L51.3 0L51.3 23.6ZM47.3 19.1L45 38.2L42.2 37.6L39.4 37.1L39.2 37L39.1 36.9L44.3 42L49.5 47.2L49.5 23.6L49.5 0L47.3 19.1Z"/>',
+  aplicaciones: ['tarjeta', 'cita', 'vinilo', 'camiseta', 'cartel', 'hoja'],
+
+  // Instagram
+  usuario: 'clinicadentalzaragozasur',
+  categoria: 'Clínica dental',
+  bio: [
+    'Clínica dental en Rosales del Canal, Zaragoza.',
+    'De lunes a jueves, también por la tarde.',
+    'Pide cita: 876 280 428 o WhatsApp 606 898 908.'
+  ],
+  destacadas: [
+    {nombre: 'Cita', dibujo: 'calendario'},
+    {nombre: 'Horario', dibujo: 'reloj'},
+    {nombre: 'Servicios', dibujo: 'agenda'},
+    {nombre: 'Equipo', dibujo: 'grupo'},
+    {nombre: 'Dónde', dibujo: 'pin'}
+  ],
+  historia: {
+    lineas: ['Jueves', 'y viernes'],
+    filas: [['Jueves', '12:00 a 21:00'], ['Viernes', '9:00 a 13:00']],
+    boton: 'Pedir cita',
+    pie: 'Una historia con el horario de final de semana.'
+  },
+  reel: {
+    lineas: ['Pasa y mira', 'la clínica'],
+    foto: 'reel',
+    pie: 'Un recorrido por la clínica, sala a sala.'
+  },
+
+  // Ficha de Google
+  google: {
+    busqueda: 'dentista en Rosales del Canal',
+    categoria: 'Clínica dental en Zaragoza',
+    estado: ['Abierto', 'Cierra a las 20:00'],
+    descripcion: 'Clínica dental en Rosales del Canal, Zaragoza, en la calle Ludwig van Beethoven, 34. Implantes, estética dental, odontología general, endodoncia, periodoncia, odontopediatría y ortodoncia. Instalaciones adaptadas para personas con movilidad reducida.',
+    servicios: [
+      ['Implantes y cirugía', 'Cirugía oral e implantes.'],
+      ['Ortodoncia', 'Brackets metálicos, estéticos e Invisalign.'],
+      ['Odontopediatría', 'Odontología para niños.']
+    ],
+    cambios: [
+      'El botón «Reservar», para pedir cita desde la propia ficha.',
+      'Los tratamientos, uno por uno, en el apartado de servicios.',
+      'Una descripción escrita para quien busca dentista en tu barrio.',
+      'Las fotos de la clínica que ya tienes en la web.',
+      'Una publicación cada semana.'
+    ]
+  },
+
+  // Web
+  web: {
+    titular: ['Clínica dental', 'en Rosales del Canal'],
+    sub: 'Para toda la familia. De lunes a jueves, también por la tarde.',
+    tituloServicios: 'Qué hacemos',
+    servicios: [
+      ['Implantes', 'Cirugía oral e implantes.'],
+      ['Ortodoncia', 'Brackets e Invisalign.'],
+      ['Niños', 'Odontopediatría.']
+    ]
+  },
+  // Horas de ejemplo dentro del horario que comparten de lunes a jueves (12:00 a 20:00)
+  reserva: {
+    servicio: 'Primera cita',
+    dias: [['lun', '18'], ['mar', '19'], ['mié', '20'], ['jue', '21']],
+    diasLargos: ['Lunes 18', 'Martes 19', 'Miércoles 20', 'Jueves 21'],
+    dia: 1,
+    horas: ['12:00', '13:00', '16:00', '17:00', '18:00', '19:00'],
+    ocupadas: ['17:00'],
+    hora: '18:00'
+  },
+
+  // Los 3 mensajes automáticos
+  mensajes: [
+    {titulo: 'Fuera de horario',
+     sale: 'Sale cuando te escriben y la clínica está cerrada.',
+     cuando: 'Domingo', hora: '20:15',
+     cliente: 'Hola, quería pedir cita para esta semana.',
+     respuesta: 'Hola, gracias por escribir a Clínica Dental Zaragoza Sur. Hoy está cerrado; mañana, lunes, abrimos a las 11:00. Dinos tu nombre y qué día y a qué hora te viene bien, y te confirmamos la cita.'},
+    {titulo: 'Recordatorio de la cita',
+     sale: 'Sale el día antes, a la hora que tú elijas.',
+     cuando: 'Lunes', hora: '18:00',
+     respuesta: 'Hola, Andrés. Te recordamos tu cita de mañana, martes 19, a las 18:00, en la calle Ludwig van Beethoven, 34. Si no puedes venir, contesta a este mensaje y te buscamos otra hora.'},
+    {titulo: 'Cambio de cita',
+     sale: 'Sale cuando un paciente avisa de que no puede ir.',
+     cuando: 'Martes', hora: '11:15',
+     cliente: 'Hola, hoy no puedo ir. ¿Se puede cambiar?',
+     respuesta: 'Hola, Andrés. Sin problema. Tenemos el jueves 21 a las 13:00, a las 16:00 o a las 19:00. Dinos cuál te viene mejor.'}
+  ],
+  fraseMensajes: 'Tres mensajes que salen solos. Se escriben una vez, con tu forma de hablar, y tú sigues en consulta.',
+
+  mes: {nombre: 'Febrero', numero: 2, anio: 2027, desde: 2},
+
+  // 8 publicaciones: todo lo que dicen sale de su web
+  publicaciones: [
+    {pieza: {detalle: 'Llama al 876 280 428 o escribe por WhatsApp al 606 898 908.', tipo: 'foto', foto: 'p1', fondo: 1, lineas: ['Pide', 'tu cita'], sub: 'En Beethoven, 34'},
+     texto: 'Para pedir cita en Clínica Dental Zaragoza Sur, llama al 876 280 428 o escribe por WhatsApp al 606 898 908. Estamos en la calle Ludwig van Beethoven, 34, local 2.'},
+    {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Vienes', 'con niños?']},
+     texto: 'En la clínica hay odontopediatría, con instalaciones pensadas para crear un ambiente alegre y un sillón adaptado para los más pequeños.'},
+    {pieza: {tipo: 'dato', fondo: 2, numero: '21:00', unidad: 'los jueves', lineas: ['hasta esa hora', 'hay consulta']},
+     texto: 'Los jueves la consulta es de 12:00 a 21:00.'},
+    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«Salgo tarde', 'de trabajar»'], remate: ['Lunes a miércoles,', 'hasta las 20:00.', 'Jueves, hasta las 21:00.']},
+     texto: '«Salgo tarde de trabajar.» De lunes a miércoles hay consulta hasta las 20:00 y los jueves, hasta las 21:00.'},
+    {pieza: {detalle: 'Instalaciones accesibles para personas con movilidad reducida.', tipo: 'simbolo', fondo: 1, lineas: ['Clínica', 'adaptada'], sub: 'Sin barreras'},
+     texto: 'Las instalaciones son accesibles, sin barreras arquitectónicas, para personas con movilidad reducida.'},
+    {pieza: {tipo: 'lista', fondo: 3, lineas: ['Qué hacemos', 'en la clínica'], pasos: ['Implantes', 'Ortodoncia', 'Odontopediatría', 'Estética dental']},
+     texto: 'Implantes y cirugía oral, estética dental, odontología general, endodoncia, periodoncia, odontopediatría y ortodoncia.'},
+    {pieza: {detalle: 'Pide cita en el 876 280 428.', tipo: 'tabla', fondo: 4, lineas: ['Horario', 'de consulta'], filas: [['L a X', '11:00 a 20:00'], ['Jueves', '12:00 a 21:00'], ['Viernes', '9:00 a 13:00']]},
+     texto: 'Horario de consulta. De lunes a miércoles, de 11:00 a 20:00. Jueves, de 12:00 a 21:00. Viernes, de 9:00 a 13:00.'},
+    {pieza: {tipo: 'arco', fondo: 2, lineas: ['Desde 2015'], sub: ['Para toda', 'la familia']},
+     texto: 'Desde 2015, una clínica dental para toda la familia.'}
+  ],
+
+  // Por dónde empezaríamos
+  mejoras: [
+    ['El icono de\u00a0WhatsApp, arreglado', 'Los tres enlaces de WhatsApp (arriba, abajo y contacto), llevando al chat de la clínica con el prefijo de España.'],
+    ['La cita, con día y hora', 'Un botón para proponer día y hora, enlazado desde Google y desde Instagram.'],
+    ['Instagram, otra vez en marcha', 'Biografía con el teléfono, destacadas con el horario y dos publicaciones por semana.'],
+    ['La financiación, explicada', 'Un solo texto que diga qué plazos hay y en cuáles no hay intereses.'],
+    ['Los tres mensajes automáticos', 'Los dejamos puestos en tu móvil, escritos con tu forma de hablar.']
+  ],
+
+  // Lo que hemos visto: solo hechos comprobados el 01/01/2027
+  visto: {
+    fecha: '1 de enero de 2027',
+    intro: 'Hemos mirado tu web, tu ficha de Google y tu Instagram como lo haría alguien que busca dentista en Zaragoza y todavía no te conoce.',
+    bien: [
+      'El horario está escrito en la web y coincide con lo que hemos visto en tu ficha de Google.',
+      'El teléfono de la web se pulsa para llamar.',
+      'Presentas al equipo con su número de colegiado.',
+      'Dices en la portada que la clínica está adaptada para personas con movilidad reducida.'
+    ],
+    escapa: [
+      {titulo: 'El icono de WhatsApp no abre el chat',
+       hecho: 'El icono de WhatsApp de la cabecera y el del pie de tu web apuntan a http://606898908, que no es una dirección de WhatsApp.',
+       arreglo: 'Los tres enlaces de WhatsApp, llevando al chat de la clínica.'},
+      {titulo: 'Una publicación en Instagram desde julio de 2024',
+       hecho: 'Tu última publicación es del 6 de agosto de 2026 y la anterior, del 30 de julio de 2024. Te siguen 382 personas.',
+       arreglo: 'Dos publicaciones por semana, ya escritas y con tu marca.'},
+      {titulo: 'Dos plazos de financiación',
+       hecho: 'En la portada se lee «Financiación hasta 60 meses» y, en el aviso que se abre, «hasta en 24 meses sin intereses». No se explica la diferencia.',
+       arreglo: 'Un solo texto con los plazos y las condiciones.'}
+    ]
+  },
+
+  // Las cuentas: solo con el horario que publica en su web
+  cuentas: {
+    intro: 'Una cuenta hecha con lo que publicas en tu web: el horario de consulta.',
+    tarjetas: [
+      {titulo: 'Horas',
+       filas: [['La semana tiene', '168 h'], ['Consulta en tu horario', '40 h', '−']],
+       total: ['Con la clínica cerrada', '128 h'],
+       nota: 'En esas horas la clínica está cerrada. Un botón para proponer día y hora funciona las 168.'}
+    ],
+    aviso: 'Son cuentas hechas con el horario de tu web. No prometen ingresos.'
+  },
+
+  // Nuestra propuesta
+  propuesta: {
+    titulo: ['Te lo llevamos', 'todo nosotros.'],
+    texto: 'Lo que has visto en esta página, puesto en marcha y al día todos los meses: la reserva de citas, la ficha de Google y las publicaciones. Tú te dedicas a tus pacientes.',
+    pack: 'Pro',
+    cuota: '299 €/mes',
+    alta: '790 €',
+    altaAntes: '1.100 €',
+    hasta: '31 de enero',
+    incluye: [
+      'Web de hasta 6 páginas, con reservas',
+      'Ficha de Google y posicionamiento en tu zona',
+      '12 publicaciones al mes en 2 redes, 4 de ellas vídeos',
+      'Reservas 24 h',
+      'Panel de citas, clientes y solicitudes',
+      'Estrategia e informe mensual'
+    ],
+    garantias: ['Sin permanencia', 'Todo queda a tu nombre', 'Lo ves antes de pagar'],
+    boton: {texto: 'Quiero que me lo llevéis', enlace: '../../contacto.html'},
+    boton2: {texto: 'Ver packs y precios', enlace: '../../precios.html'}
+  },
+
+  textos: {
+    pasoHoraSub: 'Horas de ejemplo',
+    google: 'Es lo primero que ve quien busca dentista en tu barrio. Así la dejaríamos.',
+    reservar: 'Pedir cita',
+    paraReservar: 'pedir cita',
+    elige: 'día y hora',
+    pasoHora: 'Elige la hora',
+    cartel: ['Pide tu cita', 'por teléfono.']
+  }
+};
+</script>
+<script src="../regalo.js?v=8"></script>
+</body>
+</html>

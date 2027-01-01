@@ -26,7 +26,8 @@ var tel = N.telefono || '';
 var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 var UID = 0;
 var EJ = N.esEjemplo === true;            // negocio inventado: sale el aviso de ejemplo y no los rótulos de «Maqueta»
-var MP = N.marcaPropia === true;          // el negocio ya tiene su marca: no se le propone otra (sin fachada, logotipo ni aplicaciones)
+var MP = N.marcaPropia === true;
+var V2 = N.acabado === 2;               // acabado con más detalle en las piezas: rótulo de oficio y ciudad, texto de apoyo, teléfono al pie y aros finos          // el negocio ya tiene su marca: no se le propone otra (sin fachada, logotipo ni aplicaciones)
 
 /* ---------- Tipo de negocio ---------- */
 // Lo que cambia de un oficio a otro. Cada regalo puede pisar cualquiera de estos textos en NEGOCIO.textos
@@ -40,7 +41,7 @@ var TIPOS = {
     pasoHora: 'Elige la clase y la hora', pasoHoraSub: 'Clases con plaza', enWeb: 'Reservas en', vinilo: 'Ven a probar una clase', calle: 'Del rótulo a la camiseta',
     historiaPie: 'Una historia con las clases de la semana.', gfServicios: 'Servicios', webServicios: 'Qué hacemos',
     simbolo: 'pesa', aplicaciones: ['tarjeta', 'bono', 'vinilo', 'camiseta', 'cartel', 'pase']},
-  clinica: {clientes: 'pacientes', reservar: 'Pedir cita', reservarCorto: 'Pedir cita', paraReservar: 'pedir cita', elige: 'día y hora',
+  clinica: {hablan: 'tus servicios, cómo se pide cita y dónde estás', clientes: 'pacientes', reservar: 'Pedir cita', reservarCorto: 'Pedir cita', paraReservar: 'pedir cita', elige: 'día y hora',
     pasoHora: 'Elige la hora', pasoHoraSub: 'Horas libres', enWeb: 'Citas en', vinilo: 'Con cita previa', calle: 'Del rótulo a la tarjeta de cita',
     historiaPie: 'Una historia con los huecos de la semana.', gfServicios: 'Servicios', webServicios: 'Qué hacemos',
     simbolo: 'cruz', aplicaciones: ['tarjeta', 'cita', 'vinilo', 'camiseta', 'cartel', 'bono']},
@@ -124,7 +125,7 @@ function T(o){
   var l = [].concat(o.l), lh = o.lh || 1.06;
   return '<text x="' + o.x + '" y="' + o.y + '" font-family="' + (o.ff || (o.t ? FT : FM)) + '" font-size="' + o.s + '" fill="' + o.f + '"' +
     (o.a ? ' text-anchor="' + o.a + '"' : '') + (o.i ? ' font-style="italic"' : '') + ' font-weight="' + (o.w || (o.t ? 500 : 400)) + '"' +
-    (o.ls ? ' letter-spacing="' + o.ls + '"' : '') + (o.op ? ' opacity="' + o.op + '"' : '') + (o.mw ? ' data-w="' + o.mw + '"' : '') + '>' +
+    (o.ls ? ' letter-spacing="' + o.ls + '"' : '') + (o.op ? ' opacity="' + o.op + '"' : '') + (o.mw ? ' data-w="' + o.mw + '"' : '') + (V2 ? ' style="font-feature-settings:\'lnum\' 1"' : '') + '>' +
     l.map(function(t, k){ return '<tspan x="' + o.x + '"' + (k ? ' dy="' + lh + 'em"' : '') + '>' + esc(t) + '</tspan>'; }).join('') + '</text>';
 }
 // Símbolo de la marca colocado dentro de otro SVG
@@ -280,21 +281,229 @@ var PLANTILLAS = {
       T({x: 548, y: 950, s: 42, f: C[3], l: may(N.oficio), a: 'middle', t: 1, w: 600, ls: '0.34em', mw: 800});
   }
 };
+
+/* ---------- Acabado 2: las mismas piezas, con más detalle (NEGOCIO.acabado: 2) ---------- */
+// Cada pieza lleva arriba el oficio y la ciudad, abajo el teléfono y el usuario, aros finos en vez de un aro grueso
+// y un texto de apoyo: el que traiga (pieza.detalle) o las primeras frases de su pie de foto que quepan. pieza.detalle: false lo quita.
+var ROT = N.rotulo || (String(N.oficio || '').charAt(0).toLocaleUpperCase('es') + String(N.oficio || '').slice(1));
+var LIENZO = document.createElement('canvas').getContext('2d');
+var ABREV = /^(c|dra?|avda|pza|sra?|n|núm|tel|aprox|pág|etc)\.$/i;
+function oraciones(txt){
+  var o = [], a = '';
+  String(txt).split(/\s+/).forEach(function(w){
+    if (!w) return;
+    a = a ? a + ' ' + w : w;
+    if (/[.!?]["»”)]?$/.test(w) && !ABREV.test(w)){ o.push(a); a = ''; }
+  });
+  if (a) o.push(a);
+  return o;
+}
+function partir(txt, s, ancho){
+  LIENZO.font = '500 ' + s + 'px ' + FT;
+  // Un teléfono, un precio o un «n.º 6» no se parten entre dos líneas
+  txt = String(txt).replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/(\d) €/g, '$1\u00a0€').replace(/n\.º /g, 'n.º\u00a0').replace(/(^|[ (])(C|Dra?|Avda|Pza)\. /g, '$1$2.\u00a0');
+  function corta(w){
+    var pal = txt.split(/[ \n\t]+/), ls = [], l = '';
+    pal.forEach(function(x){ var k = l ? l + ' ' + x : x; if (l && LIENZO.measureText(k).width * 1.04 > w){ ls.push(l); l = x; } else l = k; });
+    if (l) ls.push(l);
+    return ls;
+  }
+  var ls = corta(ancho);
+  // Que la última línea no se quede en una palabra suelta: se estrecha un poco la caja mientras no añada líneas
+  for (var k = 1; k <= 4 && ls.length > 1 && ls[ls.length - 1].length < 12; k++){
+    var otra = corta(ancho * (1 - k * .07));
+    if (otra.length !== ls.length) break;
+    ls = otra;
+  }
+  return ls;
+}
+function apoyo(p, s, ancho, max, sinPregunta){
+  if (p.detalle === false || max < 1) return [];
+  if (p.detalle) return typeof p.detalle === 'string' ? partir(p.detalle, s, ancho) : p.detalle;
+  var fr = oraciones(p.det || ''), t = '', ls = [];
+  if (sinPregunta && fr.length > 1 && /\?["»”]?$/.test(fr[0])) fr.shift();
+  for (var i = 0; i < fr.length; i++){
+    var k = partir(t ? t + ' ' + fr[i] : fr[i], s, ancho);
+    if (k.length > max) break;
+    t = t ? t + ' ' + fr[i] : fr[i]; ls = k;
+  }
+  return ls;
+}
+function ondas(cx, cy, r0, n, paso, col, op){
+  for (var i = 0, o = ''; i < n; i++) o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r0 + i * paso) + '" fill="none" stroke="' + col + '" stroke-width="2.5" opacity="' + (op * (1 - i / (n + .6))).toFixed(3) + '"/>';
+  return o;
+}
+function raya(x, y, col){ return '<rect x="' + x + '" y="' + y + '" width="110" height="6" fill="' + col + '"/>'; }
+// Marcas de corte en las esquinas y un foco de luz: la pieza deja de ser un color plano
+function fondo2(e, tipo){
+  var m = '<path d="M40 70V40H70M1010 40H1040V70M1040 1280V1310H1010M70 1310H40V1280" fill="none" stroke="' + (tipo === 'foto' ? '#fff' : e.fg) + '" stroke-width="2.5" opacity="' + (tipo === 'foto' ? '.6' : '.36') + '"/>';
+  if (tipo === 'foto') return m;
+  var id = 'rgl' + (++NF);
+  return '<defs><radialGradient id="' + id + '" cx="0" cy="1" r=".78"><stop offset="0" stop-color="' + e.ac + '" stop-opacity=".3"/><stop offset="1" stop-color="' + e.ac + '" stop-opacity="0"/></radialGradient></defs>' +
+    '<rect width="1080" height="1350" fill="url(#' + id + ')"/>' + m;
+}
+// Sello redondo de la marca, con el oficio y la ciudad alrededor
+function sello(cx, cy, r, col, ang){
+  var id = 'rgs' + (++NF), rt = r - 35, ri = r - 54, ts = ri * 1.22,
+      txt = [ROT, N.ciudad || N.nombreCorto].map(may).join('  \u00b7  ') + '  \u00b7  ';
+  return '<g transform="rotate(' + (ang || 0) + ' ' + cx + ' ' + cy + ')"><defs><path id="' + id + '" d="M' + cx + ' ' + (cy - rt) + 'a' + rt + ' ' + rt + ' 0 1 1 0 ' + (2 * rt) + 'a' + rt + ' ' + rt + ' 0 1 1 0 ' + (-2 * rt) + '"/></defs>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="3"/>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="' + ri + '" fill="none" stroke="' + col + '" stroke-width="1.8" opacity=".6"/>' +
+    '<text font-family="' + FT + '" font-size="' + (r * .19).toFixed(1) + '" font-weight="700" fill="' + col + '" letter-spacing="3" data-circ="' + (2 * Math.PI * rt).toFixed(1) + '"><textPath href="#' + id + '">' + esc(txt) + '</textPath></text>' +
+    sim(cx - ts / 2, cy - ts / 2, ts, col) + '</g>';
+}
+// Icono del tema de la publicación (horario, dónde, teléfono, cita), dentro de un aro
+function tema(p){
+  var t = [].concat(p.lineas || []).join(' ').toLowerCase(), tf = (p.filas || []).map(function(f){ return f.join(' '); }).join(' ');
+  if (/horario|abrimos|abierto|lunes|martes|viernes|s\u00e1bado|\d:\d\d/.test(t) || /\d:\d\d/.test(tf)) return 'reloj';
+  if (/d\u00f3nde|plaza|calle|paseo|avda|avenida|centros|parking|aparca|coche|llegar/.test(t)) return 'pin';
+  if (/tel\u00e9fono|ll\u00e1ma|llama|whatsapp/.test(t)) return 'tel';
+  if (/\bcita\b|reserva/.test(t)) return 'cal';
+  return '';
+}
+function aro(cx, cy, k, e){
+  return '<circle cx="' + cx + '" cy="' + cy + '" r="62" fill="none" stroke="' + e.fg + '" stroke-width="2.5" opacity=".45"/>' +
+    '<g transform="translate(' + (cx - 33.6) + ' ' + (cy - 33.6) + ') scale(2.8)" fill="none" stroke="' + e.ac + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + I[k] + '</g>';
+}
+function anchoTexto(ls, fuente){
+  LIENZO.font = fuente;
+  return Math.max.apply(null, [0].concat([].concat(ls || []).map(function(t){ return LIENZO.measureText(t).width; }))) * 1.08;
+}
+function cabeza(e, sinSim){
+  return (sinSim ? '' : sim(80, 84, 92, e.ac)) +
+    T({x: 1000, y: 124, s: 30, f: e.fg, l: ROT, a: 'end', t: 1, w: 700, mw: 520}) +
+    (N.ciudad ? T({x: 1000, y: 164, s: 30, f: e.fg, l: N.ciudad, a: 'end', t: 1, op: .72, mw: 520}) : '');
+}
+function piePieza2(e){
+  return '<path d="M80 1212H1000" stroke="' + e.fg + '" stroke-width="2" opacity=".3"/>' + sim(80, 1236, 58, e.ac) +
+    T({x: 154, y: 1284, s: 46, f: e.fg, l: N.nombreCorto, mw: 400}) +
+    (tel ? T({x: 1000, y: 1264, s: 32, f: e.fg, l: tel, a: 'end', t: 1, w: 700, mw: 400}) + T({x: 1000, y: 1302, s: 26, f: e.fg, l: '@' + N.usuario, a: 'end', t: 1, op: .72, mw: 420})
+         : T({x: 1000, y: 1280, s: 30, f: e.fg, l: '@' + N.usuario, a: 'end', t: 1, op: .78, mw: 400}));
+}
+// Titular abajo a la izquierda, con su dato y su texto de apoyo: sirve para «titular» y para «foto»
+function titularBajo(p, e, conIcono){
+  var n = p.lineas.length, s = 168, d = apoyo(p, 38, 880, 3), o = '', y = 1150, arriba = 0;
+  if (d.length){ y -= (d.length - 1) * 52; o += T({x: 80, y: y, s: 38, f: e.fg, l: d, t: 1, lh: 1.37, op: .86, mw: 900}); arriba = y; y -= 82; }
+  if (p.sub){ if (!d.length) y = 1140; o += T({x: 80, y: y, s: 46, f: e.fg, l: p.sub, t: 1, w: 700, mw: 900}); arriba = y; }
+  if (arriba){ o += raya(80, arriba - 84, e.ac); y = arriba - 146; } else y = 1090;
+  var yt = y - (n - 1) * s * 1.04, ic = conIcono ? tema(p) : '', yi = yt - s * .8 - 96;
+  if (ic && yi - 62 >= 236) o += aro(142, yi, ic, e);
+  return T({x: 76, y: yt, s: s, f: e.fg, l: p.lineas, lh: 1.04, mw: 930}) + o;
+}
+var PL2 = {
+  foto: function(p, e){
+    var id = 'rgt' + (++NF);
+    return fotoFondo(rutaFoto(p.foto), 1080, 1350, p.encuadre) + '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + C[1] + '" stop-opacity=".78"/><stop offset="1" stop-color="' + C[1] + '" stop-opacity="0"/></linearGradient></defs>' +
+      '<rect width="1080" height="340" fill="url(#' + id + ')"/>' + cabeza(e) + titularBajo(p, e);
+  },
+  titular: function(p, e){
+    return '<circle cx="870" cy="250" r="330" fill="none" stroke="' + mix(e.bg, e.fg, .09) + '" stroke-width="92"/>' + ondas(870, 250, 416, 5, 44, e.fg, .2) + cabeza(e) + titularBajo(p, e, true);
+  },
+  pregunta: function(p, e){
+    var n = p.lineas.length, yq = 450, yl = yq + (n - 1) * 150, max = Math.min(6, Math.floor((1150 - (yl + 166)) / 58) + 1), d = apoyo(p, 42, 880, max, true);
+    return T({x: 1090, y: 1150, s: 1340, f: mix(e.bg, e.fg, .08), l: '?', a: 'end', i: 1}) + cabeza(e) +
+      T({x: 80, y: yq, s: 134, f: e.fg, l: p.lineas, i: 1, lh: 1.12, mw: 900}) +
+      (d.length ? raya(80, yl + 64, e.ac) + T({x: 80, y: yl + 166, s: 42, f: e.fg, l: d, t: 1, lh: 1.38, op: .92, mw: 900})
+                : (p.sub ? T({x: 80, y: 1120, s: 44, f: e.fg, l: p.sub, t: 1, op: .9, mw: 900}) : ''));
+  },
+  dato: function(p, e){
+    var d = apoyo(p, 36, 880, 3), y = 590, o = ondas(1010, 240, 150, 7, 50, e.fg, .2) + cabeza(e);
+    o += T({x: 64, y: y, s: 500, f: e.ac, l: p.numero, w: 500, ls: '-0.03em', mw: 930});
+    if (p.unidad){ y += 132; o += T({x: 84, y: y, s: 112, f: e.fg, l: p.unidad, i: 1, mw: 900}); }
+    y += 46; o += raya(84, y, e.fg);
+    y += 104; o += T({x: 84, y: y, s: 72, f: e.fg, l: p.lineas, lh: 1.14, mw: 900});
+    if (d.length) o += T({x: 84, y: 1150 - (d.length - 1) * 50, s: 36, f: e.fg, l: d, t: 1, lh: 1.39, op: .88, mw: 900});
+    var ys = p.unidad ? 930 : 850, wl = Math.max(anchoTexto(p.lineas, '400 72px ' + FM), p.unidad ? anchoTexto(p.unidad, 'italic 400 112px ' + FM) : 0);
+    if (wl < 560 && ys + 128 < 1150 - d.length * 50 - 16) o += sello(850, ys, 128, e.fg, -10);
+    return o;
+  },
+  cita: function(p, e){
+    var hay = anchoTexto(p.remate, '500 58px ' + FT) < 560;
+    return (hay ? ondas(850, 1000, 172, 6, 46, e.fg, .2) + sello(850, 1000, 128, e.fg, 8) : ondas(1010, 1010, 130, 7, 50, e.fg, .18)) + cabeza(e, true) + T({x: 60, y: 372, s: 470, f: e.ac, l: '«'}) +
+      T({x: 80, y: 560, s: 156, f: e.fg, l: p.lineas, i: 1, lh: 1.08, mw: 920}) + raya(80, 800, e.ac) +
+      T({x: 80, y: 900, s: 58, f: e.fg, l: p.remate || [], t: 1, lh: 1.34, mw: 900});
+  },
+  simbolo: function(p, e){
+    var ys = 262 + (p.lineas.length - 1) * 183 + 96, d = apoyo(p, 36, 420, 5);
+    return '<svg x="0" y="0" width="1080" height="1200" viewBox="0 0 1080 1200" overflow="hidden">' + sim(430, 480, 1000, e.bg === C[1] ? mix(C[1], C[2], .9) : mix(e.bg, e.fg, .14)) + '</svg>' +
+      T({x: 76, y: 262, s: 176, f: e.fg, l: p.lineas, lh: 1.04, mw: 930}) +
+      (p.sub ? T({x: 80, y: ys, s: 46, f: e.fg, l: p.sub, t: 1, w: 700, mw: 620}) : '') +
+      (d.length ? raya(80, ys + 44, e.fg) + T({x: 80, y: ys + 126, s: 36, f: e.fg, l: d, t: 1, lh: 1.39, op: .92, mw: 440}) : '');
+  },
+  lista: function(p, e){
+    var o = cabeza(e), y0 = 540;
+    if (76 + anchoTexto(p.lineas[0], '400 110px ' + FM) < 850) o = ondas(938, 300, 100, 5, 46, e.fg, .17) + o + aro(938, 300, tema(p) || 'check', e);
+    o += T({x: 78, y: 330, s: 110, f: e.fg, l: p.lineas, lh: 1.08, mw: 930});
+    (p.pasos || []).forEach(function(t, i){
+      var y = y0 + i * 152;
+      o += '<path d="M80 ' + y + 'H1000" stroke="' + e.fg + '" stroke-width="2" opacity=".3"/>' +
+        T({x: 84, y: y + 106, s: 98, f: e.ac, l: String(i + 1), i: 1}) +
+        T({x: 220, y: y + 96, s: 54, f: e.fg, l: t, t: 1, w: 600, mw: 780});
+    });
+    return o + '<path d="M80 ' + (y0 + (p.pasos || []).length * 152) + 'H1000" stroke="' + e.fg + '" stroke-width="2" opacity=".3"/>';
+  },
+  tabla: function(p, e){
+    var f = p.filas || [], ic = 76 + anchoTexto(p.lineas[0], '400 150px ' + FM) < 850 ? tema(p) : '',
+        o = (ic ? ondas(938, 340, 100, 6, 46, e.fg, .17) : ondas(1010, 240, 150, 6, 50, e.fg, .16)) + cabeza(e) + (ic ? aro(938, 340, ic, e) : '') +
+            T({x: 76, y: 384, s: 150, f: e.fg, l: p.lineas, lh: 1.04, mw: 930}), y0 = 610, fin = y0 + f.length * 150;
+    f.forEach(function(x, i){
+      var y = y0 + i * 150;
+      o += '<path d="M80 ' + y + 'H1000" stroke="' + e.fg + '" stroke-width="2" opacity=".3"/>' +
+        T({x: 80, y: y + 100, s: 86, f: e.fg, l: x[0], i: 1, mw: 520}) +
+        T({x: 1000, y: y + 93, s: 44, f: e.fg, l: x[1], a: 'end', t: 1, w: 600, mw: 380});
+    });
+    o += '<path d="M80 ' + fin + 'H1000" stroke="' + e.fg + '" stroke-width="2" opacity=".3"/>';
+    var d = apoyo(p, 36, 880, Math.floor((1156 - (fin + 76)) / 50) + 1);
+    if (d.length) o += T({x: 80, y: fin + 76, s: 36, f: e.fg, l: d, t: 1, lh: 1.39, op: .88, mw: 900});
+    else if (p.sub) o += T({x: 80, y: 1120, s: 42, f: e.fg, l: p.sub, t: 1, op: .9, mw: 900});
+    return o;
+  },
+  arco: function(p, e){
+    var dentro = lum(e.fg) < .3 ? C[4] : C[1], sub = [].concat(p.sub || []);
+    return '<path d="M134 1140V540a406 406 0 0 1 812 0v600" fill="none" stroke="' + e.fg + '" stroke-width="2.5" opacity=".38"/>' +
+      '<path d="M98 1140V540a442 442 0 0 1 884 0v600" fill="none" stroke="' + e.fg + '" stroke-width="2.5" opacity=".2"/>' +
+      '<path d="M170 1140V540a370 370 0 0 1 740 0v600z" fill="' + e.fg + '"/>' +
+      '<path d="M206 1140V540a334 334 0 0 1 668 0v600" fill="none" stroke="' + e.bg + '" stroke-width="3" opacity=".7"/>' +
+      sim(480, 330, 120, e.bg) +
+      T({x: 540, y: 660, s: 128, f: dentro, l: p.lineas, a: 'middle', lh: 1.08, mw: 590}) +
+      (sub.length ? '<rect x="485" y="' + (660 + (p.lineas.length - 1) * 138 + 74) + '" width="110" height="5" fill="' + e.bg + '"/>' +
+        T({x: 540, y: 660 + (p.lineas.length - 1) * 138 + 176, s: 46, f: dentro, l: sub, a: 'middle', t: 1, w: 600, lh: 1.32, mw: 560}) : '');
+  },
+  logo: function(p, e){
+    return '<rect x="46" y="46" width="988" height="1258" fill="none" stroke="' + C[2] + '" stroke-width="2.5" opacity=".8"/>' +
+      '<rect x="64" y="64" width="952" height="1222" fill="none" stroke="' + C[2] + '" stroke-width="1.5" opacity=".4"/>' +
+      ondas(540, 460, 196, 5, 40, C[2], .34) +
+      sim(410, 330, 260, C[2]) + T({x: 540, y: 850, s: 230, f: C[4], l: N.nombreCorto, a: 'middle', mw: 860}) +
+      T({x: 548, y: 950, s: 42, f: C[3], l: may(N.oficio), a: 'middle', t: 1, w: 600, ls: '0.34em', mw: 800}) +
+      (N.ciudad ? '<path d="M500 1150H580" stroke="' + C[2] + '" stroke-width="2.5"/>' + T({x: 540, y: 1216, s: 50, f: C[4], l: N.ciudad, a: 'middle', i: 1, op: .92, mw: 700}) : '');
+  }
+};
 function pieza(p, cls){
   var e = esq(p.fondo || 1), tipo = PLANTILLAS[p.tipo] ? p.tipo : 'titular';
   if (tipo === 'foto'){ if (rutaFoto(p.foto)) e = esq(1); else tipo = 'titular'; }
   var alt = tipo === 'logo' ? 'Logotipo de ' + N.nombre : 'Imagen: ' + [].concat(p.numero || [], p.unidad || [], p.lineas || []).join(' ');
   return '<svg class="rg-pz' + (cls ? ' ' + cls : '') + '" viewBox="0 0 1080 1350" role="img" aria-label="' + esc(alt) + '">' +
-    '<rect width="1080" height="1350" fill="' + e.bg + '"/>' + PLANTILLAS[tipo](p, e) + (tipo === 'logo' ? '' : piePieza(e)) + '</svg>';
+    '<rect width="1080" height="1350" fill="' + e.bg + '"/>' + (V2 && tipo !== 'logo' && tipo !== 'foto' ? fondo2(e, tipo) : '') + (V2 && PL2[tipo] ? PL2[tipo] : PLANTILLAS[tipo])(p, e) +
+    (V2 && tipo === 'foto' ? fondo2(e, tipo) : '') + (tipo === 'logo' ? '' : (V2 ? piePieza2(e) : piePieza(e))) + '</svg>';
 }
 var P = N.publicaciones;
+if (V2) P.forEach(function(x){ if (x.pieza && x.pieza.det == null) x.pieza.det = x.texto || ''; });
 var PORTADA = {tipo: 'logo', fondo: 1};
 
 // Historia y portada de reel (SVG de 1080 × 1920)
-function historia(){
+function historia1(){
   var h = N.historia, o = '<svg class="rg-pz" viewBox="0 0 1080 1920" role="img" aria-label="Historia: ' + esc(h.lineas.join(' ')) + '">' +
     '<rect width="1080" height="1920" fill="' + C[3] + '"/><circle cx="930" cy="560" r="330" fill="none" stroke="' + mix(C[3], C[1], .1) + '" stroke-width="92"/>';
-  o += '<rect x="36" y="60" width="330" height="7" rx="3.5" fill="#fff"/><rect x="378" y="60" width="330" height="7" rx="3.5" fill="#fff" opacity=".45"/><rect x="720" y="60" width="324" height="7" rx="3.5" fill="#fff" opacity=".45"/>';
+  if (V2){
+    o += ondas(930, 560, 416, 5, 44, C[1], .2) + '<svg x="0" y="1180" width="1080" height="740" viewBox="0 1180 1080 740" overflow="hidden">' + sim(520, 1230, 800, mix(C[3], C[1], .07)) + '</svg>';
+    if (N.ciudad){
+      LIENZO.font = '700 44px ' + FT;
+      var wc = Math.round(LIENZO.measureText(N.ciudad).width * 1.04) + 126;
+      o += '<g transform="rotate(-3 200 330)"><rect x="80" y="286" width="' + wc + '" height="88" rx="44" fill="' + C[1] + '"/><g transform="translate(106 306) scale(.48)" color="' + C[2] + '">' + D.pin + '</g>' +
+        T({x: 168, y: 346, s: 44, f: C[4], l: N.ciudad, t: 1, w: 700}) + '</g>';
+    }
+  }
+  o += hBarras(0);
   o += '<circle cx="96" cy="150" r="46" fill="' + C[1] + '"/>' + sim(68, 122, 56, C[2]) + T({x: 164, y: 164, s: 40, f: C[1], l: N.usuario, t: 1, w: 700, mw: 600});
   o += T({x: 76, y: 640, s: 190, f: C[1], l: h.lineas, lh: 1.04, mw: 930});
   var y0 = 940;
@@ -310,17 +519,87 @@ function historia(){
     '<g transform="translate(900 1770) scale(3.4)" fill="none" stroke="' + C[1] + '" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + I.corazon + '</g>';
   return o + '</svg>';
 }
+// Piezas comunes de las pantallas de la historia
+function hBarras(k){
+  for (var i = 0, o = ''; i < 3; i++) o += '<rect x="' + (36 + i * 342) + '" y="60" width="' + (i < 2 ? 330 : 324) + '" height="7" rx="3.5" fill="#fff"' + (i > k ? ' opacity=".45"' : '') + '/>';
+  return o;
+}
+function hCabeza(oscuro){
+  return '<circle cx="96" cy="150" r="46" fill="' + (oscuro ? C[4] : C[1]) + '"/>' + sim(68, 122, 56, oscuro ? C[1] : C[2]) + T({x: 164, y: 164, s: 40, f: oscuro ? C[4] : C[1], l: N.usuario, t: 1, w: 700, mw: 600});
+}
+function hPie(col){
+  return '<rect x="40" y="1760" width="800" height="104" rx="52" fill="none" stroke="' + col + '" stroke-width="3" opacity=".6"/>' + T({x: 90, y: 1826, s: 40, f: col, l: 'Enviar mensaje', t: 1, op: .75}) +
+    '<g transform="translate(900 1770) scale(3.4)" fill="none" stroke="' + col + '" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + I.corazon + '</g>';
+}
+function hEnlace(txt, y, ang){
+  return '<g transform="rotate(' + ang + ' 540 ' + (y + 58) + ')"><rect x="300" y="' + y + '" width="480" height="116" rx="26" fill="#fff"/><g transform="translate(340 ' + (y + 34) + ') scale(2)" fill="none" stroke="' + C[1] + '" stroke-width="2.2" stroke-linecap="round">' + I.enlace + '</g>' +
+    T({x: 412, y: y + 76, s: 50, f: C[1], l: txt, t: 1, w: 800, mw: 330}) + '</g>';
+}
+// Plano dibujado con los colores de la marca
+function plano(x, y, w, h){
+  var id = 'rgp' + (++NF), k = w / 300, calle = mix(C[3], '#ffffff', .8);
+  return '<defs><clipPath id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="36"/></clipPath></defs>' +
+    '<g clip-path="url(#' + id + ')"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + mix(C[3], C[1], .1) + '"/>' +
+    '<g transform="translate(' + x + ' ' + y + ') scale(' + k.toFixed(3) + ')">' +
+    '<path d="M-10 52L310 30M-10 142L310 112M66 -10L92 210M214 -10L232 210" stroke="' + calle + '" stroke-width="17"/><path d="M-10 98L310 80M150 -10L160 210" stroke="' + calle + '" stroke-width="7"/>' +
+    '<path d="M101 58l40-3.5 2.6 28-40 4z" fill="' + mix(C[3], C[2], .45) + '"/><path d="M243 124l70-7v60l-66 6z" fill="' + mix(C[3], C[1], .2) + '"/>' +
+    '<g transform="translate(20 -30)"><path d="M150 66c-20 0-34 15-34 33 0 24 34 58 34 58s34-34 34-58c0-18-14-33-34-33z" fill="' + C[1] + '" stroke="#fff" stroke-width="3"/><g transform="translate(135 82) scale(.3)" color="' + C[2] + '">' + SIMBOLO + '</g></g>' +
+    '</g></g><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="36" fill="none" stroke="' + C[1] + '" stroke-width="2.5" opacity=".3"/>';
+}
+function historia2(){
+  var dir = (N.direccion || N.ciudad || '').replace(/ ([A-ZÁÉÍÓÚÑ]), (\d)/g, '\u00a0$1,\u00a0$2'), lugar = N.localidad || N.ciudad, s = 54, dl = dir ? partir(dir, s, 900) : [];
+  if (dl.length > 2){ s = 44; dl = partir(dir, s, 900).slice(0, 3); }
+  var o = '<svg class="rg-pz" viewBox="0 0 1080 1920" role="img" aria-label="Historia: dónde estamos, ' + esc(dir) + '">' +
+    '<rect width="1080" height="1920" fill="' + C[3] + '"/><circle cx="130" cy="1690" r="330" fill="none" stroke="' + mix(C[3], C[1], .1) + '" stroke-width="92"/>' + ondas(130, 1690, 416, 5, 44, C[1], .2) +
+    hBarras(1) + hCabeza() + T({x: 76, y: 480, s: 190, f: C[1], l: ['Dónde', 'estamos'], lh: 1.04, mw: 930}) + plano(80, 790, 920, 520);
+  if (lugar){
+    LIENZO.font = '700 44px ' + FT;
+    var wc = Math.round(LIENZO.measureText(lugar).width * 1.04) + 126;
+    o += '<g transform="rotate(-4 200 800)"><rect x="110" y="748" width="' + wc + '" height="88" rx="44" fill="' + C[1] + '"/><g transform="translate(136 768) scale(.48)" color="' + C[2] + '">' + D.pin + '</g>' +
+      T({x: 198, y: 808, s: 44, f: C[4], l: lugar, t: 1, w: 700}) + '</g>';
+  }
+  o += T({x: 80, y: 1408, s: s, f: C[1], l: dl, t: 1, w: 600, lh: 1.3, mw: 920}) + hEnlace('Cómo llegar', 1584, 3) + hPie(C[1]);
+  return o + '</svg>';
+}
+function historia3(){
+  var h = N.historia, bt = h.boton || 'Pedir cita', c = bt.indexOf(' '), bl = c > 0 ? [bt.slice(0, c), bt.slice(c + 1)] : [bt];
+  var o = '<svg class="rg-pz" viewBox="0 0 1080 1920" role="img" aria-label="Historia: ' + esc(bt) + (tel ? ', ' + esc(tel) : '') + '">' +
+    '<rect width="1080" height="1920" fill="' + C[1] + '"/><svg x="0" y="1040" width="1080" height="880" viewBox="0 1040 1080 880" overflow="hidden">' + sim(330, 1120, 980, mix(C[1], C[2], .14)) + '</svg>' +
+    hBarras(2) + hCabeza(true) + sello(872, 392, 128, C[2], 12) + T({x: 76, y: 720, s: 200, f: C[4], l: bl, lh: 1.04, mw: 930});
+  var y = 720 + (bl.length - 1) * 208;
+  if (tel) o += raya(80, y + 76, C[2]) + T({x: 76, y: y + 250, s: 150, f: C[2], l: tel, w: 500, mw: 930});
+  o += '<g transform="rotate(-2 540 1400)"><rect x="150" y="1262" width="780" height="290" rx="40" fill="#fff"/>' +
+    T({x: 540, y: 1350, s: 56, f: C[1], l: '¿Alguna duda?', a: 'middle', t: 1, w: 800, mw: 680}) +
+    '<rect x="200" y="1392" width="680" height="112" rx="24" fill="#EEEEF1"/>' + T({x: 540, y: 1462, s: 42, f: '#85858F', l: 'Escribe algo…', a: 'middle', t: 1, mw: 600}) + '</g>' +
+    hEnlace(bt, 1604, 3) + hPie(C[4]);
+  return o + '</svg>';
+}
+function historia(){
+  if (!V2) return historia1();
+  return '<div class="rg-hs" data-k="0" role="button" tabindex="0" aria-label="Historia de tres pantallas. Toca para ver la siguiente." style="display:grid;cursor:pointer">' +
+    [historia1(), historia2(), historia3()].map(function(f, k){ return f.replace('<svg class="rg-pz"', '<svg class="rg-pz" style="grid-area:1/1;transition:opacity .3s' + (k ? ';opacity:0' : '') + '"'); }).join('') + '</div>';
+}
 function reel(){
   var r = N.reel, o = '<svg class="rg-pz" viewBox="0 0 1080 1920" role="img" aria-label="Portada del reel: ' + esc(r.lineas.join(' ')) + '">' +
     '<rect width="1080" height="1920" fill="' + C[1] + '"/>' + (rutaFoto(r.foto) ? fotoFondo(rutaFoto(r.foto), 1080, 1920, r.encuadre) :
     '<svg x="0" y="0" width="1080" height="1920" viewBox="0 0 1080 1920" overflow="hidden">' + sim(420, 700, 1100, mix(C[1], C[2], .9)) + '</svg>');
   o += T({x: 76, y: 420, s: 180, f: C[4], l: r.lineas, lh: 1.06, mw: 930});
   o += '<circle cx="180" cy="1180" r="98" fill="none" stroke="' + C[4] + '" stroke-width="6"/><path d="M152 1128v104l88-52z" fill="' + C[4] + '"/>';
+  if (V2 && rutaFoto(r.foto)){ var idr = 'rgt' + (++NF); o = o.replace(/<text/, '<defs><linearGradient id="' + idr + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + C[1] + '" stop-opacity=".82"/><stop offset=".7" stop-color="' + C[1] + '" stop-opacity=".5"/><stop offset="1" stop-color="' + C[1] + '" stop-opacity="0"/></linearGradient></defs><rect width="1080" height="760" fill="url(#' + idr + ')"/><text'); }
+  if (V2) o += T({x: 80, y: 170, s: 38, f: C[4], l: ROT, t: 1, w: 700, mw: 700}) + (N.ciudad ? T({x: 80, y: 220, s: 38, f: C[4], l: N.ciudad, t: 1, op: .75, mw: 700}) : '') +
+    '<circle cx="180" cy="1180" r="134" fill="none" stroke="' + C[4] + '" stroke-width="2.5" opacity=".42"/><circle cx="180" cy="1180" r="172" fill="none" stroke="' + C[4] + '" stroke-width="2.5" opacity=".22"/>' +
+    '<rect x="40" y="1868" width="1000" height="6" rx="3" fill="#fff" opacity=".3"/><rect x="40" y="1868" width="300" height="6" rx="3" fill="#fff"/>';
   // interfaz del reel
   var lado = [['corazon', 1250], ['comentario', 1400], ['avion', 1550]];
   lado.forEach(function(x){ o += '<g transform="translate(948 ' + x[1] + ') scale(3.4)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + I[x[0]] + '</g>'; });
-  o += '<circle cx="96" cy="1690" r="44" fill="' + C[4] + '"/>' + sim(70, 1664, 52, C[1]) + T({x: 160, y: 1704, s: 38, f: '#fff', l: N.usuario, t: 1, w: 700, mw: 560});
-  o += T({x: 60, y: 1800, s: 36, f: '#fff', l: r.pie, t: 1, op: .92, mw: 840});
+  o += '<circle cx="96" cy="1690" r="44" fill="' + C[4] + '"/>' + sim(70, 1664, 52, C[1]) + T({x: 160, y: V2 && N.ciudad ? 1690 : 1704, s: 38, f: '#fff', l: N.usuario, t: 1, w: 700, mw: 560});
+  if (V2){
+    o += sello(912, 178, 96, C[4], 10) +
+      (N.ciudad ? '<g transform="translate(158 1716) scale(1.3)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".85">' + I.pin + '</g>' + T({x: 196, y: 1741, s: 30, f: '#fff', l: N.ciudad, t: 1, op: .85, mw: 500}) : '') +
+      T({x: 60, y: 1794, s: 36, f: '#fff', l: r.pie, t: 1, op: .92, mw: 840}) +
+      '<g transform="translate(58 1812) scale(1.3)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".8"><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/><path d="M9.5 18V6l10-2v12"/></g>' +
+      T({x: 100, y: 1840, s: 28, f: '#fff', l: 'Audio original · ' + N.usuario, t: 1, op: .8, mw: 760});
+  } else o += T({x: 60, y: 1800, s: 36, f: '#fff', l: r.pie, t: 1, op: .92, mw: 840});
   return o + '</svg>';
 }
 
@@ -624,6 +903,7 @@ if (!MP) H += '<section class="fondo rg-id" data-bloque="marca"><div class="wrap
 
 // aplicaciones
 var H2 = N.horarioDias || [];
+var EST = (N.google && N.google.estado && N.google.estado[0]) ? N.google.estado : null;   // sin horario publicado no se inventa «Abierto»
 var Wb = N.web;
 var R = N.reserva;
 var tarjetas = '<div class="rg-tjs"><div class="rg-tj rg-tj-r"><div class="n"><b>' + esc(N.nombreCorto) + '</b><small>' + esc(N.oficio) + '</small></div><p>' + esc(N.direccion) + '<br>' + esc(tel) + '<br>' + esc(N.horario) + '<br>@' + esc(N.usuario) + '</p><span class="rg-bd">' + simSVG() + '</span></div><div class="rg-tj rg-tj-a">' + logo() + '</div></div>';
@@ -690,11 +970,11 @@ var perfil = '<div class="fono rg-fono"><span class="fono-isla"></span><div clas
   '<div class="ig-rej">' + orden.map(function(i){ return i === 'p' ? '<span>' + pieza(PORTADA) + '</span>' : '<a href="#pub-' + (i + 1) + '" data-pub="' + i + '" aria-label="Ver la publicación ' + (i + 1) + '">' + pieza(P[i].pieza) + '</a>'; }).join('') + '</div>' +
   '<div class="ig-nav">' + ic('casa') + ic('lupa') + ic('plus') + ic('reels') + '<span class="rg-av">' + simSVG() + '</span></div></div></div>';
 H += '<section id="instagram" class="rg-am" data-bloque="instagram"><div class="wrap"><div class="rg-cab2"><h2>' + L('Tu Instagram,', 'tal como quedaría.') + '</h2>' +
-  '<p class="intro">Quien entra al perfil ve de un vistazo qué haces, dónde estás y cómo ' + esc(tx('paraReservar')) + '. ' + (MP ? 'Las nueve publicaciones llevan tu marca y hablan de lo tuyo: tus horarios, tus precios y cómo trabajas.' + (N.coloresSuavizados ? ' Hemos suavizado tus colores; si prefieres los de siempre, se quedan los de siempre.' : '') : 'Las nueve publicaciones llevan tus colores y tu letra, y se nota que son tuyas sin leer el nombre.') + '</p></div>' +
+  '<p class="intro">Quien entra al perfil ve de un vistazo qué haces, dónde estás y cómo ' + esc(tx('paraReservar')) + '. ' + (MP ? 'Las nueve publicaciones llevan tu marca y hablan de lo tuyo: ' + esc(tx('hablan') || 'tus horarios, tus precios y cómo trabajas') + '.' + (N.coloresSuavizados ? ' Hemos suavizado tus colores; si prefieres los de siempre, se quedan los de siempre.' : '') : 'Las nueve publicaciones llevan tus colores y tu letra, y se nota que son tuyas sin leer el nombre.') + '</p></div>' +
   '<div class="tabs rg-tabs" role="tablist" aria-label="Qué ver de Instagram">' + [['perfil', 'El perfil'], ['historia', 'Una historia'], ['reel', 'Un reel']].map(function(t, i){
     return '<button type="button" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" data-ig="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-  '<div class="rg-igs" data-ver="perfil"><figure class="rg-igv" data-v="historia">' + MAQ + '<div class="fono rg-fono ch"><div class="fono-pant">' + historia() + '</div></div><figcaption>' + esc(N.historia.pie || tx('historiaPie')) + '</figcaption></figure>' +
-  '<figure class="rg-igv" data-v="perfil">' + MAQ + perfil + '<figcaption>El perfil. Toca una publicación para verla en grande.</figcaption></figure>' +
+  '<div class="rg-igs" data-ver="perfil"><figure class="rg-igv" data-v="historia">' + MAQ + '<div class="fono rg-fono ch"><div class="fono-pant">' + historia() + '</div></div><figcaption>' + esc(N.historia.pie || tx('historiaPie')) + (V2 ? ' Son tres pantallas: tócala para pasarlas. El plano es un dibujo.' : '') + '</figcaption></figure>' +
+  '<figure class="rg-igv" data-v="perfil">' + MAQ + perfil + '<figcaption>El perfil. Toca una publicación para verla en grande.' + (N.notaPerfil ? ' ' + esc(N.notaPerfil) : '') + '</figcaption></figure>' +
   '<figure class="rg-igv" data-v="reel">' + MAQ + '<div class="fono rg-fono ch"><div class="fono-pant">' + reel() + '</div></div><figcaption>La portada de un reel.</figcaption></figure></div></div></section>';
 
 /* --- 3. Ficha de Google --- */
@@ -703,11 +983,11 @@ var gBot = function(i, t, p){ return '<span class="' + (p ? 'p' : '') + '"><i>' 
 var ficha = '<div class="rg-gf" role="group" aria-label="Maqueta de la ficha de Google">' +
   '<div class="gf-busca"><img src="' + IMG + 'logos/google-g.svg" width="22" height="22" alt="Google"><span>' + esc(G.busqueda) + '</span>' + ic('lupa') + '</div>' +
   '<div class="gf-fotos"><div class="a">' + (FOT.local ? fotoReal('local') : fachada(true)) + '</div><div class="b">' + mapa() + '</div><div class="c">' + pieza(PORTADA) + '</div></div>' +
-  '<div class="gf-cab"><b class="gf-n">' + esc(N.nombre) + '</b><p>' + esc(G.categoria) + '</p><p><strong>' + esc(G.estado[0]) + '</strong> ' + esc(G.estado[1]) + '</p></div>' +
+  '<div class="gf-cab"><b class="gf-n">' + esc(N.nombre) + '</b><p>' + esc(G.categoria) + '</p>' + (EST ? '<p><strong>' + esc(EST[0]) + '</strong> ' + esc(EST[1] || '') + '</p>' : '') + '</div>' +
   '<div class="gf-bots">' + gBot('tel', 'Llamar', 1) + gBot('ruta', 'Cómo llegar') + gBot('cal', 'Reservar') + gBot('globo', 'Web') + '</div>' +
   '<div class="gf-tabs" role="tablist" aria-label="Apartados de la ficha">' + ['Resumen', tx('gfServicios'), 'Fotos'].map(function(t, i){ return '<button type="button" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" data-gf="' + i + '">' + t + '</button>'; }).join('') + '</div>' +
   '<div class="gf-p" data-p="0"><ul class="gf-datos"><li>' + ic('pin') + '<span>' + esc(N.direccion) + '</span></li>' +
-  '<li>' + ic('reloj') + '<span><strong>' + esc(G.estado[0]) + '</strong> ' + esc(G.estado[1]) + '<table>' + H2.map(function(f){ return '<tr><td>' + esc(f[0]) + '</td><td>' + esc(f[1]) + '</td></tr>'; }).join('') + '</table></span></li>' +
+  '<li>' + ic('reloj') + '<span>' + (EST ? '<strong>' + esc(EST[0]) + '</strong> ' + esc(EST[1] || '') : esc(N.horario)) + (H2.length ? '<table>' + H2.map(function(f){ return '<tr><td>' + esc(f[0]) + '</td><td>' + esc(f[1]) + '</td></tr>'; }).join('') + '</table>' : '') + '</span></li>' +
   '<li>' + ic('tel') + '<span>' + esc(tel) + '</span></li><li>' + ic('cal') + '<span>' + esc(tx('enWeb')) + ' <u>' + esc(N.dominio) + '</u></span></li></ul>' +
   '<div class="gf-desc"><b>De ' + esc(N.nombre) + '</b><p>' + esc(G.descripcion) + '</p></div>' +
   '<div class="gf-nov"><b>Novedades</b><div class="gf-nov-l">' + [6, 0, 5].map(function(i){ return '<div class="gf-post">' + pieza(P[i].pieza) + '<p>' + esc(P[i].texto.slice(0, 74).replace(/\s+\S*$/, '')) + '…</p><span>Reservar</span></div>'; }).join('') + '</div></div></div>' +
@@ -816,7 +1096,7 @@ if (PR){
       '<li>No hay permanencia. Si no te convence, te das de baja avisando con 30 días.</li><li>Si te viene mejor, la pagas en tres meses.</li></ul></div>' +
       '<div><table class="vale"><thead><tr><th>Lo que hacemos el primer mes</th><th>Si lo encargas suelto</th></tr></thead><tbody>' +
       filas.map(function(x){ return '<tr><td><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</td><td>' + esc(x[2]).replace(/ €/g, '&nbsp;€') + '</td></tr>'; }).join('') +
-      '</tbody><tfoot><tr><td><b>Tu alta, con todo lo de tu pack</b>' + (PR.hasta ? 'Hasta el ' + esc(PR.hasta) + '.' : '') + '</td><td>' + esc(altas.join(', ') + ' o ' + fin).replace(/ €/g, '&nbsp;€') + '</td></tr></tfoot></table>' +
+      '</tbody><tfoot><tr><td><b>Tu alta, con&nbsp;todo&nbsp;lo&nbsp;de&nbsp;tu&nbsp;pack</b>' + (PR.hasta ? 'Hasta el ' + esc(PR.hasta) + '.' : '') + '</td><td>' + esc(altas.join(', ') + ' o ' + fin).replace(/ €/g, '&nbsp;€') + '</td></tr></tfoot></table>' +
       '<p class="nota">Lo de la derecha son precios orientativos publicados en guías y tarifas de España, consultados en diciembre de 2026.</p></div></div>';
   };
   var tarjeta = function(p){
@@ -843,7 +1123,7 @@ H += '<section id="cierre" class="hero rg-cierre" data-bloque="cierre"><div clas
 H += '<footer><div class="wrap cols"><div><img class="logo" src="' + IMG + 'fatclick-blanco-y-amarillo.webp" width="800" height="280" alt="Fat Click" loading="lazy"><p>Marketing, automatización y tiendas online para tu negocio.</p></div>' +
   '<div><b>Páginas</b><ul><li><a href="' + W + 'servicios.html">Servicios</a></li><li><a href="' + W + 'como-trabajamos.html">Cómo trabajamos</a></li><li><a href="' + W + 'precios.html">Packs y precios</a></li><li><a href="' + W + 'demo.html">Demo en vivo</a></li><li><a href="' + W + 'contacto.html">Contacto</a></li></ul></div>' +
   '<div><b>Contacto</b><ul><li><a href="mailto:info@bigfatclick.com">info@bigfatclick.com</a></li><li><a href="https://www.instagram.com/fatclickk/">Instagram @fatclickk</a></li><li><a href="https://www.facebook.com/profile.php?id=61598244031950">Facebook</a></li><li><a href="https://t.me/bigfatclick_bot">Telegram @bigfatclick_bot</a></li></ul></div></div>' +
-  '<div class="wrap legal-pie">© 2026 Fat Click · <a href="' + W + 'aviso-legal.html">Aviso legal</a> · <a href="' + W + 'privacidad.html">Privacidad</a> · <a href="' + W + 'cookies.html">Cookies</a></div></footer>';
+  '<div class="wrap legal-pie">© 2027 Fat Click · <a href="' + W + 'aviso-legal.html">Aviso legal</a> · <a href="' + W + 'privacidad.html">Privacidad</a> · <a href="' + W + 'cookies.html">Cookies</a></div></footer>';
 
 $('#regalo').innerHTML = H;
 document.title = 'Tu regalo, ' + N.nombre + ' | Fat Click';
@@ -854,12 +1134,26 @@ document.title = 'Tu regalo, ' + N.nombre + ' | Fat Click';
 // Encoge los textos SVG que no caben en su ancho (data-w). Se llama cuando las letras ya han cargado.
 function ajustar(raiz){
   $$('text[data-w]', raiz || document).forEach(function(t){
-    if (t.dataset.ok) return;
+    if (!t.dataset.s) t.dataset.s = t.getAttribute('font-size');
+    t.setAttribute('font-size', t.dataset.s);
     var w = 0; try { w = t.getBBox().width; } catch(e){}
     if (!w) return;
     var mw = +t.dataset.w;
-    if (w > mw) t.setAttribute('font-size', (parseFloat(t.getAttribute('font-size')) * mw / w).toFixed(1));
-    t.dataset.ok = 1;
+    if (w > mw) t.setAttribute('font-size', (parseFloat(t.dataset.s) * mw / w).toFixed(1));
+  });
+  circular(raiz);
+}
+// Textos en círculo (el sello): se reparten las letras para que den la vuelta justa
+function circular(raiz){
+  $$('text[data-circ]', raiz || document).forEach(function(t){
+    var L = +t.dataset.circ, n = t.textContent.length;
+    if (!t.dataset.s) t.dataset.s = t.getAttribute('font-size');
+    t.setAttribute('font-size', t.dataset.s); t.setAttribute('letter-spacing', 0);
+    var w = 0; try { w = t.getComputedTextLength(); } catch(e){}
+    if (!w || !n){ t.setAttribute('letter-spacing', 3); return; }
+    var k = Math.max(.5, Math.min(1.5, L * .84 / w));
+    t.setAttribute('font-size', (parseFloat(t.dataset.s) * k).toFixed(1)); w *= k;
+    t.setAttribute('letter-spacing', ((L - w) / n).toFixed(2));
   });
 }
 // Titulares: si alguna línea no cabe en su ancho, baja el tamaño de todo el titular hasta que quepa
@@ -871,11 +1165,33 @@ function encoger(){
     ls.forEach(function(l){ max = Math.max(max, l.scrollWidth); });
     if (max > caja) h.style.fontSize = Math.floor(parseFloat(getComputedStyle(h).fontSize) * caja / max * 10) / 10 + 'px';
   });
+  encajarTarjeta();
 }
-var listas = document.fonts && document.fonts.load ? Promise.all(["500 40px " + FM, "italic 500 40px " + FM, "600 40px " + FT, "900 40px Gabarito"].map(function(f){ return document.fonts.load(f).catch(function(){}); })).then(function(){ return document.fonts.ready; }) : Promise.resolve();
+// Nombre de la tarjeta: si él o el oficio pasan del 78 % del ancho de la tarjeta, se baja la letra en esa proporción
+function encajarTarjeta(){
+  $$('.rg-tj-a .rg-lg').forEach(function(l){
+    var tj = l.closest('.rg-tj'); if (!tj) return;
+    l.style.fontSize = '';
+    var w = l.offsetWidth, c = tj.clientWidth; if (!w || !c) return;
+    if (w > c * .78) l.style.fontSize = (parseFloat(getComputedStyle(l).fontSize) * c * .78 / w).toFixed(2) + 'px';
+  });
+}
+var listas = document.fonts && document.fonts.load ? Promise.all(["400 40px " + FM, "500 40px " + FM, "italic 400 40px " + FM, "italic 500 40px " + FM, "500 40px " + FT, "600 40px " + FT, "900 40px Gabarito"].map(function(f){ return document.fonts.load(f).catch(function(){}); })).then(function(){ return document.fonts.ready; }) : Promise.resolve();
 encoger();
 listas.then(function(){ ajustar(); encoger(); });
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function(){ ajustar(); encoger(); });
 window.addEventListener('resize', encoger);
+
+// Historia: tres pantallas que pasan solas mientras se ven, y al tocarla
+(function(){
+  var h = $('.rg-hs'); if (!h) return;
+  var fs = [].slice.call(h.children), k = 0, t = null, visible = false;
+  function ir(n){ k = n % fs.length; fs.forEach(function(f, i){ f.style.opacity = i === k ? 1 : 0; }); h.dataset.k = k; }
+  function rearmar(){ clearInterval(t); t = null; if (!REDUCE && visible) t = setInterval(function(){ ir(k + 1); }, 3800); }
+  h.addEventListener('click', function(){ ir(k + 1); rearmar(); });
+  h.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); ir(k + 1); rearmar(); } });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; rearmar(); }, {threshold: .4}).observe(h);
+})();
 
 // Portada: un solo momento de animación
 (function(){

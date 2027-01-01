@@ -10,7 +10,7 @@
 <link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/estilos.css?v=25">
-<link rel="stylesheet" href="../regalo.css?v=4">
+<link rel="stylesheet" href="../regalo.css?v=5">
 
 <!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (31/12/2026) ====== -->
 <style>
@@ -35,6 +35,8 @@
 const NEGOCIO = {
   marcaPropia: true,                // ya tiene su marca: no se le propone otra
   coloresSuavizados: true,   // la forma del logotipo es la suya; el color, suavizado por Fat Click
+  acabado: 2,
+  rotulo: 'Box de CrossFit',
   tipo: 'gimnasio',
 
   nombre: 'CrossFit Bajo Gállego',
@@ -144,7 +146,7 @@ const NEGOCIO = {
      cuando: 'Domingo', hora: '20:15',
      cliente: 'Hola, ¿puedo ir a probar esta semana?',
      respuesta: 'Hola, gracias por escribir a CrossFit Bajo Gállego. La primera sesión es gratis y mañana, lunes, estamos desde las 7:00. Dime qué día y a qué hora te viene bien y si has hecho CrossFit antes, y te guardamos sitio.'},
-    {titulo: 'Recordatorio de la prueba',
+    {titulo: 'Recordatorio de\u00a0la\u00a0prueba',
      sale: 'Sale el día antes, a la hora que tú elijas.',
      cuando: 'Lunes', hora: '18:00',
      respuesta: 'Hola, Marcos. Te recordamos tu primera sesión de mañana, martes, a las 19:00, en Calle Marte, 12. Trae ropa cómoda, agua y una toalla. Si no puedes venir, contesta a este mensaje y te buscamos otro día.'},
@@ -159,7 +161,7 @@ const NEGOCIO = {
 
   // 8 publicaciones: todo lo que dicen sale de su web
   publicaciones: [
-    {pieza: {tipo: 'foto', foto: 'p1', fondo: 1, lineas: ['Primera sesión', 'gratis'], sub: 'En Villanueva de Gállego'},
+    {pieza: {tipo: 'foto', foto: 'p1', fondo: 1, lineas: ['Primera sesión', 'gratis'], sub: 'En Villanueva de Gállego', detalle: 'Escríbenos o llama al 613 293 602 y ven a probar tu primer entrenamiento en Calle Marte, 12.'},
      texto: 'Tu primera sesión en CrossFit Bajo Gállego es gratis. Escríbenos o llama al 613 293 602 y ven a probar tu primer entrenamiento en Calle Marte, 12.'},
     {pieza: {tipo: 'pregunta', fondo: 2, lineas: ['¿Cuántos días', 'quieres entrenar', 'cada semana?']},
      texto: '¿Cuántos días quieres entrenar? Hay plan de 2 WOD semanales, de 3 WOD con un acceso a Open Box y de WOD ilimitado. Si dudas, pregúntanos y lo vemos contigo.'},
@@ -167,11 +169,11 @@ const NEGOCIO = {
      texto: '350 m² de instalaciones interiores y exteriores en Villanueva de Gállego, con vestuarios masculinos y femeninos y taquillas.'},
     {pieza: {tipo: 'cita', fondo: 4, lineas: ['«No tengo', 'tiempo»'], remate: ['De lunes a viernes,', 'desde las 7:00', 'hasta las 21:00.']},
      texto: '«No tengo tiempo.» De lunes a viernes estamos de 7:00 a 21:00 y los sábados, de 10:00 a 12:00. El horario puede variar según la demanda: pregunta por el de este mes.'},
-    {pieza: {tipo: 'simbolo', fondo: 1, lineas: ['Antes del WOD,', 'un café'], sub: 'En la zona social'},
+    {pieza: {tipo: 'titular', fondo: 1, lineas: ['Antes del WOD,', 'un café'], sub: 'En la zona social'},
      texto: 'Antes de tu WOD puedes pasar por la zona social y tomarte un café o un té con el resto de la gente del box.'},
     {pieza: {tipo: 'lista', fondo: 2, lineas: ['Para empezar,', '4 pasos'], pasos: ['Prueba gratis', 'Elige tu abono', 'Inscríbete online', 'Rellena el PARQ']},
      texto: 'Primero vienes a probar gratis. Si te quedas, eliges abono, te inscribes online y rellenas el cuestionario PARQ de salud desde casa. La matrícula del primer año es gratis.'},
-    {pieza: {tipo: 'tabla', fondo: 3, lineas: ['Sin abono', 'mensual'], filas: [['Sesión suelta', '10 €'], ['10 sesiones', '80 €']]},
+    {pieza: {tipo: 'tabla', fondo: 3, lineas: ['Sin abono', 'mensual'], filas: [['Sesión suelta', '10 €'], ['10 sesiones', '80 €']], detalle: false},
      texto: 'Si no quieres abono mensual, puedes venir con una sesión suelta, por 10 €, o con el bono de 10 sesiones, por 80 €.'},
     {pieza: {tipo: 'arco', fondo: 4, lineas: ['Sábados', 'también'], sub: ['De 10:00', 'a 12:00']},
      texto: 'Los sábados también puedes entrenar, de 10:00 a 12:00, en Calle Marte, 12.'}
@@ -259,6 +261,6 @@ const NEGOCIO = {
   }
 };
 </script>
-<script src="../regalo.js?v=4"></script>
+<script src="../regalo.js?v=8"></script>
 </body>
 </html>

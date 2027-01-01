@@ -10,7 +10,7 @@
 <link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/estilos.css?v=25">
-<link rel="stylesheet" href="../regalo.css?v=4">
+<link rel="stylesheet" href="../regalo.css?v=5">
 
 <!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (31/12/2026) ====== -->
 <style>
@@ -37,6 +37,8 @@
 const NEGOCIO = {
   marcaPropia: true,                // ya tiene su marca: no se le propone otra
   coloresSuavizados: true,   // la forma del logotipo es la suya; el color, suavizado por Fat Click
+  acabado: 2,
+  rotulo: 'ZEP',
   tipo: 'gimnasio',
 
   nombre: 'ZEP Zaragoza',
@@ -145,7 +147,7 @@ const NEGOCIO = {
      cuando: 'Domingo', hora: '20:15',
      cliente: 'Hola, ¿puedo ir a probar esta semana?',
      respuesta: 'Hola, gracias por escribir a ZEP Zaragoza. La sesión de prueba es gratis y sin compromiso. Mañana, lunes, entrenamos de 7:00 a 22:00: dime qué día y a qué hora te viene bien y te guardamos sitio.'},
-    {titulo: 'Recordatorio de la prueba',
+    {titulo: 'Recordatorio de\u00a0la\u00a0prueba',
      sale: 'Sale el día antes, a la hora que tú elijas.',
      cuando: 'Lunes', hora: '18:00',
      respuesta: 'Hola. Te recordamos tu sesión de prueba de mañana, martes, a las 19:00, en la Avenida de Goya, 59. Ven con ropa cómoda. Si no puedes venir, contesta a este mensaje y te buscamos otro día.'},
@@ -160,7 +162,7 @@ const NEGOCIO = {
 
   // 8 publicaciones: todo lo que dicen sale de su web
   publicaciones: [
-    {pieza: {tipo: 'foto', foto: 'p1', fondo: 1, lineas: ['Prueba', 'gratis'], sub: 'Sin compromiso'},
+    {pieza: {tipo: 'foto', foto: 'p1', fondo: 1, lineas: ['Prueba', 'gratis'], sub: 'Sin compromiso', detalle: 'Escríbenos o llama al 976 95 78 98 y dinos cuándo te viene bien. Estamos en la Avenida de Goya, 59.'},
      texto: 'En ZEP puedes probar el sistema de entrenamiento gratis y sin compromiso. Escríbenos o llama al 976 95 78 98 y dinos cuándo te viene bien. Estamos en la Avenida de Goya, 59.'},
     {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Con un día', 'a la semana', 'es suficiente?']},
      texto: '¿Con un día a la semana es suficiente? Se puede entrenar muchas veces o muy intenso, pero las dos cosas a la vez no. En ZEP elegimos entrenar con poca frecuencia y muy intenso: una o dos veces por semana.'},
@@ -172,7 +174,7 @@ const NEGOCIO = {
      texto: 'Aquí intenso quiere decir exigente, sin movimientos bruscos. En ZEP el ejercicio se hace a una velocidad muy lenta y siempre controlado por un entrenador.'},
     {pieza: {tipo: 'lista', fondo: 3, lineas: ['Cómo se', 'empieza en ZEP'], pasos: ['Entrevista personal', 'Valoración inicial', 'Primera sesión', 'Análisis corporal']},
      texto: 'Primero, una entrevista para conocer tus objetivos. Si aparece algún problema postural, te valora nuestro osteópata. Después, la primera sesión con tu entrenador, y el análisis corporal, que se repite cada mes. También tienes plan de nutrición.'},
-    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['De lunes', 'a viernes'], filas: [['Desde las', '7:00'], ['Hasta las', '22:00']]},
+    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['De lunes', 'a viernes'], filas: [['Desde las', '7:00'], ['Hasta las', '22:00']], detalle: 'Con sesiones de 12 a 20 minutos, caben antes de trabajar, a mediodía o al salir.'},
      texto: 'Los entrenamientos personales son de lunes a viernes, de 7:00 a 22:00. Con sesiones de 12 a 20 minutos, caben antes de trabajar, a mediodía o al salir.'},
     {pieza: {tipo: 'arco', fondo: 2, lineas: ['Análisis', 'cada mes'], sub: ['Composición corporal', 'con InBody 230']},
      texto: 'Una vez al mes medimos tu composición corporal con InBody 230: masa magra y grasa en brazos, tronco y piernas. Así ves tu avance con datos.'}
@@ -243,6 +245,6 @@ const NEGOCIO = {
   }
 };
 </script>
-<script src="../regalo.js?v=4"></script>
+<script src="../regalo.js?v=8"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
 <link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/estilos.css?v=25">
-<link rel="stylesheet" href="../regalo.css?v=4">
+<link rel="stylesheet" href="../regalo.css?v=5">
 
 <!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (31/12/2026) ====== -->
 <style>
@@ -36,12 +36,15 @@
 const NEGOCIO = {
   marcaPropia: true,                // ya tiene su marca: no se le propone otra
   coloresSuavizados: true,   // la forma del logotipo es la suya; el color, suavizado por Fat Click
+  acabado: 2,
+  rotulo: 'Box de CrossFit',
   tipo: 'gimnasio',
 
   nombre: 'CrossFit SK',
   nombreCorto: 'CrossFit',
   oficio: 'Summit Kingdom',
   ciudad: 'Pamplona',
+  localidad: 'Tajonar',
   rotuloAntes: 'CROSSFIT SK',
   direccion: 'Polígono Talluntxe II, calle O, 6, Tajonar',
   calle: 'Calle O',
@@ -147,7 +150,7 @@ const NEGOCIO = {
      cuando: 'Domingo', hora: '20:15',
      cliente: 'Hola, ¿puedo ir a probar una clase esta semana?',
      respuesta: 'Hola, gracias por escribir a CrossFit SK. Mañana, lunes, hay clases desde las 6:30. La primera es gratis: dime qué día y a qué hora te viene bien y si has hecho CrossFit antes, y te guardamos sitio.'},
-    {titulo: 'Recordatorio de la prueba',
+    {titulo: 'Recordatorio de\u00a0la\u00a0prueba',
      sale: 'Sale el día antes, a la hora que tú elijas.',
      cuando: 'Lunes', hora: '18:00',
      respuesta: 'Hola, Marcos. Te recordamos tu clase gratis de mañana, martes, a las 19:00, en el polígono Talluntxe II, calle O, 6, en Tajonar. Trae ropa cómoda, agua y una toalla. Si no puedes venir, contesta a este mensaje y te buscamos otro día.'},
@@ -163,17 +166,17 @@ const NEGOCIO = {
   // 8 publicaciones: todo lo que dicen sale de su web (tarifas, calendario, cómo es la clase).
   // La lima no se lee sobre claro: los tipos que la usan en el texto (dato, cita, lista) van en fondos 1 y 3.
   publicaciones: [
-    {pieza: {tipo: 'foto', foto: 'p1', fondo: 1, lineas: ['Primera', 'clase gratis'], sub: 'Sin compromiso'},
+    {pieza: {tipo: 'foto', foto: 'p1', fondo: 1, lineas: ['Primera', 'clase gratis'], sub: 'Sin compromiso', detalle: 'Escríbenos o llama al 675 62 68 23, dinos qué día te viene bien y ven con ropa cómoda.'},
      texto: 'La primera clase en CrossFit SK es gratis y sin compromiso. Escríbenos o llama al 675 62 68 23, dinos qué día te viene bien y ven con ropa cómoda.'},
-    {pieza: {tipo: 'pregunta', fondo: 4, lineas: ['¿El CrossFit', 'es para', 'todo el mundo?']},
+    {pieza: {tipo: 'pregunta', fondo: 4, lineas: ['¿El CrossFit es', 'para todo', 'el mundo?']},
      texto: '¿El CrossFit es para todo el mundo? Sí. Si hace falta, los ejercicios se adaptan y se personalizan para cada persona. Los entrenadores te enseñan cada movimiento y te corrigen la postura.'},
     {pieza: {tipo: 'dato', fondo: 3, numero: '60', unidad: 'minutos', lineas: ['dura cada clase', 'de CrossFit']},
      texto: 'Cada clase dura una hora: calentamiento de cuerpo completo y movilidad, fuerza o trabajo de habilidades y un entrenamiento de acondicionamiento.'},
     {pieza: {tipo: 'arco', fondo: 2, lineas: ['Sábados', 'y domingos'], sub: ['Sábado desde las 8:30', 'Domingo desde las 9:00']},
      texto: 'El fin de semana también hay clase: el sábado a las 8:30, 9:30 y 10:30, y el domingo a las 9:00 y a las 10:00.'},
-    {pieza: {tipo: 'cita', fondo: 1, lineas: ['«No tengo', 'tiempo»'], remate: ['Hay clases desde', 'las 6:30 de la mañana', 'hasta las 21:00.']},
+    {pieza: {tipo: 'cita', fondo: 1, lineas: ['«No tengo', 'tiempo»'], remate: ['Hay clases desde las 6:30', 'de la mañana', 'hasta las 21:00.']},
      texto: '«No tengo tiempo.» Lunes, martes y jueves hay clases de CrossFit desde las 6:30 de la mañana hasta las 21:00. Mira el calendario y elige la que menos te cueste.'},
-    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['Tarifas', 'al mes'], filas: [['10 clases', '65 €'], ['Ilimitado', '77 €'], ['24 h y findes', '60 €']]},
+    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['Tarifas', 'al mes'], filas: [['10 clases', '65 €'], ['Ilimitado', '77 €'], ['24 h y findes', '60 €']], detalle: 'También hay bono de 10 clases por 80 € y clase suelta por 12 €.'},
      texto: 'Tres cuotas al mes. 10 clases: 65 €. Ilimitado: 77 €. Acceso 24 horas fuera del horario de clases, fines de semana y festivos: 60 €. También hay bono de 10 clases por 80 € y clase suelta por 12 €.'},
     {pieza: {tipo: 'lista', fondo: 3, lineas: ['Una clase,', 'en 4 pasos'], pasos: ['Calentamiento', 'Movilidad', 'Fuerza o técnica', 'Acondicionamiento']},
      texto: 'Así es una clase de CrossFit: calentamiento de cuerpo completo, movilidad, fuerza o trabajo de habilidades y, para terminar, el acondicionamiento.'},
@@ -258,6 +261,6 @@ const NEGOCIO = {
   }
 };
 </script>
-<script src="../regalo.js?v=4"></script>
+<script src="../regalo.js?v=8"></script>
 </body>
 </html>

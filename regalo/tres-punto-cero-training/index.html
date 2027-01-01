@@ -10,7 +10,7 @@
 <link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/estilos.css?v=25">
-<link rel="stylesheet" href="../regalo.css?v=4">
+<link rel="stylesheet" href="../regalo.css?v=5">
 
 <!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (31/12/2026) ====== -->
 <style>
@@ -36,6 +36,8 @@
 const NEGOCIO = {
   marcaPropia: true,                // ya tiene su marca: no se le propone otra
   coloresSuavizados: true,   // la forma del logotipo es la suya; el color, suavizado por Fat Click
+  acabado: 2,
+  rotulo: 'Entrenamiento personal',
   tipo: 'gimnasio',
 
   nombre: '3.0 Training',
@@ -144,7 +146,7 @@ const NEGOCIO = {
      cuando: 'Domingo', hora: '20:15',
      cliente: 'Hola, ¿puedo ir a probar un entrenamiento esta semana?',
      respuesta: 'Hola, gracias por escribir a 3.0 Training. Puedes probar 1 día gratis: dime qué día y a qué hora te viene bien y si tienes alguna lesión o molestia que debamos saber, y te contestamos para confirmarlo.'},
-    {titulo: 'Recordatorio de la prueba',
+    {titulo: 'Recordatorio de\u00a0la\u00a0prueba',
      sale: 'Sale el día antes, a la hora que tú elijas.',
      cuando: 'Lunes', hora: '18:00',
      respuesta: 'Hola, Marcos. Te recordamos tu día de prueba de mañana, martes, a las 19:00, en C/ Vicente Luis Garcera López, 16 bajo. Trae ropa cómoda y agua. Si no puedes venir, contesta a este mensaje y te buscamos otro día.'},
@@ -163,7 +165,7 @@ const NEGOCIO = {
      texto: 'Puedes probar 1 día gratis en 3.0 Training. Escríbenos o llama al 679 75 07 15 y dinos qué día te viene bien. Ven a ver cómo se entrena aquí antes de decidir nada.'},
     {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Cuántos días', 'hay que entrenar', 'a la semana?']},
      texto: '¿Cuántos días hay que entrenar a la semana? Con nuestro sistema bastan 1 o 2 sesiones semanales de 30 minutos para trabajar los objetivos que marquemos contigo.'},
-    {pieza: {tipo: 'dato', fondo: 2, numero: '30', unidad: 'minutos', lineas: ['dura cada sesión', 'de entrenamiento']},
+    {pieza: {tipo: 'dato', fondo: 2, numero: '30', unidad: 'minutos', lineas: ['dura cada sesión', 'de entrenamiento'], detalle: 'Los ejercicios se hacen de manera lenta y controlada, y cada uno se adapta a tus características y necesidades.'},
      texto: 'Sesiones de 30 minutos, breves e intensas. Los ejercicios se hacen de manera lenta y controlada, y cada uno se adapta a tus características y necesidades.'},
     {pieza: {tipo: 'cita', fondo: 4, lineas: ['«No tengo', 'tiempo»'], remate: ['Una o dos sesiones', 'a la semana,', 'de 30 minutos.']},
      texto: '«No tengo tiempo.» Aquí la sesión dura 30 minutos y se viene 1 o 2 veces por semana. Si es lo que te frena, ven un día y compruébalo.'},
@@ -171,7 +173,7 @@ const NEGOCIO = {
      texto: 'Se discute mucho sobre qué ejercicio o qué sistema es mejor y se olvida al protagonista: el músculo. Genera y tolera tensión para que te muevas y para proteger tus articulaciones. Lo contamos en el blog.'},
     {pieza: {tipo: 'lista', fondo: 3, lineas: ['Así se empieza,', 'en 4 pasos'], pasos: ['Entrevista inicial', 'Escáner y dinamómetro', 'Plan a tu medida', 'Seguimiento continuo']},
      texto: 'Antes de entrenar nos sentamos contigo. Entrevista inicial, valoración con escáner 3D y dinamómetro, un plan de entrenamiento pensado para ti y un seguimiento individual para ir adaptando cada ejercicio.'},
-    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['Bonos de', 'entrenamiento'], filas: [['5 sesiones', '200 €'], ['10 sesiones', '360 €'], ['20 sesiones', '660 €']]},
+    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['Bonos', 'de entrenamiento'], filas: [['5 sesiones', '200 €'], ['10 sesiones', '360 €'], ['20 sesiones', '660 €']], detalle: 'Todos incluyen entrevista inicial y valoración.'},
      texto: 'Tres bonos de entrenamiento personal. 5 sesiones, 200 €, con 2 meses para usarlas. 10 sesiones, 360 €, con 4 meses. 20 sesiones, 660 €, con 6 meses. Todos incluyen entrevista inicial y valoración.'},
     {pieza: {tipo: 'arco', fondo: 2, lineas: ['Soto', 'Lezkairu'], sub: ['Garcera López,', '16 bajo']},
      texto: 'Estamos en C/ Vicente Luis Garcera López, 16 bajo, en el barrio Soto Lezkairu. Puedes venir andando desde el centro, en las líneas L06 y L09 o en coche, sin zona azul.'}
@@ -254,6 +256,6 @@ const NEGOCIO = {
   }
 };
 </script>
-<script src="../regalo.js?v=4"></script>
+<script src="../regalo.js?v=8"></script>
 </body>
 </html>

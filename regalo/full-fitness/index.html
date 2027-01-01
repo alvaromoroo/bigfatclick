@@ -10,7 +10,7 @@
 <link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/estilos.css?v=25">
-<link rel="stylesheet" href="../regalo.css?v=4">
+<link rel="stylesheet" href="../regalo.css?v=5">
 
 <!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (31/12/2026) ====== -->
 <style>
@@ -35,6 +35,8 @@
 const NEGOCIO = {
   marcaPropia: true,                // ya tiene su marca: no se le propone otra
   coloresSuavizados: true,   // la forma del logotipo es la suya; el color, suavizado por Fat Click
+  acabado: 2,
+  rotulo: 'Gimnasio',
   tipo: 'gimnasio',
 
   nombre: 'Full Fitness',
@@ -144,7 +146,7 @@ const NEGOCIO = {
      cuando: 'Sábado', hora: '17:30',
      cliente: 'Hola, ¿puedo pasar a ver el gimnasio?',
      respuesta: 'Hola, gracias por escribir a Full Fitness. A esta hora ya hemos cerrado; el lunes abrimos a las 7:00. Dime qué día y a qué hora te viene bien y qué te gustaría hacer, y te esperamos.'},
-    {titulo: 'Recordatorio de la visita',
+    {titulo: 'Recordatorio de\u00a0la\u00a0visita',
      sale: 'Sale el día antes, a la hora que tú elijas.',
      cuando: 'Lunes', hora: '18:00',
      respuesta: 'Hola, Marcos. Te recordamos tu visita de mañana, martes, a las 17:00, en Madre Paula Montalt, 29. Si no puedes venir, contesta a este mensaje y te buscamos otro día.'},
@@ -171,7 +173,7 @@ const NEGOCIO = {
      texto: 'El balneario urbano está incluido en todas las actividades. Piscina, pasillo de contrastes, sauna y baño de vapor para soltar después de entrenar.'},
     {pieza: {tipo: 'lista', fondo: 3, lineas: ['El balneario,', 'por partes'], pasos: ['Piscina', 'Pasillo de contrastes', 'Sauna', 'Baño de vapor']},
      texto: 'Qué hay en el balneario urbano: piscina, hidromasaje, pasillo de contrastes, sauna, baño de vapor, cascadas y camas de calor, entre otras cosas.'},
-    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['Boxeo,', 'sus horas'], filas: [['Martes', '19:15 y 20:15'], ['Jueves', '19:15 y 20:15']]},
+    {pieza: {tipo: 'tabla', fondo: 4, lineas: ['Boxeo,', 'sus horas'], filas: [['Martes', '19:15 y 20:15'], ['Jueves', '19:15 y 20:15']], detalle: false},
      texto: 'Las clases de boxeo son los martes y los jueves, a las 19:15 y a las 20:15.'},
     {pieza: {tipo: 'arco', fondo: 2, lineas: ['Sábados', 'también'], sub: ['Abierto de 9:00', 'a 14:00']},
      texto: 'Los sábados abrimos de 9:00 a 14:00. Si entre semana no llegas, ese es tu rato.'}
@@ -254,6 +256,6 @@ const NEGOCIO = {
   }
 };
 </script>
-<script src="../regalo.js?v=4"></script>
+<script src="../regalo.js?v=8"></script>
 </body>
 </html>

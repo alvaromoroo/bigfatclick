@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu regalo | Fat Click</title>
+<meta name="theme-color" content="#2B3BFF">
+<link rel="icon" href="../../assets/img/favicon.png?v=2" type="image/png">
+<link rel="preload" href="../../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/estilos.css?v=25">
+<link rel="stylesheet" href="../regalo.css?v=5">
+
+<!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (01/01/2027) ====== -->
+<style>
+:root{
+  --marca-1:#1C1B36; /* azul morado muy oscuro */
+  --marca-2:#8A88CC; /* el morado de su «49», más claro para que se lea sobre el oscuro */
+  --marca-3:#DCDBEE; /* lavanda suave */
+  --marca-4:#F1F0EE; /* papel claro, como el fondo de su web */
+  --marca-letra:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --marca-texto:Figtree,system-ui,sans-serif;
+}
+.rp-dias{grid-template-columns:repeat(3,1fr)} /* tres días: lunes, martes y jueves, que comparten horario */
+/* la marca, más grande en la foto de perfil */
+.rg-av svg{width:90%;height:90%}
+.rg-lg.h svg{width:2.3em;height:2.3em;margin:-.66em 0}
+.rg-lg:not(.h) svg{width:1.5em;height:1.5em;margin:-.44em 0 -.3em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Para ver tu regalo hace falta tener JavaScript activado en el navegador.</p></noscript>
+<div id="regalo"></div>
+
+<!-- ====== DATOS DEL NEGOCIO ====== -->
+<!-- Negocio real. Comprobado el 01/01/2027 en su web y su Instagram.
+     Fuentes: captacion-40/fichas-tanda-2/27-dental-sagasta-49.md -->
+<script>
+const NEGOCIO = {
+  marcaPropia: true,
+  coloresSuavizados: true,
+  acabado: 2,
+  rotulo: 'Clínica dental',
+  tipo: 'clinica',
+
+  nombre: 'Clínica Dental Sagasta 49',
+  nombreCorto: 'Sagasta',
+  oficio: 'dental',
+  ciudad: 'Zaragoza',
+  rotuloAntes: 'CLÍNICA DENTAL',
+  direccion: 'Paseo de Sagasta, 49, principal derecha, Zaragoza',
+  calle: 'Sagasta',
+  numero: '49',
+  telefono: '976 37 99 95',
+  horario: 'Lunes a viernes, con cita',
+  horarioDias: [
+    ['Lunes, martes y jueves', '9:30 a 13:30 y 16:00 a 20:30'],
+    ['Miércoles y viernes', '9:30 a 16:00'],
+    ['Sábado y domingo', 'Cerrado']
+  ],
+  dominio: 'clinicadentalsagasta49.com',
+
+  colores: [
+    {nombre: 'Azul tinta', uso: 'Fondos y texto'},
+    {nombre: 'Morado 49', uso: 'El logotipo y los detalles'},
+    {nombre: 'Lavanda', uso: 'Fondos suaves'},
+    {nombre: 'Papel', uso: 'El papel y las letras sobre azul tinta'}
+  ],
+  letras: [
+    {nombre: 'Barlow Condensed', uso: 'Para los títulos y las frases cortas.',
+     archivo: '../letras/barlow-condensed.woff2', cursiva: '../letras/barlow-condensed-cursiva.woff2', pesos: '400 900'},
+    {nombre: 'Figtree', uso: 'Para el horario, los datos y los textos largos.'}
+  ],
+  simboloSVG: '<path fill="currentColor" fill-rule="evenodd" d="M63 21.7Q61.4 21.6 60.3 21.8Q59.2 22 58.4 22.4Q57.5 22.8 56.8 23.2Q56.1 23.7 55.5 24.3Q54.9 24.9 54.4 25.7Q53.9 26.5 53.8 27.1Q53.6 27.7 53.6 30.6Q53.6 33.4 54 34.4Q54.4 35.4 55.1 36.3Q55.9 37.2 57.1 37.9Q58.3 38.7 59.3 39Q60.3 39.3 61.1 39.4Q61.9 39.5 64.5 39.5L67 39.5L67.2 39.6L67.3 39.7L67.2 40.3Q67 40.9 66.7 41.6Q66.4 42.4 65.5 43.5Q64.6 44.6 62.8 45.8Q61.1 47 59.5 47.6Q57.9 48.2 57.6 48.4Q57.3 48.7 57.2 48.9Q57 49.2 57.1 49.7Q57.1 50.1 57.4 50.5Q57.6 50.8 58 51Q58.4 51.2 59.1 51.2Q59.9 51.2 60.8 50.8Q61.8 50.5 63.4 49.6Q64.9 48.7 65.9 48Q66.9 47.3 67.7 46.6Q68.4 45.9 69 45.1Q69.6 44.3 70.3 43Q70.9 41.6 71.1 40.8Q71.3 40 71.4 34.3Q71.5 28.5 71.2 27.5Q71 26.5 70.5 25.6Q70 24.8 69.2 24.1Q68.3 23.3 67.6 22.9Q66.9 22.5 65.7 22.1Q64.6 21.7 63 21.7ZM59.8 25.6Q60.8 25.1 62 25Q63.3 24.9 64.3 25.2Q65.3 25.6 66 26.1Q66.7 26.6 67 27.1Q67.3 27.7 67.4 28.2Q67.6 28.8 67.6 32.4L67.6 35.9L67.5 36.1L67.4 36.2L64.5 36.2Q61.5 36.2 60.7 35.9Q59.8 35.7 59.1 35.1Q58.4 34.6 58.1 34.2Q57.9 33.8 57.7 33.2Q57.4 32.6 57.4 30.7Q57.4 28.8 57.7 28Q57.9 27.2 58.3 26.7Q58.8 26.2 59.8 25.6ZM40.2 21.8Q39.8 21.9 39.4 22.4Q39.1 23 35.6 33.1Q32.2 43.2 32.1 43.7Q32.1 44.2 32.4 44.6L32.7 45.1L33.3 45.2Q33.9 45.4 39 45.4L44.1 45.4L44.3 45.6L44.4 45.7L44.5 48L44.5 50.3L44.9 50.7L45.4 51.1L46.2 51.2Q47 51.2 47.4 51Q47.8 50.9 48 50.5Q48.3 50.2 48.3 47.9L48.4 45.6L48.5 45.5L48.6 45.4L50.2 45.4Q51.8 45.4 52.3 45.3Q52.7 45.2 53.1 44.8L53.5 44.4L53.5 43.8Q53.6 43.2 53.3 42.9Q53.1 42.5 52.6 42.3Q52.2 42.1 50.4 42.1L48.6 42.1L48.5 42L48.4 41.9L48.3 39.6Q48.3 37.3 48 37Q47.8 36.6 47.3 36.4Q46.8 36.2 46.1 36.3Q45.4 36.4 44.9 36.8L44.5 37.2L44.5 39.5Q44.4 41.8 44.3 42L44.2 42.1L40.6 42.1Q37 42.1 36.9 42.1L36.8 42L39.9 32.7Q43 23.5 43 23Q42.9 22.5 42.7 22.2Q42.5 21.9 42 21.8Q41.6 21.6 41.1 21.6Q40.6 21.6 40.2 21.8ZM74.8 0.9Q73.2 0.5 71.6 0.3Q69.9 0 66.7 0.1Q63.5 0.2 60.7 0.8Q57.9 1.3 56.5 1.8Q55.2 2.3 53.5 3.1Q51.8 3.9 50.6 4.1Q49.4 4.3 48.8 4.2Q48.2 4.1 46.3 3.3Q44.5 2.5 42.4 1.9Q40.3 1.2 37.6 0.8Q34.8 0.4 33 0.4Q31.1 0.4 29.2 0.7Q27.3 0.9 25.6 1.3Q24 1.7 23.2 2.3Q22.5 2.9 21.8 3.8Q21.2 4.8 20.7 5.9Q20.3 7 20.1 7.9Q19.9 8.8 19.8 9.8Q19.7 10.8 19.8 12.1Q19.9 13.3 20.4 16Q20.9 18.6 22.3 23.3Q23.7 28 24.3 30.5Q24.9 33 25.2 35.2Q25.6 37.4 25.6 39.5Q25.6 41.5 25.5 43.3Q25.4 45.1 24.8 48Q24.3 50.9 22.8 55.8Q21.2 60.7 20.3 64.4Q19.4 68.1 19.4 80.1Q19.4 92.1 19.7 93.5Q20.1 94.9 20.4 95.8Q20.8 96.8 21.2 97.4Q21.7 98 22.1 98.5Q22.6 99 23.1 99.3Q23.7 99.7 24.1 99.8Q24.6 100 25 100Q25.5 100 26 99.8Q26.4 99.6 26.9 99.2Q27.4 98.8 30 94.2Q32.6 89.7 32.7 89.1L32.9 88.6L32.7 88.3Q32.6 88 32.3 87.8Q32 87.6 31.7 87.6Q31.4 87.6 31.2 87.8Q30.9 87.9 28.2 92.6Q25.5 97.3 25.2 97.4L24.9 97.6L24.3 97.2Q23.7 96.8 23.3 96.3Q23 95.8 22.7 95.1Q22.4 94.4 21.9 91.7Q21.5 89.1 21.2 85Q20.9 80.9 21 77.8Q21.1 74.7 21.4 72.2Q21.7 69.6 22.2 67Q22.7 64.3 23.2 62.4Q23.7 60.4 24.8 57.2Q25.9 54 26.5 51.9Q27 49.8 27.4 46.5Q27.9 43.3 27.9 40.8Q28 38.2 27.7 35.6Q27.4 33 26.3 29Q25.3 24.9 24.5 22.5Q23.7 20.1 23 17Q22.3 13.9 22.2 11.8Q22.1 9.8 22.3 8.8Q22.5 7.8 22.9 6.9Q23.2 5.9 23.8 5.1Q24.4 4.3 25 3.9Q25.6 3.6 27.6 3.3Q29.7 2.9 31.5 2.8Q33.3 2.7 35.3 2.9Q37.4 3 38.8 3.3Q40.2 3.6 41.9 4.1Q43.6 4.6 45.5 5.5Q47.4 6.3 48.9 6.4Q50.4 6.6 51.5 6.3Q52.6 6.1 54.9 5.1Q57.1 4 59.2 3.5Q61.2 2.9 63.3 2.6Q65.5 2.4 68 2.4Q70.6 2.5 72.7 2.8Q74.7 3.2 75.1 3.4Q75.5 3.5 75.9 3.9Q76.3 4.3 76.7 4.8Q77 5.3 77.4 6.1Q77.7 6.9 77.9 7.7Q78.1 8.5 78.2 9.8L78.4 11L78.7 11.3L79 11.6L79.4 11.6Q79.7 11.7 80 11.5Q80.4 11.2 80.5 11Q80.6 10.7 80.6 9.7Q80.5 8.6 80.3 7.7Q80.1 6.7 79.8 5.7Q79.4 4.8 79 4.1Q78.7 3.5 77.6 2.4Q76.5 1.3 74.8 0.9Z"/>',
+  aplicaciones: ['tarjeta', 'cita', 'vinilo', 'camiseta', 'cartel', 'hoja'],
+
+  // Instagram
+  usuario: 'sagasta_49',
+  categoria: 'Clínica dental',
+  bio: [
+    'Clínica dental en Paseo de Sagasta, 49, Zaragoza.',
+    'En primavera de 2027 estrenamos clínica en Sagasta,\u00a045.',
+    'Pide cita en el 976 37 99 95.'
+  ],
+  destacadas: [
+    {nombre: 'Cita', dibujo: 'calendario'},
+    {nombre: 'Horario', dibujo: 'reloj'},
+    {nombre: 'Mudanza', dibujo: 'pin'},
+    {nombre: 'Servicios', dibujo: 'agenda'},
+    {nombre: 'Equipo', dibujo: 'grupo'}
+  ],
+  historia: {
+    lineas: ['Horario', 'de consulta'],
+    filas: [['L, M y J', 'hasta las 20:30'], ['X y V', 'hasta las 16:00']],
+    boton: 'Pedir cita',
+    pie: 'Una historia con el horario de cada día.'
+  },
+  reel: {
+    lineas: ['Nos vamos', 'a Sagasta, 45'],
+    pie: 'La mudanza de primavera, contada en vídeo.'
+  },
+
+  // Ficha de Google
+  google: {
+    busqueda: 'dentista en Paseo Sagasta, Zaragoza',
+    categoria: 'Clínica dental en Zaragoza',
+    estado: ['Abierto', 'Cierra a las 20:30'],
+    descripcion: 'Clínica dental en Paseo de Sagasta, 49, Zaragoza. Odontología general, odontopediatría, cirugía bucal, implantología, periodoncia, endodoncia, ortodoncia y estética, con parking gratuito para pacientes. En primavera de 2027 la clínica se muda a Paseo Sagasta, 45.',
+    servicios: [
+      ['Odontología general', 'También odontopediatría.'],
+      ['Implantología', 'Y cirugía bucal.'],
+      ['Ortodoncia', 'Además de periodoncia, endodoncia y estética.']
+    ],
+    cambios: [
+      'El botón «Reservar», para pedir cita desde la propia ficha.',
+      'El aviso de la mudanza a Sagasta, 45, y el cambio de dirección el día que toque.',
+      'Los servicios de la clínica, uno por uno.',
+      'El mismo horario que en tu web, día por día.',
+      'Una publicación cada semana.'
+    ]
+  },
+
+  // Web
+  web: {
+    titular: ['Clínica dental', 'en Paseo de Sagasta'],
+    sub: 'En primavera de 2027 nos mudamos al número 45.',
+    tituloServicios: 'Qué hacemos',
+    servicios: [
+      ['General', 'Odontología general y odontopediatría.'],
+      ['Cirugía', 'Cirugía bucal e implantología.'],
+      ['Además', 'Periodoncia, endodoncia, ortodoncia y estética.']
+    ]
+  },
+  // Horas de ejemplo dentro del horario que comparten lunes, martes y jueves
+  reserva: {
+    servicio: 'Primera cita',
+    dias: [['lun', '18'], ['mar', '19'], ['jue', '21']],
+    diasLargos: ['Lunes 18', 'Martes 19', 'Jueves 21'],
+    dia: 1,
+    horas: ['9:30', '10:30', '12:00', '16:30', '18:00', '19:00'],
+    ocupadas: ['16:30'],
+    hora: '18:00'
+  },
+
+  // Los 3 mensajes automáticos
+  mensajes: [
+    {titulo: 'Fuera de horario',
+     sale: 'Sale cuando te escriben y la clínica está cerrada.',
+     cuando: 'Domingo', hora: '20:15',
+     cliente: 'Hola, quería pedir cita para esta semana.',
+     respuesta: 'Hola, gracias por escribir a Clínica Dental Sagasta 49. Hoy está cerrado; mañana, lunes, abrimos a las 9:30. Dinos tu nombre y qué día y a qué hora te viene bien, y te confirmamos la cita.'},
+    {titulo: 'Recordatorio de la cita',
+     sale: 'Sale el día antes, a la hora que tú elijas.',
+     cuando: 'Lunes', hora: '18:00',
+     respuesta: 'Hola, Andrés. Te recordamos tu cita de mañana, martes 19, a las 18:00, en Paseo de Sagasta, 49. Si no puedes venir, contesta a este mensaje y te buscamos otra hora.'},
+    {titulo: 'Cambio de cita',
+     sale: 'Sale cuando un paciente avisa de que no puede ir.',
+     cuando: 'Martes', hora: '9:45',
+     cliente: 'Hola, hoy no puedo ir. ¿Se puede cambiar?',
+     respuesta: 'Hola, Andrés. Sin problema. Tenemos el jueves 21 a las 10:30, a las 16:30 o a las 19:00. Dinos cuál te viene mejor.'}
+  ],
+  fraseMensajes: 'Tres mensajes que salen solos. Se escriben una vez, con tu forma de hablar, y tú sigues en consulta.',
+
+  mes: {nombre: 'Febrero', numero: 2, anio: 2027, desde: 2},
+
+  // 8 publicaciones: todo lo que dicen sale de su web y de su Instagram
+  publicaciones: [
+    {pieza: {detalle: 'Estamos en Paseo de Sagasta, 49, principal derecha, en Zaragoza.', tipo: 'titular', fondo: 1, lineas: ['Pide cita', 'por teléfono'], sub: '976 37 99 95'},
+     texto: 'Para pedir cita en Clínica Dental Sagasta 49, llama al 976 37 99 95. Estamos en Paseo de Sagasta, 49, principal derecha.'},
+    {pieza: {tipo: 'pregunta', fondo: 3, lineas: ['¿Vienes', 'en coche?']},
+     texto: 'Los pacientes tienen parking gratuito. Su horario: lunes, martes y jueves, de 9:30 a 13:30 y de 16:00 a 20:00; miércoles y viernes, de 9:30 a 13:30.'},
+    {pieza: {detalle: 'Un aparato de radiología en tres dimensiones (CBCT) para el diagnóstico y para planificar los tratamientos.', tipo: 'dato', fondo: 2, numero: '3D', unidad: 'radiología', lineas: ['en la propia', 'clínica']},
+     texto: 'En la clínica hay un aparato de radiología en tres dimensiones (CBCT), que se usa para el diagnóstico y para planificar los tratamientos.'},
+    {pieza: {tipo: 'cita', fondo: 4, lineas: ['«¿Hay consulta', 'por la tarde?»'], remate: ['Lunes, martes', 'y jueves,', 'de 16:00 a 20:30.']},
+     texto: '¿Hay consulta por la tarde? Los lunes, martes y jueves, de 16:00 a 20:30. Los miércoles y viernes la consulta es de 9:30 a 16:00.'},
+    {pieza: {detalle: 'En primavera de 2027. Hasta que abramos, seguimos en el 49.', tipo: 'dato', fondo: 1, numero: '45', unidad: '', lineas: ['nuestro nuevo número', 'en Paseo Sagasta']},
+     texto: 'En primavera de 2027 estrenamos clínica en Paseo Sagasta, 45. Hasta que abramos, te seguimos atendiendo en el 49.'},
+    {pieza: {tipo: 'lista', fondo: 3, lineas: ['Qué hacemos', 'en la clínica'], pasos: ['Odontología general', 'Odontopediatría', 'Implantología', 'Ortodoncia']},
+     texto: 'En la clínica hacemos odontología general, odontopediatría, cirugía bucal, implantología, periodoncia, endodoncia, ortodoncia y estética.'},
+    {pieza: {detalle: 'Pide cita en el 976 37 99 95.', tipo: 'tabla', fondo: 4, lineas: ['Horario', 'de consulta'], filas: [['L, M y J', '9:30 a 13:30'], ['y de tarde', '16:00 a 20:30'], ['X y V', '9:30 a 16:00']]},
+     texto: 'Horario de consulta. Lunes, martes y jueves: de 9:30 a 13:30 y de 16:00 a 20:30. Miércoles y viernes: de 9:30 a 16:00.'},
+    {pieza: {tipo: 'arco', fondo: 2, lineas: ['Desde 1985'], sub: ['En Paseo', 'de Sagasta']},
+     texto: 'Desde 1985 en Paseo de Sagasta, en Zaragoza.'}
+  ],
+
+  // Por dónde empezaríamos
+  mejoras: [
+    ['La mudanza, en\u00a0la\u00a0web y\u00a0en\u00a0Google', 'Un aviso con la dirección nueva y la fecha, antes de que llegue la primavera.'],
+    ['La llamada, de un toque', 'El teléfono pulsable en todas las páginas, para quien entra desde el móvil.'],
+    ['La cita, con día y hora', 'Un botón para proponer día y hora, enlazado desde Google y desde Instagram.'],
+    ['La ficha de Google', 'El mismo horario que en tu web, los servicios, la descripción y una publicación cada semana.'],
+    ['Los tres mensajes automáticos', 'Los dejamos puestos en tu móvil, escritos con tu forma de hablar.']
+  ],
+
+  // Lo que hemos visto: solo hechos comprobados el 01/01/2027
+  visto: {
+    fecha: '1 de enero de 2027',
+    donde: 'tu web y tu Instagram',
+    intro: 'Hemos mirado tu web y tu Instagram como lo haría alguien que busca dentista en Zaragoza y todavía no te conoce.',
+    bien: [
+      'Has anunciado la mudanza en Instagram, con la época y la dirección nueva.',
+      'La web publica el horario de consulta día por día.',
+      'Presentas al equipo en una página propia.',
+      'La portada cuenta que hay parking gratuito y con qué horario.'
+    ],
+    escapa: [
+      {titulo: 'La mudanza no está en la web',
+       hecho: 'El 30 de diciembre de 2026 anunciaste en Instagram que en primavera de 2027 estrenas clínica en Paseo Sagasta, 45. La página de contacto de tu web sigue dando solo el 49 y no avisa del cambio.',
+       arreglo: 'Un aviso en la web y en la ficha de Google con la dirección nueva y la fecha.'},
+      {titulo: 'No hay botón para llamar',
+       hecho: 'El 976 37 99 95 está escrito en la portada y en la página de contacto, pero no es un enlace de llamada.',
+       arreglo: 'El teléfono pulsable y un botón para llamar siempre a la vista.'},
+      {titulo: 'La cita se pide sin día ni hora',
+       hecho: 'El formulario de contacto pide cuatro cosas: nombre, correo, teléfono y mensaje. No hay dónde elegir día ni hora.',
+       arreglo: 'Un botón para proponer día y hora, también con la clínica cerrada.'}
+    ]
+  },
+
+  // Las cuentas: solo con el horario que publica en su web
+  cuentas: {
+    intro: 'Una cuenta hecha con lo que publicas en tu web: el horario de consulta.',
+    tarjetas: [
+      {titulo: 'Horas',
+       filas: [['La semana tiene', '168 h'], ['Consulta en tu horario', '38,5 h', '−']],
+       total: ['Con la clínica cerrada', '129,5 h'],
+       nota: 'En esas horas la clínica está cerrada. Un botón para proponer día y hora funciona las 168.'}
+    ],
+    aviso: 'Son cuentas hechas con el horario de tu web. No prometen ingresos.'
+  },
+
+  // Nuestra propuesta
+  propuesta: {
+    titulo: ['Te lo llevamos', 'todo nosotros.'],
+    texto: 'Lo que has visto en esta página, puesto en marcha y al día todos los meses: la reserva de citas, la ficha de Google y las publicaciones. Tú te dedicas a tus pacientes.',
+    pack: 'Pro',
+    cuota: '299 €/mes',
+    alta: '790 €',
+    altaAntes: '1.100 €',
+    hasta: '31 de enero',
+    incluye: [
+      'Web de hasta 6 páginas, con reservas',
+      'Ficha de Google y posicionamiento en tu zona',
+      '12 publicaciones al mes en 2 redes, 4 de ellas vídeos',
+      'Reservas 24 h',
+      'Panel de citas, clientes y solicitudes',
+      'Estrategia e informe mensual'
+    ],
+    garantias: ['Sin permanencia', 'Todo queda a tu nombre', 'Lo ves antes de pagar'],
+    boton: {texto: 'Quiero que me lo llevéis', enlace: '../../contacto.html'},
+    boton2: {texto: 'Ver packs y precios', enlace: '../../precios.html'}
+  },
+
+  textos: {
+    pasoHoraSub: 'Horas de ejemplo',
+    google: 'Es lo primero que ve quien busca dentista cerca de Sagasta. Así la dejaríamos.',
+    reservar: 'Pedir cita',
+    paraReservar: 'pedir cita',
+    elige: 'día y hora',
+    pasoHora: 'Elige la hora',
+    cartel: ['Pide tu cita', 'por teléfono.']
+  }
+};
+</script>
+<script src="../regalo.js?v=8"></script>
+</body>
+</html>
