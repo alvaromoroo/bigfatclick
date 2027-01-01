@@ -12,13 +12,13 @@
 <link rel="stylesheet" href="../../assets/estilos.css?v=25">
 <link rel="stylesheet" href="../regalo.css?v=4">
 
-<!-- ====== MARCA DEL NEGOCIO: los colores de su logotipo (mirados el 31/12/2026) ====== -->
+<!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (31/12/2026) ====== -->
 <style>
 :root{
-  --marca-1:#101012; /* el negro de las letras de su logotipo */
-  --marca-2:#DC1F1C; /* el rojo de su logotipo */
-  --marca-3:#F6CBCA; /* rojo suave */
-  --marca-4:#FBF6F5; /* claro, de fondo */
+  --marca-1:#2A1414; /* granate muy oscuro */
+  --marca-2:#D4503F; /* el rojo de su logotipo, hacia teja */
+  --marca-3:#F0D4CB; /* rosa arcilla */
+  --marca-4:#F5EFE7; /* papel crema */
   --marca-letra:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
   --marca-texto:Figtree,system-ui,sans-serif;
 }
@@ -35,6 +35,7 @@
 <script>
 const NEGOCIO = {
   marcaPropia: true,                // ya tiene su marca: no se le propone otra
+  coloresSuavizados: true,   // la forma del logotipo es la suya; el color, suavizado por Fat Click
   tipo: 'gimnasio',
 
   nombre: 'FIT&FIT Gym',
@@ -55,10 +56,10 @@ const NEGOCIO = {
   dominio: 'fitandfitpamplona.com',
 
   colores: [
-    {nombre: 'Negro', uso: 'Fondos y texto'},
-    {nombre: 'Rojo FIT&FIT', uso: 'El logotipo y los detalles'},
-    {nombre: 'Rojo suave', uso: 'Fondos suaves'},
-    {nombre: 'Blanco roto', uso: 'El papel y las letras sobre negro'}
+    {nombre: 'Granate oscuro', uso: 'Fondos y texto'},
+    {nombre: 'Rojo teja', uso: 'El logotipo y los detalles'},
+    {nombre: 'Arcilla clara', uso: 'Fondos suaves'},
+    {nombre: 'Crema', uso: 'El papel y las letras sobre granate'}
   ],
   letras: [
     {nombre: 'Barlow Condensed', uso: 'Para los títulos y las frases cortas.',

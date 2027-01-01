@@ -12,13 +12,13 @@
 <link rel="stylesheet" href="../../assets/estilos.css?v=25">
 <link rel="stylesheet" href="../regalo.css?v=4">
 
-<!-- ====== MARCA DEL NEGOCIO: los colores de su web y de su logotipo (mirados el 31/12/2026) ====== -->
+<!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (31/12/2026) ====== -->
 <style>
 :root{
-  --marca-1:#231F20; /* el negro de los textos de su web */
-  --marca-2:#0C71C3; /* el azul con el que su web destaca palabras */
-  --marca-3:#C3DEF2; /* azul suave */
-  --marca-4:#F5F8FA; /* claro, de fondo */
+  --marca-1:#0F2B38; /* azul petróleo */
+  --marca-2:#6FB0CC; /* el azul de su logotipo, más sereno */
+  --marca-3:#CFE2E8; /* azul muy claro */
+  --marca-4:#F2EFE7; /* papel crema */
   --marca-letra:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
   --marca-texto:Figtree,system-ui,sans-serif;
 }
@@ -36,6 +36,7 @@
 <script>
 const NEGOCIO = {
   marcaPropia: true,                // ya tiene su marca: no se le propone otra
+  coloresSuavizados: true,   // la forma del logotipo es la suya; el color, suavizado por Fat Click
   tipo: 'gimnasio',
 
   nombre: 'ZEP Zaragoza',
@@ -54,10 +55,10 @@ const NEGOCIO = {
   dominio: 'zepzaragoza.es',
 
   colores: [
-    {nombre: 'Negro', uso: 'El logotipo, los fondos y el texto'},
-    {nombre: 'Azul ZEP', uso: 'Las palabras destacadas y los detalles'},
-    {nombre: 'Azul claro', uso: 'Fondos suaves'},
-    {nombre: 'Blanco roto', uso: 'El papel y las letras sobre negro'}
+    {nombre: 'Azul petróleo', uso: 'Fondos y texto'},
+    {nombre: 'Azul ZEP', uso: 'El logotipo y los detalles'},
+    {nombre: 'Azul bruma', uso: 'Fondos suaves'},
+    {nombre: 'Crema', uso: 'El papel y las letras sobre petróleo'}
   ],
   letras: [
     {nombre: 'Barlow Condensed', uso: 'Para los títulos y las frases cortas.',

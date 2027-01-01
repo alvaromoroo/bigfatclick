@@ -12,13 +12,13 @@
 <link rel="stylesheet" href="../../assets/estilos.css?v=25">
 <link rel="stylesheet" href="../regalo.css?v=4">
 
-<!-- ====== MARCA DEL NEGOCIO: los colores de su web y de su logotipo (mirados el 31/12/2026) ====== -->
+<!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (31/12/2026) ====== -->
 <style>
 :root{
-  --marca-1:#111111; /* el negro de su web y de su logotipo */
-  --marca-2:#6C8731; /* el verde de su web */
-  --marca-3:#DCE5C4; /* verde suave */
-  --marca-4:#F7F8F2; /* claro, de fondo */
+  --marca-1:#16291F; /* verde bosque */
+  --marca-2:#A9B870; /* el verde de su logotipo, más suave */
+  --marca-3:#DDE4C8; /* salvia muy clara */
+  --marca-4:#F3F0E3; /* papel crema */
   --marca-letra:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
   --marca-texto:Figtree,system-ui,sans-serif;
 }
@@ -34,6 +34,7 @@
 <script>
 const NEGOCIO = {
   marcaPropia: true,                // ya tiene su marca: no se le propone otra
+  coloresSuavizados: true,   // la forma del logotipo es la suya; el color, suavizado por Fat Click
   tipo: 'gimnasio',
 
   nombre: 'CrossFit Bajo Gállego',
@@ -53,10 +54,10 @@ const NEGOCIO = {
   dominio: 'crossfitbajogallego.com',
 
   colores: [
-    {nombre: 'Negro', uso: 'Fondos y texto'},
-    {nombre: 'Verde BG', uso: 'Los detalles'},
-    {nombre: 'Verde claro', uso: 'Fondos suaves'},
-    {nombre: 'Blanco roto', uso: 'El papel y las letras sobre negro'}
+    {nombre: 'Verde bosque', uso: 'Fondos y texto'},
+    {nombre: 'Verde salvia', uso: 'El logotipo y los detalles'},
+    {nombre: 'Salvia clara', uso: 'Fondos suaves'},
+    {nombre: 'Crema', uso: 'El papel y las letras sobre verde'}
   ],
   letras: [
     {nombre: 'Barlow Condensed', uso: 'Para los títulos y las frases cortas.',

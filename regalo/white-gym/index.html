@@ -12,13 +12,13 @@
 <link rel="stylesheet" href="../../assets/estilos.css?v=25">
 <link rel="stylesheet" href="../regalo.css?v=4">
 
-<!-- ====== MARCA DEL NEGOCIO: los colores de su web, su logotipo y su horario (mirados el 31/12/2026) ====== -->
+<!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (31/12/2026) ====== -->
 <style>
 :root{
-  --marca-1:#292929; /* el gris casi negro de su web y su logotipo */
-  --marca-2:#848F30; /* el verde de su horario de actividades, un punto más oscuro para que se lea */
-  --marca-3:#DDE1B9; /* verde suave */
-  --marca-4:#F7F7F2; /* claro, de fondo */
+  --marca-1:#262B20; /* verde oliva muy oscuro */
+  --marca-2:#A8A866; /* el oliva de su logotipo, más suave */
+  --marca-3:#E0E0C4; /* oliva muy claro */
+  --marca-4:#F4F1E5; /* papel crema */
   --marca-letra:'Playfair Display',Didot,Georgia,serif;
   --marca-texto:Figtree,system-ui,sans-serif;
 }
@@ -36,6 +36,7 @@
 <script>
 const NEGOCIO = {
   marcaPropia: true,                // ya tiene su marca: no se le propone otra
+  coloresSuavizados: true,   // la forma del logotipo es la suya; el color, suavizado por Fat Click
   tipo: 'gimnasio',
 
   nombre: 'White Gym',
@@ -55,10 +56,10 @@ const NEGOCIO = {
   dominio: 'whitegym.es',
 
   colores: [
-    {nombre: 'Gris White', uso: 'Fondos y texto'},
-    {nombre: 'Verde horario', uso: 'Los detalles y los botones'},
-    {nombre: 'Verde claro', uso: 'Fondos suaves'},
-    {nombre: 'Blanco roto', uso: 'El papel y las letras sobre gris'}
+    {nombre: 'Oliva oscuro', uso: 'Fondos y texto'},
+    {nombre: 'Oliva', uso: 'El logotipo y los detalles'},
+    {nombre: 'Oliva claro', uso: 'Fondos suaves'},
+    {nombre: 'Crema', uso: 'El papel y las letras sobre oliva'}
   ],
   letras: [
     {nombre: 'Playfair Display', uso: 'Para el rótulo, los títulos y las frases cortas.',

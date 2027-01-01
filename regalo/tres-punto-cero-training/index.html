@@ -12,13 +12,13 @@
 <link rel="stylesheet" href="../../assets/estilos.css?v=25">
 <link rel="stylesheet" href="../regalo.css?v=4">
 
-<!-- ====== MARCA DEL NEGOCIO: los colores de su web y de su logotipo (mirados el 31/12/2026) ====== -->
+<!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (31/12/2026) ====== -->
 <style>
 :root{
-  --marca-1:#313131; /* el gris oscuro de su web */
-  --marca-2:#FF5951; /* el coral de su logotipo */
-  --marca-3:#FFD3D0; /* coral suave */
-  --marca-4:#FBF7F6; /* claro, de fondo */
+  --marca-1:#2C2B33; /* grafito */
+  --marca-2:#E07B62; /* el coral de su logotipo, más terroso */
+  --marca-3:#F3D6CB; /* coral muy claro */
+  --marca-4:#F5F0E8; /* papel crema */
   --marca-letra:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
   --marca-texto:Figtree,system-ui,sans-serif;
 }
@@ -35,6 +35,7 @@
 <script>
 const NEGOCIO = {
   marcaPropia: true,                // ya tiene su marca: no se le propone otra
+  coloresSuavizados: true,   // la forma del logotipo es la suya; el color, suavizado por Fat Click
   tipo: 'gimnasio',
 
   nombre: '3.0 Training',
@@ -53,10 +54,10 @@ const NEGOCIO = {
   dominio: 'trespuntocerotraining.com',
 
   colores: [
-    {nombre: 'Gris oscuro', uso: 'Fondos y texto'},
-    {nombre: 'Coral 3.0', uso: 'El logotipo y los detalles'},
+    {nombre: 'Grafito', uso: 'Fondos y texto'},
+    {nombre: 'Coral tierra', uso: 'El logotipo y los detalles'},
     {nombre: 'Coral claro', uso: 'Fondos suaves'},
-    {nombre: 'Blanco roto', uso: 'El papel y las letras sobre gris'}
+    {nombre: 'Crema', uso: 'El papel y las letras sobre grafito'}
   ],
   letras: [
     {nombre: 'Barlow Condensed', uso: 'Para los títulos y las frases cortas.',

@@ -12,13 +12,13 @@
 <link rel="stylesheet" href="../../assets/estilos.css?v=25">
 <link rel="stylesheet" href="../regalo.css?v=4">
 
-<!-- ====== MARCA DEL NEGOCIO: los colores de su web y de su logotipo (mirados el 31/12/2026) ====== -->
+<!-- ====== MARCA DEL NEGOCIO: su logotipo real; paleta afinada por Fat Click a partir de sus colores (31/12/2026) ====== -->
 <style>
 :root{
-  --marca-1:#0F0F11; /* el negro de su web */
-  --marca-2:#0076CD; /* el azul de su logotipo */
-  --marca-3:#BFE0F7; /* azul suave */
-  --marca-4:#F4F8FB; /* claro, de fondo */
+  --marca-1:#141C33; /* azul noche, en lugar del negro */
+  --marca-2:#7FA8D6; /* el azul de su logotipo, más sereno */
+  --marca-3:#D3DFEC; /* azul suave */
+  --marca-4:#F3EFE6; /* papel crema */
   --marca-letra:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
   --marca-texto:Figtree,system-ui,sans-serif;
 }
@@ -39,6 +39,7 @@
 <script>
 const NEGOCIO = {
   marcaPropia: true,                // ya tiene su marca: no se le propone otra
+  coloresSuavizados: true,   // la forma del logotipo es la suya; el color, suavizado por Fat Click
   tipo: 'gimnasio',
 
   nombre: 'CrossFit WAN',
@@ -60,10 +61,10 @@ const NEGOCIO = {
   dominio: 'crossfitwan.com',
 
   colores: [
-    {nombre: 'Negro', uso: 'Fondos y texto'},
+    {nombre: 'Azul noche', uso: 'Fondos y texto'},
     {nombre: 'Azul WAN', uso: 'El logotipo y los detalles'},
-    {nombre: 'Azul claro', uso: 'Fondos suaves'},
-    {nombre: 'Blanco roto', uso: 'El papel y las letras sobre negro'}
+    {nombre: 'Azul niebla', uso: 'Fondos suaves'},
+    {nombre: 'Crema', uso: 'El papel y las letras sobre azul noche'}
   ],
   letras: [
     {nombre: 'Barlow Condensed', uso: 'Para los títulos y las frases cortas.',

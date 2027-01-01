@@ -48,13 +48,11 @@
     var f0=h('div','t-fila'); f0.appendChild(nom); f0.appendChild(per); f.appendChild(f0);
     var fila=h('div','t-fila'), em=h('input'); em.type='email'; em.required=true; em.placeholder='tu@correo.com'; em.autocomplete='email'; em.setAttribute('aria-label','Tu correo');
     var bt=h('button','btn am','Quiero mi regalo'); bt.type='submit'; fila.appendChild(em); fila.appendChild(bt); f.appendChild(fila);
-    var lab=h('label','t-ok'), ck=h('input'); ck.type='checkbox'; ck.required=true; lab.appendChild(ck);
-    var sp=h('span'); sp.innerHTML='Quiero recibir mi regalo y correos de Fat Click con consejos y ofertas. Puedo darme de baja cuando quiera. <a href="privacidad.html">Privacidad</a>'; lab.appendChild(sp); f.appendChild(lab);
+    var lab=h('p','t-ok'); lab.innerHTML='<span>Usamos tu correo para enviarte tu regalo. <a href="privacidad.html">Privacidad</a></span>'; f.appendChild(lab);
     var av=h('p','t-aviso'); av.setAttribute('role','status'); f.appendChild(av);
     f.onsubmit=function(e){e.preventDefault();
       if(!nom.value.trim()){av.textContent='Dinos cómo se llama tu negocio.'; nom.focus(); return;}
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){av.textContent='Revisa el correo: falta algo.'; em.focus(); return;}
-      if(!ck.checked){av.textContent='Marca la casilla para que podamos escribirte.'; ck.focus(); return;}
       if(!ENVIO){av.textContent='El envío todavía no está activado.'; return;}
       bt.disabled=true; av.textContent='Enviando…';
       var fl=flojos.map(function(p){return p.k;}).join(', ');
