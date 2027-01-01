@@ -9,13 +9,16 @@
     {k:'perfil',q:'¿Tienes Instagram o web? Pásanos el enlace y lo miramos antes de escribirte.',ph:'Tu Instagram o tu web',op:['No tengo']},
     {k:'correo',q:'Y lo último: ¿a qué correo te lo mandamos?',ph:'tu@correo.com',tipo:'email',ac:'email'}
   ];
+  // Si llega desde un botón de la página de packs (?pack=pro), se apunta por cuál pregunta.
+  var PACKS={basico:'Básico',pro:'Pro',premium:'Premium'}, pack='';
+  try{var cual=(new URLSearchParams(location.search).get('pack')||'').toLowerCase(); pack=PACKS.hasOwnProperty(cual)?PACKS[cual]:'';}catch(e){}
   var d=document, r={}, i=0, ocupado=false, tocado=false;
   var quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   function el(t,c,x){var e=d.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;}
   function hora(){var n=new Date(); return n.getHours()+':'+('0'+n.getMinutes()).slice(-2);}
 
   caja.innerHTML='';
-  var cab=el('div','fc-cab'), foto=el('img'); foto.src='assets/img/perfil-instagram.webp'; foto.alt=''; foto.width=40; foto.height=40;
+  var cab=el('div','fc-cab'), foto=el('img'); foto.src='assets/img/perfil-instagram-120.webp'; foto.alt=''; foto.width=40; foto.height=40;
   var tit=el('div'), paso=el('small',null,'Tus 5 mejoras, gratis'); tit.appendChild(el('b',null,'Fat Click')); tit.appendChild(paso); cab.appendChild(foto); cab.appendChild(tit);
   var hilo=el('div','fc-hilo'); hilo.setAttribute('aria-live','polite');
   var rap=el('div','fc-rapidas');
@@ -27,6 +30,8 @@
   caja.appendChild(cab); caja.appendChild(hilo); caja.appendChild(rap); caja.appendChild(form); caja.appendChild(leg);
 
   function baja(){hilo.scrollTop=hilo.scrollHeight;}
+  // Si la caja cambia de alto (aviso de cookies, giro del móvil), la última pregunta sigue a la vista.
+  if('ResizeObserver' in window){try{new ResizeObserver(baja).observe(hilo);}catch(e){}}
   function burbuja(quien,t){
     var b=el('div','fc-b '+quien,t), h=el('span','fc-h',hora());
     if(quien==='yo'){var v=el('i',null,'✓✓'); v.setAttribute('aria-hidden','true'); h.appendChild(d.createTextNode(' ')); h.appendChild(v);}
@@ -60,11 +65,12 @@
     form.hidden=true; leg.hidden=true; rap.innerHTML=''; txt.blur(); paso.textContent='Enviando…'; ocupado=true;
     var e=el('div','fc-b nos fc-esc'); e.innerHTML='<span class="fc-pts"><i></i><i></i><i></i></span>'; hilo.appendChild(e); baja();
     var ficha=['contacto',r.nombre.slice(0,45),(r.perfil==='No tengo'?'sin perfil':r.perfil).slice(0,70),r.tipo.slice(0,30)].join(' · ');
-    ficha=(ficha+' · le quita: '+r.tiempo).slice(0,200);
+    var cola=pack?' · pack: '+pack:'';
+    ficha=(ficha+' · le quita: '+r.tiempo).slice(0,200-cola.length)+cola;
     var x=new URLSearchParams(); x.set('NOMBRE',ficha); x.set('EMAIL',r.correo); x.set('email_address_check',''); x.set('locale','es');
     fetch(ENVIO+'?isAjax=1',{method:'POST',body:x})
       .then(function(y){if(!y.ok) throw new Error('envio'); return y.json();})
-      .then(function(j){if(!j||j.success!==true) throw new Error('envio'); if(window.fbq) window.fbq('track','Lead',{content_name:'contacto'});
+      .then(function(j){if(!j||j.success!==true) throw new Error('envio'); if(window.fcPeticion) window.fcPeticion('contacto');
         e.remove(); ocupado=false; paso.textContent='Petición recibida';
         burbuja('nos','Recibido. Nos ponemos con '+r.nombre+' y te escribimos a '+r.correo+' con el enlace cuando esté listo.');
         var c=el('button',null,'Me he equivocado de correo'); c.type='button'; c.onclick=function(){i=PASOS.length-1; form.hidden=false; pregunta();}; rap.appendChild(c); baja();})
@@ -74,7 +80,7 @@
   }
   function empezar(){
     r={}; i=0; hilo.innerHTML=''; rap.innerHTML=''; form.hidden=false;
-    burbuja('nos','Hola, aquí Fat Click. Te preparamos gratis 5 mejoras para tu negocio y una muestra de cómo quedaría tu marca.');
+    burbuja('nos',pack?'Hola, aquí Fat Click. Apuntado: te interesa el pack '+pack+'. Te contamos cómo quedaría en tu negocio y te preparamos gratis 5 mejoras.':'Hola, aquí Fat Click. Te preparamos gratis 5 mejoras para tu negocio y una muestra de cómo quedaría tu marca.');
     burbuja('nos','Son cuatro preguntas y tu correo. '+PASOS[0].q); campo(PASOS[0]);
   }
   form.addEventListener('submit',function(e){e.preventDefault(); responder(txt.value);});

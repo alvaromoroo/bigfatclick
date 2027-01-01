@@ -531,6 +531,86 @@ h1,h2,h3{text-wrap:balance}.h-parte{overflow-wrap:break-word}.h-parte .nw{white-
 .cal-tx{margin:0 0 10px;padding-left:14px;border-left:4px solid var(--amarillo);font-size:1.05rem;line-height:1.5}
 .cal-copia{font:inherit;font-size:14px;font-weight:700;color:var(--azul);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline}
 .cal-sel button:focus-visible,.cal-copia:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
-@media print{header.top,footer,.cal-sel,.cal-copia,.banda,.fc-boton,[class*="cook"]{display:none!important}.cal-dias li{break-inside:avoid}}
+@media print{header.top,footer,.cal-sel,.cal-copia,.banda,.fc-abrir,.fc-chat,.fc-aviso,.fc-barra{display:none!important}.cal-dias li{break-inside:avoid}}
 
 .t-inc{list-style:none;padding:0;margin:0 0 10px}.t-inc li{padding:4px 0 4px 22px;position:relative;font-size:15.5px;line-height:1.4;color:var(--tinta)}.t-inc li::before{content:"";position:absolute;left:0;top:10px;width:10px;height:10px;border-radius:50%;background:var(--rosa)}.t-form .t-min{font-weight:700;color:var(--tinta)}.t-fila+.t-fila{margin-top:10px}
+
+
+/* ===== Móvil y venta · enero 2027 ===== */
+/* Botón secundario sobre fondo azul y línea de confianza */
+.btn.hueco{background:transparent;border-color:rgba(255,255,255,.8);color:#fff}
+.btn.hueco:hover{background:#fff;border-color:#fff;color:var(--azul)}
+.btn:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.hero .btn:focus-visible,.cab .btn:focus-visible,.packs.v2 .pack.pro .btn:focus-visible{outline-color:#fff}
+.hero-nota{margin:14px 0 0;font-size:15px;line-height:1.4;color:#dfe1ff}
+.cab .acciones{margin-top:20px}
+.cab .btn.am{color:var(--tinta)}
+
+/* El test: al pasar de pregunta, el título queda bajo la cabecera */
+.test{scroll-margin-top:78px}
+
+/* Preguntas frecuentes: la fila entera se pulsa */
+details{padding:0}
+summary{display:block;position:relative;padding:16px 40px 16px 0;list-style:none;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:5px;top:50%;width:11px;height:11px;margin-top:-8px;border-right:3px solid var(--azul);border-bottom:3px solid var(--azul);transform:rotate(45deg);transition:transform .2s}
+details[open]>summary::after{transform:rotate(-135deg);margin-top:-3px}
+details>p{margin:0 0 18px}
+summary:focus-visible{outline:3px solid var(--azul);outline-offset:2px;border-radius:8px}
+
+/* Zonas de toque de 44 px */
+.hamb{padding:8px 9px}
+footer li{margin:0}
+footer li a{display:inline-block;padding:12px 0;line-height:20px}
+.legal-pie a,.legal-pie .fc-cambiar{display:inline-block;padding:13px 0}
+main p a:not(.btn),.fc-aviso p a{padding:12px 0}
+.cal-copia{padding:12px 0}
+.app-nav button{min-height:44px}
+.fc-chat .fc-rapidas button{min-height:44px}
+.fc-cerrar{width:44px;height:44px}
+.t-atras{padding:11px 0}
+@media(min-width:360px) and (max-width:899px) and (min-height:640px){.pc .fc-rapidas button{min-height:44px}}
+
+/* Letra de 14 px como mínimo */
+.porque,.packs.v2 .prueba,.chip,.fono-url,.fono-paso,.est,.tl .cita small,.kpis4 .kpi span,.dias button small,.fc-cab small,.t-ok,.fono-franja,.llam small,.fc-fin p{font-size:14px}
+.fono-neg small,.semana button small{font-size:14px}
+.semana{grid-template-columns:repeat(6,minmax(0,1fr))}
+.semana button small{white-space:normal;text-align:center;line-height:1.15}
+@media(max-width:619px){.app-cuerpo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:375px){.app-nav button{gap:5px;padding:10px 4px;font-size:14px}}
+.fc-h{font-size:12px;color:#54656f}
+
+/* Contraste */
+.alta s{opacity:1}
+.alta2 s{color:rgba(26,26,46,.74)}
+.tl li.libre,.tl li.libre .h{color:#666b96}
+.fc-abrir,.fc-env,.fc-pie button{background:#128441}
+.fc-env{border-color:#128441}
+.fc-abrir:hover{background:#0e7438}
+.fc-env.lin{background:#fff}
+
+/* Aviso de cookies: más bajo en el móvil y fuera mientras se escribe */
+.fc-aviso{padding:16px 18px}
+.fc-aviso p{margin:0 0 12px}
+.fc-aviso button{min-height:44px;padding:9px 14px}
+@media(max-width:600px){
+ .fc-aviso{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:12px 14px;border-radius:16px;font-size:14px;line-height:1.35}
+ .fc-aviso p{margin:0 0 10px}
+ body.fc-escribe .fc-aviso,body.fc-chat-on .fc-aviso{display:none}
+}
+
+/* Barra de acción en el móvil */
+.fc-barra{display:none}
+@media(max-width:719px){
+ .fc-barra{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--linea);box-shadow:0 -12px 26px -20px rgba(17,20,58,.5);transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+ .fc-barra.ver{transform:none;visibility:visible;transition:transform .25s ease}
+ .fc-barra .btn{flex:1;min-height:48px;padding:10px 12px;font-size:16.5px;text-align:center}
+ body.fc-con-chat .fc-barra{padding-right:72px}
+ body.fc-con-aviso .fc-barra,body.fc-escribe .fc-barra,body.fc-chat-on .fc-barra,body.fc-menu-on .fc-barra,body.fc-enviado .fc-barra{transform:translateY(105%);visibility:hidden}
+ body.fc-mini .fc-abrir{right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:48px;height:48px;padding:0;justify-content:center}
+ body.fc-mini .fc-abrir span{display:none}
+ body.fc-escribe .fc-abrir{display:none}
+ body.fc-con-barra footer{padding-bottom:96px}
+}
+@media(max-width:360px){.fc-barra .btn{font-size:15px;padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){.fc-barra,.fc-barra.ver,summary::after{transition:none}}

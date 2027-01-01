@@ -24,10 +24,12 @@
     caja.innerHTML=''; caja.appendChild(barra());
     var p=P[i], q=h('h3','t-q',p.q); q.setAttribute('tabindex','-1'); caja.appendChild(q);
     var g=h('div','t-ops');
-    p.o.forEach(function(o){var b=h('button','t-op',o[0]); b.type='button'; b.onclick=function(){r[p.k]={t:o[0],v:o[1]}; i++; if(i<P.length){pinta(); caja.querySelector('.t-q').focus({preventScroll:true});} else fin();}; g.appendChild(b);});
+    p.o.forEach(function(o){var b=h('button','t-op',o[0]); b.type='button'; b.onclick=function(){r[p.k]={t:o[0],v:o[1]}; i++; if(i<P.length){pinta(); caja.querySelector('.t-q').focus({preventScroll:true});} else fin(); arriba();}; g.appendChild(b);});
     caja.appendChild(g);
-    if(i>0){var a=h('button','t-atras','Volver'); a.type='button'; a.onclick=function(){i--; pinta();}; caja.appendChild(a);}
+    if(i>0){var a=h('button','t-atras','Volver'); a.type='button'; a.onclick=function(){i--; pinta(); arriba();}; caja.appendChild(a);}
   }
+  // Si la pregunta nueva empieza por encima de lo que se ve, se sube hasta su título.
+  function arriba(){if(caja.getBoundingClientRect().top<70) caja.scrollIntoView({block:'start'});}
   function fin(){
     var tot=0,max=0,flojos=[];
     P.forEach(function(p){if(p.m){tot+=r[p.k].v; max+=3; if(r[p.k].v<2) flojos.push(p);}});
@@ -60,7 +62,7 @@
       var d=new URLSearchParams(); d.set('NOMBRE',ficha); d.set('EMAIL',em.value.trim()); d.set('email_address_check',''); d.set('locale','es');
       fetch(ENVIO+'?isAjax=1',{method:'POST',body:d})
         .then(function(x){if(!x.ok) throw new Error('envio'); return x.json();})
-        .then(function(j){if(!j||j.success!==true) throw new Error('envio'); if(window.fbq) window.fbq('track','Lead',{content_name:'test'}); f.innerHTML=''; f.appendChild(h('h4',null,'Recibido. Nos ponemos con tu regalo.')); f.appendChild(h('p',null,'Te escribimos a tu correo con el enlace cuando esté listo.'));})
+        .then(function(j){if(!j||j.success!==true) throw new Error('envio'); if(window.fcPeticion) window.fcPeticion('test'); if(f.contains(document.activeElement)) document.activeElement.blur(); document.body.classList.add('fc-enviado'); f.innerHTML=''; f.appendChild(h('h4',null,'Recibido. Nos ponemos con tu regalo.')); f.appendChild(h('p',null,'Te escribimos a tu correo con el enlace cuando esté listo.'));})
         .catch(function(){bt.disabled=false; av.textContent='No se ha podido enviar. Prueba otra vez o escríbenos a info@bigfatclick.com.';});
     };
     caja.appendChild(f);

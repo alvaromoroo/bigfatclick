@@ -9,13 +9,13 @@
   function hora(){var n=new Date();return n.getHours()+':'+('0'+n.getMinutes()).slice(-2);}
 
   var boton=el('button','fc-abrir','<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.6 3.7c-.5.4-1.4.1-1.4-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg><span>Escríbenos</span>');
-  boton.type='button'; boton.setAttribute('aria-expanded','false'); boton.setAttribute('aria-controls','fc-chat');
+  boton.type='button'; boton.setAttribute('aria-label','Escríbenos por el chat'); boton.setAttribute('aria-expanded','false'); boton.setAttribute('aria-controls','fc-chat');
   var caja=el('section','fc-chat'); caja.id='fc-chat'; caja.hidden=true; caja.setAttribute('aria-label','Chat con Fat Click');
-  caja.innerHTML='<header class="fc-cab"><img src="assets/img/perfil-instagram.webp" alt="" width="40" height="40"><div><b>Fat Click</b><small>Respuesta al momento</small></div><button type="button" class="fc-cerrar" aria-label="Cerrar el chat">×</button></header>'
+  caja.innerHTML='<header class="fc-cab"><img src="assets/img/perfil-instagram-120.webp" alt="" width="40" height="40" loading="lazy"><div><b>Fat Click</b><small>Respuesta al momento</small></div><button type="button" class="fc-cerrar" aria-label="Cerrar el chat">×</button></header>'
    +'<div class="fc-hilo" id="fc-hilo" aria-live="polite"></div>'
    +'<div class="fc-rapidas" id="fc-rapidas"></div>'
    +'<form class="fc-pie" id="fc-form"><input id="fc-txt" type="text" autocomplete="off" maxlength="300" placeholder="Escribe un mensaje" aria-label="Escribe un mensaje"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 20.5 21.5 12 3 3.5v6.6L15 12 3 13.9z" fill="currentColor"/></svg></button></form>';
-  d.body.appendChild(boton); d.body.appendChild(caja);
+  d.body.appendChild(boton); d.body.appendChild(caja); d.body.classList.add('fc-con-chat');
   var hilo=caja.querySelector('#fc-hilo'), rap=caja.querySelector('#fc-rapidas'), txt=caja.querySelector('#fc-txt'), form=caja.querySelector('#fc-form');
 
   function burbuja(quien,html){
@@ -107,11 +107,11 @@
     else if(paso===3){if(t!=='No, así está bien') datos.extra=t; paso=4; nos('Listo. Solo falta que nos llegue:',fin);}
   }
   function abrir(){
-    abierto=true; caja.hidden=false; boton.setAttribute('aria-expanded','true'); boton.classList.add('fuera');
+    abierto=true; caja.hidden=false; d.body.classList.add('fc-chat-on'); boton.setAttribute('aria-expanded','true'); boton.classList.add('fuera');
     if(!empezado){empezado=true; nos('Hola, aquí Fat Click. ¿Qué negocio tienes?');}
     setTimeout(function(){if(!form.hidden) txt.focus();},50);
   }
-  function cerrar(){abierto=false; caja.hidden=true; boton.setAttribute('aria-expanded','false'); boton.classList.remove('fuera'); boton.focus();}
+  function cerrar(){abierto=false; txt.blur(); caja.hidden=true; d.body.classList.remove('fc-chat-on','fc-escribe'); boton.setAttribute('aria-expanded','false'); boton.classList.remove('fuera'); boton.focus();}
   boton.addEventListener('click',abrir);
   caja.querySelector('.fc-cerrar').addEventListener('click',cerrar);
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&abierto) cerrar();});

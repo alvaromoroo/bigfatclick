@@ -1,7 +1,25 @@
 // Fat Click · demo de reserva y panel. Todo ocurre en el navegador: no se envía nada.
 (function(){
   var hb=document.querySelector('.hamb'), mv=document.getElementById('movil');
-  if(hb&&mv){hb.addEventListener('click',function(){var a=mv.classList.toggle('abierto');hb.setAttribute('aria-expanded',a?'true':'false');});}
+  if(hb&&mv){hb.addEventListener('click',function(){var a=mv.classList.toggle('abierto');hb.setAttribute('aria-expanded',a?'true':'false');document.body.classList.toggle('fc-menu-on',a);});}
+
+  // Barra de acción en el móvil: aparece al bajar y se aparta cuando ya hay un botón igual, el test o el cierre a la vista.
+  (function(){
+    var d=document, pag=location.pathname.split('/').pop()||'index.html';
+    if(/^(contacto|aviso-legal|privacidad|cookies)(\.html)?$/.test(pag)||!d.querySelector('header.top')||!('IntersectionObserver' in window)) return;
+    var b=d.createElement('div'); b.className='fc-barra';
+    b.innerHTML='<a class="btn" href="contacto.html">Pedir mis 5 mejoras gratis</a>';
+    d.body.appendChild(b); d.body.classList.add('fc-con-barra');
+    var aLaVista=0, bajado=false;
+    function pinta(){b.classList.toggle('ver',bajado&&aLaVista===0); d.body.classList.toggle('fc-mini',bajado);}
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){var v=e.isIntersecting?1:0, a=e.target._fcv||0; if(v!==a){aLaVista+=v-a; e.target._fcv=v;}});
+      pinta();
+    },{rootMargin:'-70px 0px 0px 0px'});
+    [].forEach.call(d.querySelectorAll('main a.btn[href^="contacto.html"],#test,.banda'),function(x){io.observe(x);});
+    function alBajar(){var y=(window.pageYOffset||0)>520; if(y!==bajado){bajado=y; pinta();}}
+    window.addEventListener('scroll',alBajar,{passive:true}); alBajar();
+  })();
 
   var app=document.getElementById('reserva');
   if(!app) return;
@@ -118,7 +136,7 @@
     dias.forEach(function(d,i){
       var n=citas.filter(function(c){return c.dia===i;}).length;
       var nv=citas.some(function(c){return c.dia===i&&c.nueva;});
-      s+='<button type="button" data-pdia="'+i+'" aria-pressed="'+(i===diaSel?'true':'false')+'" aria-label="'+fDiaL(i)+', '+n+' citas"><span class="col"><i style="height:'+Math.max(6,Math.round(n/HORAS.length*100))+'%"'+(nv?' class="nv"':'')+'></i></span><b>'+n+'</b><small>'+DIAS[d.getDay()]+' '+d.getDate()+'</small></button>';
+      s+='<button type="button" data-pdia="'+i+'" aria-pressed="'+(i===diaSel?'true':'false')+'" ><span class="vh">'+fDiaL(i)+', '+n+' citas</span><span class="col" aria-hidden="true"><i style="height:'+Math.max(6,Math.round(n/HORAS.length*100))+'%"'+(nv?' class="nv"':'')+'></i></span><b aria-hidden="true">'+n+'</b><small aria-hidden="true">'+DIAS[d.getDay()]+' '+d.getDate()+'</small></button>';
     });
     document.getElementById('panel-dias').innerHTML=s;
     var l='';
@@ -140,7 +158,7 @@
     else if(t.hasAttribute('data-sigue')){if(estado.hora){estado.paso=3;pintar();}}
     else if(t.hasAttribute('data-atras')){estado.paso=Math.max(1,estado.paso-1);pintar();}
     else if(t.hasAttribute('data-confirma')){
-      var n=(document.getElementById('nom').value||'').trim()||'Cliente de prueba';
+      var n=(document.getElementById('nom').value||'').trim()||'Cliente de prueba'; document.getElementById('nom').blur();
       var sv=SERV[estado.serv][0];
       estado.nombre=n;
       citas.push({dia:estado.dia,hora:estado.hora,serv:estado.serv,quien:n,via:'web',nueva:true});
